@@ -13,6 +13,7 @@ window.AUTO = {
   stellen: [
     { name: "Stoßfänger vorn", befund: "Riss von 25 bis 70 cm Höhe", betrag: 5870, achse: .85, x: 470, y: 700, px: 462, py: 690 },
     { name: "Haube und Scheinwerfer", befund: "Blech gefaltet, Glas gerissen", betrag: 11240, achse: .8, x: 672, y: 500, px: 700, py: 505 },
+    { name: "Vorderachse verzogen", befund: "Spurstange krumm, außen unsichtbar", betrag: 6420, innen: true, achse: .6, x: 835, y: 690 }, // Röntgenblick, siehe achse.js
     { name: "Tür vorn", befund: "Delle und Kratzer, 65 bis 80 cm hoch", betrag: 5460, achse: 0, x: 1355, y: 535, px: 1330, py: 540 },
     { name: "Tür hinten", befund: "Kratzer, 75 bis 90 cm hoch", betrag: 3480, achse: -.25, x: 1500, y: 505, px: 1520, py: 506 },
   ],
