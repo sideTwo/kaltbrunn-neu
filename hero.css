@@ -79,5 +79,5 @@
   .gh.quer .gh__befund, .gh.quer .gh__text .knoepfe { display: none; } .gh.quer .gh__text { right: 50vw; top: var(--kopf); } .gh.quer .gh__text h1 { font-size: 2.5rem; margin-bottom: 6px; } .gh.quer .gh__text .lead { font-size: 1rem; hyphens: none; }
 }
 @media (max-width: 599px) { .gh__text .lead { font-size: clamp(.95rem, calc((100vw - 32px) * .048), 1.1rem); } }
-@media (max-width: 700px) { .gh__ki { bottom: 88px; } .gh__akte { bottom: 80px; } .gh.eng .gh__akte { bottom: 84px; } .gh.quer { min-height: 400px; } } /* so weit reicht die Anrufleiste */
+@media (max-width: 700px) { .anrufleiste { opacity: .999; } .gh__ki { bottom: 88px; } .gh__akte { bottom: 80px; } .gh.eng .gh__akte { bottom: 84px; } .gh.quer { min-height: 400px; } } /* so weit reicht die Anrufleiste */
 @media (max-width: 385px) { .gh__befund { gap: 9px; padding: 9px 12px; } .gh__befund h2 { font-size: 1.08rem; white-space: nowrap; } .gh__zahl { font-size: 1.55rem; } }
