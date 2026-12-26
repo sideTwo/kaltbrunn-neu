@@ -5,7 +5,7 @@
 :where(main section:not(.gh)) h2 { max-width: 15em; margin: 0; font-size: clamp(2.2rem, 1.25rem + 3.1vw, 4.1rem); line-height: 1.04; }
 :where(main section:not(.gh)) :where(.lead) { margin: 0; }
 :where(main section:not(.gh)) h3 { margin: 0 0 .3em; }
-section[id] { scroll-margin-top: -20px; }
+section[id] { scroll-margin-top: -32px; }
 .start .menue-mobil { position: absolute; left: 0; right: 0; top: 100%; }
 
 /* ---------- Kopf: über dem Film durchsichtig, danach heller Streifen ---------- */
