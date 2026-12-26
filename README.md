@@ -8,7 +8,7 @@ Entwurf. Bisher steht nur der erste Bildschirm (Hero): Das Gutachten entsteht al
 - `index.html`, `stil.css`, `hero.css`: Seite und Gestaltung
 - `hero.js`: Film (WebGL) und Zähler, `TEMPO` und `ZEIT` steuern die Fahrt
 - `auto.js`: Schadensstellen, Beträge und Texte
-- `runde.js`, `bilder/runde.mp4`: Fahrt ums Auto
+- `runde.js`, `bilder/runde.mp4`: Fahrt ums Auto (Heck aus KI-Clip, Rest echtes Foto)
 - `tiefe.js`: Tiefengitter des Autos (erzeugt)
 
 Rohdaten, Werkzeuge und Bildquellen liegen im privaten Repo `sidetwo-brain` unter `Website Kunden/nuri/_material/konzepte/hero-gutachten/`.

@@ -5,10 +5,6 @@ window.AUTO = {
   boden: "bilder/boden.avif", // nahtlose Kachel aus dem Originalpflaster, Stein 10 × 20 cm
   // Fachwerkplatz: Häuser in 25 m Abstand, Kamera des Platzfotos auf Augenhöhe
   platz: { src: "bilder/platz.avif", weit: 25, auge: 1.55, mitte: .06, brennweite: 1, horizont: .618, kachel: { mitte: [.98, 4.6], netz: [0.30488, 0.10588, 0.07859, -0.28005] } },
-  streif: { src: "bilder/streif.avif", x: 1119.3, y: 418.8, w: 285.3, h: 202.2 },
-  // Messlatte 1 m hoch, steht vor dem Blech auf dem Boden (Fuß bei x, y) und bleibt für beide Stellen stehen
-  latte: "bilder/latte.webp", latten: [{ x: 384, y: 990, b: 27, fuer: [0, 1], handy: [0, 0] }, { x: 1412, y: 875, b: 20, fuer: [2, 3] }],
-  licht: { stelle: 2, x0: 1190, x1: 1268, y0: 524, y1: 518, weite: 105 }, // Lichtschein wandert über die Delle
   // Fotokamera, aus Radstand (2,975 m) und Felgengröße zurückgerechnet (Meter, Bildeinheiten)
   kamera: { f: 2620, u0: 900, v0: 541.8, ax: .6715, az: .7410, xf: .0036, zf: 4.73, hoehe: .755, abstand: 3.1735 },
   nase: { x: 86, y: 640 }, heck: { x: 1745, y: 600 }, unter: 462, unterHandy: 430, hoch: 880,
