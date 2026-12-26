@@ -24,7 +24,7 @@
   const schmal = () => vw < 861;
 
   /* ---------- Fahrplan ---------- */
-  let schwenk = [], textEnde = 0, D0 = 0, D = [], plan = [], ENDE = 1, an = [], ab = [];
+  let schwenk = [], textEnde = 0, quer = false, kasten = { b: 0 }, D0 = 0, D = [], plan = [], ENDE = 1, an = [], ab = [];
   function achseBei(d) { const n = schwenk.findIndex((p) => d < p[0]), i = n < 0 ? schwenk.length - 1 : Math.max(1, n), [a, x] = schwenk[i - 1], [b, y] = schwenk[i], r = Math.min(.12, (b - a) / 3), q = kl((d - a - r) / (b - a - 2 * r)); return mix(x, y, q * q * q * (q * (q * 6 - 15) + 10)); }
   const Sm = (x) => x * x * x - x * x * x * x / 2; // Weg bei weichem Anlauf
   function abschnitt(weg, va, vb, vp, r1, r2) { let h = (weg - (va + vp) / 2 * r1 - (vb + vp) / 2 * r2) / vp; if (h < 0) { h = 0; vp = (weg - va / 2 * r1 - vb / 2 * r2) / ((r1 + r2) / 2); } return { weg, va, vb, vp, r1, r2, h, T: r1 + h + r2 }; }
@@ -33,14 +33,19 @@
     const m = schmal(); vw = gh.clientWidth; vh = gh.clientHeight; 
     const boden = akte.offsetTop, tr = text.offsetLeft + $(".knoepfe").lastElementChild.offsetLeft + $(".knoepfe").lastElementChild.offsetWidth, tu = text.offsetTop + text.offsetHeight;
     // Größe: 1 = ganzes Auto in der Höhe (am Handy Haube unter dem Text), A.nah holt die Kamera näher heran
+    quer = m && vw > vh * 1.25; // Handy quer: Text links, Auto rechts wie am PC
     const nah = m ? A.nahHandy : A.nah; S = nah * (m ? kl((boden - tu + 20) / 690, .42, .8) : Math.max((boden - 30) / A.hoch, vw / 1900));
-    textEnde = m ? tu : 0; gh.style.setProperty("--tu", textEnde + "px"); // bis hier bleibt der Schleier dicht
+    gh.classList.toggle("quer", quer); textEnde = m && !quer ? tu : 0; gh.style.setProperty("--tu", textEnde + "px"); // bis hier bleibt der Schleier dicht
     gh.classList.toggle("eng", m && boden - tu < 330); // wenig Höhe: Der Betrag zählt dann nur unten in der Leiste
+    if (!befund.querySelector("h2").textContent) { befund.querySelector("h2").textContent = A.stellen[0].name; befund.querySelector("p").textContent = A.stellen[0].befund; }
+    if (schmal()) { befund.style.left = ""; befund.style.top = text.offsetTop + text.offsetHeight + 12 + "px"; } else { const b = befund.offsetWidth; const bx = Math.round(Math.min(akte.offsetLeft + akte.offsetWidth - b, vw * .63 + Math.max(150, vw * .12))), by = Math.round(text.offsetTop + 26); befund.style.left = bx + "px"; befund.style.top = by + "px"; } kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight };
     yh = boden - (m ? 4 : 6) - (m ? A.unterHandy : A.unter) * S;
     // Blickachse: An der Front steht die Kamera fast wie im Foto, sonst verzieht sich die abgewandte Seite. Nach hinten schwenkt sie leicht mit.
-    const ziel = vw * (m ? .5 : .63), achse = A.stellen.map((e) => ziel + e.achse * 442 * S);
+    const ziel = quer ? Math.max(vw * .78, vw - 130) : vw * (m ? .5 : .6), achse = A.stellen.map((e) => ziel + e.achse * 442 * S);
     D = A.stellen.map((e, i) => fahrtBis(e, ziel, achse[i]));
-    D0 = Math.min(D[0] - .3, fahrtBis(A.nase, m ? vw * mix(.32, .13, kl((S - .42) / .15)) : Math.max(tr + 30, vw * .5), achse[0])); // Start immer vor dem ersten Schaden
+    D0 = Math.min(D[0] - .3, fahrtBis(A.nase, m && !quer ? vw * mix(.32, .13, kl((S - .42) / .15)) : Math.max(tr + 30, vw * .5), achse[0])); // Start immer vor dem ersten Schaden
+    // Platz für den Pfeil: Liegt ein Schaden zu dicht an der Karte (am Handy am Text), rückt das Auto tiefer
+    if (!quer) { const orte = A.stellen.map((e, i) => (mx = achse[i], wo(e.px, e.py, D[i]))), unten = kasten.b ? kasten.y + kasten.h : tu; const fehlt = Math.max(0, ...orte.map((o) => (m || kasten.x - o.x < 95 ? unten + 62 - o.y : 0))); yh += Math.min(fehlt, Math.max(0, boden - 16 - Math.max(...orte.map((o) => o.y)))); }
     schwenk = [[D0, achse[0]], ...D.map((d, i) => [d, achse[i]])]; const raus_ = fahrtBis(A.heck, -50, achse[3]); // Ende: Das Heck ist links aus dem Bild
     schwenk.push([raus_ + 1, achse[3]]);
     const s = TEMPO.schleich, halb = s * ZEIT.stelle / 2; plan = []; an = []; ab = []; let ort = D0, t = 0;
@@ -117,7 +122,7 @@
   const U = window.RUNDE, video = U && !ruhig && !(navigator.connection || {}).saveData ? document.createElement("video") : null; let runde = null, medien = -1, kaputt = false;
   const reihe = (p, x) => { x = kl(x, 0, p.length - 1); const i = Math.min(p.length - 2, x | 0); return p[i].map((v, k) => mix(v, p[i + 1][k], x - i)); };
   function ausschnitt(z) { // wie das Video im Fenster liegt; links und oben darf es fehlen, dort ist der Schleier fast deckend
-    const m = schmal(), o = m ? textEnde - 6 : 0, f = m ? vh - o - 40 : vh, h = Math.max(f, vw * 9 / 16) * (m ? U.nahHandy : U.nah), b = h * 16 / 9, q = reihe(m ? U.mitteHandy : U.mitte, z / U.schluss * ((m ? U.mitteHandy : U.mitte).length - 1))[0];
+    const m = schmal() && !quer, o = m ? textEnde - 6 : 0, f = m ? vh - o - 40 : vh, h = Math.max(f, vw * 9 / 16) * (m ? U.nahHandy : U.nah), b = h * 16 / 9, q = reihe(m ? U.mitteHandy : U.mitte, z / U.schluss * ((m ? U.mitteHandy : U.mitte).length - 1))[0];
     const x = kl(vw * (m ? .5 : .64) - q / 1280 * b, vw - b, m ? 0 : vw * .15), y = o + (f - h) * U.hoch; return [x, y, b, h]; }
   const bereitZurRunde = () => video && !kaputt && video.readyState >= 3;
   function starteRunde() { runde = { t: 0, d: ortBei(ab[N - 1]), spielt: false, T: U.hin, ende: U.hin + U.schluss + U.zurueck }; video.currentTime = 0; medien = -1; }
@@ -153,13 +158,26 @@
     if (L_.dunkel > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(6, 18, 48, ${L_.dunkel})`; c.fillRect(0, 0, cv.width, cv.height); } // Abblende in der Runde
     male3d(L_);
     if (alt.ab) { const q = (performance.now() - alt.ab) / BLENDE; if (q >= 1) alt.ab = 0; else { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - q * q * (3 - 2 * q); c.drawImage(alt.bild, 0, 0); c.globalAlpha = 1; } }
-    if (L_.i >= 0 && L_.z[L_.i] > 0 && !schmal()) { const e = A.stellen[L_.i], o = wo(e.px, e.py, d), p = raus(L_.z[L_.i] * 2.2); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.strokeStyle = "#fbfcfd"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(o.x, o.y); c.lineTo(mix(o.x, bx, p), mix(o.y, by + 60, p)); c.stroke(); c.fillStyle = "#003da5"; c.beginPath(); c.arc(o.x, o.y, 7, 0, 7); c.fill(); c.stroke(); }
+    zeiger(L_);
+  }
+
+  /* ---------- Pfeil: kommt aus der Karte, die Spitze liegt am Schaden und bleibt beim Fahren dort ---------- */
+  befund.insertAdjacentHTML("beforebegin", '<svg class="gh__pfeil" aria-hidden="true"><path/><path/></svg>');
+  const pfeil = $(".gh__pfeil"), striche = pfeil.querySelectorAll("path");
+  function zeiger(L_) {
+    const da = L_.i >= 0 && L_.z[L_.i] > 0; pfeil.classList.toggle("da", da); if (zeigtI < 0 || !da && !L_.d) return;
+    const e = A.stellen[zeigtI], o = wo(e.px, e.py, L_.d), k = kasten, m = schmal(), kopf = m ? 17 : 25;
+    let x, y; // Anfang an der Karte: unten, wenn der Schaden tiefer liegt, sonst an der linken Seite
+    if (!k.b) { x = o.x + (quer ? 46 : 26); y = quer ? o.y - 72 : textEnde + 8; } else if (m || o.y > k.y + k.h + 45) { x = kl(o.x + (m ? 0 : 60), k.x + 34, k.x + k.b - 34); y = k.y + k.h - 4; } else { x = k.x + 4; y = kl(o.y - 46, k.y + 34, k.y + k.h - 30); }
+    const l = Math.hypot(o.x - x, o.y - y) || 1, ux = (o.x - x) / l, uy = (o.y - y) / l, p = da ? raus(Math.min(1, L_.z[L_.i] * 3.5)) : 1, w = Math.max(kopf + 6, (l - 5) * p), sx = x + ux * w, sy = y + uy * w, hx = sx - ux * kopf, hy = sy - uy * kopf, q = kopf * .56;
+    const f = (n) => n.toFixed(1); striche[0].setAttribute("d", `M${f(x)} ${f(y)}L${f(hx + ux * 3)} ${f(hy + uy * 3)}`);
+    striche[1].setAttribute("d", `M${f(sx)} ${f(sy)}L${f(hx - uy * q)} ${f(hy + ux * q)}L${f(hx + uy * q)} ${f(hy - ux * q)}Z`);
   }
 
   /* ---------- Oberfläche ---------- */
-  let bx = 0, by = 0, zeigtI = -1, drin = "";
+  let zeigtI = -1, drin = "";
   function oberflaeche(L_) {
-    if (L_.i >= 0 && L_.i !== zeigtI) { const e = A.stellen[L_.i]; befund.querySelector("h2").textContent = e.name; befund.querySelector("p").textContent = e.befund; zeigtI = L_.i; }
+    if (L_.i >= 0 && L_.i !== zeigtI) { const e = A.stellen[L_.i]; befund.querySelector("h2").textContent = e.name; befund.querySelector("p").textContent = e.befund; zeigtI = L_.i; kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight }; }
     befund.classList.toggle("da", L_.i >= 0); if (zeigtI >= 0) zahl.textContent = euro(A.stellen[zeigtI].betrag * L_.z[zeigtI]);
     summe.textContent = euro(L_.summe);
     posten.forEach((li, i) => { const z = L_.frei ? 1 : L_.z[i], fertig = z >= 1 && i !== L_.i; li.classList.toggle("fertig", fertig || z > .999); li.classList.toggle("an", i === L_.i); li.firstElementChild.style.setProperty("--voll", L_.voll[i]); li.querySelector("b").textContent = euro(A.stellen[i].betrag * z); });
@@ -178,7 +196,7 @@
   function groesse() {
     fahrplan(); alt.ab = 0; if (frei) { frei.nach = frei.von = frei.i < 0 ? D0 : D[frei.i]; frei.seit -= 9e3; }
     dpr = Math.min(2, devicePixelRatio || 1); for (const k of [cg, cv]) { k.width = Math.round(vw * dpr); k.height = Math.round(vh * dpr); }
-    if (schmal()) { befund.style.left = ""; befund.style.top = text.offsetTop + text.offsetHeight + 12 + "px"; } else { const b = befund.offsetWidth; bx = Math.round(Math.min(akte.offsetLeft + akte.offsetWidth - b, vw * .63 + Math.max(150, vw * .12))); by = Math.round(text.offsetTop + 26); befund.style.left = bx + "px"; befund.style.top = by + "px"; } los();
+    los();
   }
   new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) los(); else if (runde) video.pause(); }).observe(gh);
   document.addEventListener("visibilitychange", () => { if (document.hidden && runde) video.pause(); los(); }); addEventListener("resize", groesse);

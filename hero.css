@@ -12,8 +12,12 @@
 .gh__text h1 { font-size: clamp(2.9rem, 5.3vw, 5rem); line-height: 1.02; margin: 0 0 20px; color: var(--tinte); }
 .gh__text .lead { margin: 0 0 30px; max-width: 25em; font-size: clamp(1.13rem, 1.35vw, 1.3rem); font-weight: 500; color: #dbe4f5; }
 
+/* Pfeil von der Karte zum Schaden */
+.gh__pfeil { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .25s; filter: drop-shadow(0 0 3px rgba(6, 18, 48, .85)) drop-shadow(0 2px 8px rgba(6, 18, 48, .5)); }
+.gh__pfeil.da { opacity: 1; } .gh__pfeil path { fill: none; stroke: #f7f9fd; stroke-width: 5; } .gh__pfeil path + path { fill: #f7f9fd; stroke-width: 3; stroke-linejoin: round; }
+
 /* Befund am Schaden: Bauteil, Befund, Betrag zählt hoch */
-.gh__befund { position: absolute; z-index: 3; left: 0; top: 0; width: 384px; padding: 18px 22px 17px; border-radius: 18px; background: var(--papier); box-shadow: var(--hebung-hoch); opacity: 0; visibility: hidden; transition: opacity .25s, transform .5s var(--aus), visibility 0s .3s; transform: translateY(18px); }
+.gh__befund { position: absolute; z-index: 3; left: 0; top: 0; width: 344px; padding: 18px 22px 17px; border-radius: 18px; background: var(--papier); box-shadow: var(--hebung-hoch); opacity: 0; visibility: hidden; transition: opacity .25s, transform .5s var(--aus), visibility 0s .3s; transform: translateY(18px); }
 .gh__befund.da { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .5s var(--aus), visibility 0s; }
 .gh__befund h2 { font-size: 1.55rem; margin: 0 0 2px; }
 .gh__befund p { margin: 0; font-size: 1rem; line-height: 1.35; color: var(--text-2); }
@@ -49,6 +53,9 @@
   .gh__befund { left: var(--seite); width: auto; display: flex; align-items: baseline; gap: 12px; padding: 9px 16px; border-radius: 14px; }
   .gh__befund h2 { font-size: 1.2rem; margin: 0; }
   .gh__befund p, .gh.eng .gh__befund { display: none; }
+  .gh__pfeil path { stroke-width: 4; }
+  .gh.quer::after { background: linear-gradient(90deg, rgba(6, 18, 48, .93), rgba(6, 18, 48, .86) 44%, rgba(6, 18, 48, .4) 62%, rgba(6, 18, 48, 0) 78%), linear-gradient(0deg, rgba(6, 18, 48, .95), rgba(6, 18, 48, .84) 104px, rgba(6, 18, 48, 0) 190px); }
+  .gh__posten b { white-space: nowrap; }
   .gh__zahl { font-size: 1.75rem; margin: 0; }
   .gh__akte { left: var(--seite); right: var(--seite); grid-template-columns: 1fr; border-top: 0; }
   .gh__posten { grid-row: 2; border-top: 1px solid rgba(214, 226, 250, .34); }
@@ -63,3 +70,4 @@
 @media (min-width: 600px) and (max-width: 860px) { .gh__text .knoepfe { display: flex; margin-top: 20px; } .gh__text .knopf { width: auto; flex: none; } }
 @media (max-width: 380px) { .gh__summe small { font-size: .75rem; white-space: nowrap; } .gh__summe strong { font-size: 1.8rem; } }
 @media (prefers-reduced-motion: reduce) { .gh * { transition: none !important; } }
+@media (max-width: 345px) { .gh__posten b { font-size: .96rem; } }

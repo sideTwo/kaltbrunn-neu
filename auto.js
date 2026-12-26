@@ -1,4 +1,4 @@
-// Punkte auf dem Auto in Bildeinheiten (Foto 1800 × 1200). Beträge sind eine Beispielrechnung, kein echter Fall.
+// Punkte auf dem Auto in Bildeinheiten (Foto 1800 × 1200). Beträge sind eine Beispielrechnung (Vertragswerkstatt, Neuteile, Lack), kein echter Fall.
 window.AUTO = {
   auto: { src: "bilder/auto.avif", x: 50, y: 130, w: 1730, h: 870 },
   schatten: { src: "bilder/naeh.avif", x: -240, y: 745, w: 2280, h: 454.86 }, // Originalboden mit echtem Schatten
@@ -11,9 +11,9 @@ window.AUTO = {
   nah: 1.35, nahHandy: 1.25, // so viel näher als „ganzes Auto“
  
   stellen: [
-    { name: "Stoßfänger vorn", befund: "Riss von 25 bis 70 cm Höhe", betrag: 2480, achse: .85, x: 470, y: 700, px: 462, py: 690 },
-    { name: "Haube und Scheinwerfer", befund: "Blech gefaltet, Glas gerissen", betrag: 4350, achse: .8, x: 672, y: 500, px: 700, py: 505 },
-    { name: "Tür vorn", befund: "Delle und Kratzer, 65 bis 80 cm hoch", betrag: 1390, achse: 0, x: 1355, y: 535, px: 1330, py: 540 },
-    { name: "Tür hinten", befund: "Kratzer, 75 bis 90 cm hoch", betrag: 1260, achse: -.25, x: 1500, y: 505, px: 1520, py: 506 },
+    { name: "Stoßfänger vorn", befund: "Riss von 25 bis 70 cm Höhe", betrag: 5870, achse: .85, x: 470, y: 700, px: 462, py: 690 },
+    { name: "Haube und Scheinwerfer", befund: "Blech gefaltet, Glas gerissen", betrag: 11240, achse: .8, x: 672, y: 500, px: 700, py: 505 },
+    { name: "Tür vorn", befund: "Delle und Kratzer, 65 bis 80 cm hoch", betrag: 5460, achse: 0, x: 1355, y: 535, px: 1330, py: 540 },
+    { name: "Tür hinten", befund: "Kratzer, 75 bis 90 cm hoch", betrag: 3480, achse: -.25, x: 1500, y: 505, px: 1520, py: 506 },
   ],
 };
