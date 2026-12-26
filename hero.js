@@ -12,7 +12,7 @@
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches, N = A.stellen.length, GESAMT = A.stellen.reduce((s, x) => s + x.betrag, 0);
 
   // Tempo in Metern je Sekunde, Zeiten in Sekunden
-  const TEMPO = { schleich: .034, normal: .62, weiter: 1.7 }, ZEIT = { titel: .9, stelle: 2.8, anlauf: .8 };
+  const TEMPO = { schleich: .034, normal: .5, weiter: 1.7 }, ZEIT = { titel: .9, stelle: 2.8, anlauf: .8 };
 
   /* ---------- Raum: Foto-Punkt + Tiefe → Punkt auf dem Bildschirm, wenn die Kamera d Meter weitergefahren ist ---------- */
   const zr = new Uint16Array(Uint8Array.from(atob(T.d), (x) => x.charCodeAt(0)).buffer), zAn = (i, j) => T.z0 + zr[kl(j, 0, T.m - 1) * T.n + kl(i, 0, T.n - 1)] / 65535 * T.zw;
@@ -32,15 +32,16 @@
   function fahrplan() {
     const m = schmal(); vw = gh.clientWidth; vh = gh.clientHeight; 
     const boden = akte.offsetTop, tr = text.offsetLeft + $(".knoepfe").lastElementChild.offsetLeft + $(".knoepfe").lastElementChild.offsetWidth, tu = text.offsetTop + text.offsetHeight;
-    // Größe: am PC füllt das Auto die Höhe, am Handy bleibt die Haube unter dem Text
-    S = m ? kl((boden - tu + 20) / 690, .42, .8) : Math.max((boden - 30) / A.hoch, vw / 1900);
+    // Größe: 1 = ganzes Auto in der Höhe (am Handy Haube unter dem Text), A.nah holt die Kamera näher heran
+    const nah = m ? A.nahHandy : A.nah; S = nah * (m ? kl((boden - tu + 20) / 690, .42, .8) : Math.max((boden - 30) / A.hoch, vw / 1900));
     textEnde = m ? tu : 0; gh.style.setProperty("--tu", textEnde + "px"); // bis hier bleibt der Schleier dicht
     gh.classList.toggle("eng", m && boden - tu < 330); // wenig Höhe: Der Betrag zählt dann nur unten in der Leiste
     yh = boden - (m ? 4 : 6) - (m ? A.unterHandy : A.unter) * S;
     // Blickachse: An der Front steht die Kamera fast wie im Foto, sonst verzieht sich die abgewandte Seite. Nach hinten schwenkt sie leicht mit.
     const ziel = vw * (m ? .5 : .63), achse = A.stellen.map((e) => ziel + e.achse * 442 * S);
-    D0 = fahrtBis(A.nase, m ? vw * mix(.32, .13, kl((S - .42) / .15)) : Math.max(tr + 30, vw * .5), achse[0]);
-    D = A.stellen.map((e, i) => fahrtBis(e, ziel, achse[i])); schwenk = [[D0, achse[0]], ...D.map((d, i) => [d, achse[i]])]; const raus_ = fahrtBis(A.heck, -50, achse[3]); // Ende: Das Heck ist links aus dem Bild
+    D = A.stellen.map((e, i) => fahrtBis(e, ziel, achse[i]));
+    D0 = Math.min(D[0] - .3, fahrtBis(A.nase, m ? vw * mix(.32, .13, kl((S - .42) / .15)) : Math.max(tr + 30, vw * .5), achse[0])); // Start immer vor dem ersten Schaden
+    schwenk = [[D0, achse[0]], ...D.map((d, i) => [d, achse[i]])]; const raus_ = fahrtBis(A.heck, -50, achse[3]); // Ende: Das Heck ist links aus dem Bild
     schwenk.push([raus_ + 1, achse[3]]);
     const s = TEMPO.schleich, halb = s * ZEIT.stelle / 2; plan = []; an = []; ab = []; let ort = D0, t = 0;
     const dazu = (a) => { plan.push({ ...a, ab: t, ort }); t += a.T; ort += a.weg; };
@@ -116,8 +117,8 @@
   const U = window.RUNDE, video = U && !ruhig && !(navigator.connection || {}).saveData ? document.createElement("video") : null; let runde = null, medien = -1, kaputt = false;
   const reihe = (p, x) => { x = kl(x, 0, p.length - 1); const i = Math.min(p.length - 2, x | 0); return p[i].map((v, k) => mix(v, p[i + 1][k], x - i)); };
   function ausschnitt(z) { // wie das Video im Fenster liegt; links und oben darf es fehlen, dort ist der Schleier fast deckend
-    const m = schmal(), o = m ? textEnde - 6 : 0, h = Math.max(m ? vh - o - 40 : vh, vw * 9 / 16), b = h * 16 / 9, q = reihe(m ? U.mitteHandy : U.mitte, z / U.schluss * ((m ? U.mitteHandy : U.mitte).length - 1))[0];
-    const x = kl(vw * (m ? .5 : .64) - q / 1280 * b, vw - b, m ? 0 : vw * .15), y = m ? vh - 40 - h : (vh - h) * .6; return [x, y, b, h]; }
+    const m = schmal(), o = m ? textEnde - 6 : 0, f = m ? vh - o - 40 : vh, h = Math.max(f, vw * 9 / 16) * (m ? U.nahHandy : U.nah), b = h * 16 / 9, q = reihe(m ? U.mitteHandy : U.mitte, z / U.schluss * ((m ? U.mitteHandy : U.mitte).length - 1))[0];
+    const x = kl(vw * (m ? .5 : .64) - q / 1280 * b, vw - b, m ? 0 : vw * .15), y = o + (f - h) * U.hoch; return [x, y, b, h]; }
   const bereitZurRunde = () => video && !kaputt && video.readyState >= 3;
   function starteRunde() { runde = { t: 0, d: ortBei(ab[N - 1]), spielt: false, T: U.hin, ende: U.hin + U.schluss + U.zurueck }; video.currentTime = 0; medien = -1; }
   function lageRunde() { // Filmlage während der Runde
