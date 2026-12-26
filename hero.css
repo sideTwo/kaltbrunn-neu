@@ -3,7 +3,7 @@
 .gh { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #1a2740; isolation: isolate; }
 .gh__bild, .gh canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gh__bild { object-fit: cover; object-position: 100% 100%; max-width: none; }
-.gh:not(.js) .gh__akte, .gh:not(.js) .gh__befund { display: none; }
+.gh:not(.js) .gh__akte, .gh:not(.js) .gh__befund, .gh:not(.js) .gh__pfeil { display: none; }
 .gh__ki { position: absolute; z-index: 2; right: var(--seite); bottom: 16px; font-size: .88rem; color: #dbe4f5; } .gh.js .gh__ki { display: none; }
 .gh canvas { display: block; opacity: 0; transition: opacity .35s; } .gh.bereit canvas { opacity: 1; }
 /* Schleier: links und unten dunkel für die Schrift, rechts bleibt das Foto in echten Farben */
@@ -13,8 +13,8 @@
 .gh__text .lead { margin: 0 0 30px; max-width: 25em; font-size: clamp(1.13rem, 1.35vw, 1.3rem); font-weight: 500; color: #dbe4f5; }
 
 /* Pfeil von der Karte zum Schaden */
-.gh__pfeil { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .25s; filter: drop-shadow(0 0 3px rgba(6, 18, 48, .85)) drop-shadow(0 2px 8px rgba(6, 18, 48, .5)); }
-.gh__pfeil.da { opacity: 1; } .gh__pfeil path { fill: none; stroke: #f7f9fd; stroke-width: 5; } .gh__pfeil path + path { fill: #f7f9fd; stroke-width: 3; stroke-linejoin: round; }
+.gh__pfeil { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.gh__pfeil.da { opacity: 1; } .gh__pfeil path { fill: none; stroke: #f7f9fd; stroke-width: 5; } .gh__pfeil path:nth-child(4) { fill: #f7f9fd; stroke-width: 3; stroke-linejoin: round; } .gh__pfeil .k { stroke: rgba(6, 18, 48, .5); stroke-width: 10; stroke-linejoin: round; }
 
 /* Befund am Schaden: Bauteil, Befund, Betrag zählt hoch */
 .gh__befund { position: absolute; z-index: 3; left: 0; top: 0; width: 344px; padding: 18px 22px 17px; border-radius: 18px; background: var(--papier); box-shadow: var(--hebung-hoch); opacity: 0; visibility: hidden; transition: opacity .25s, transform .5s var(--aus), visibility 0s .3s; transform: translateY(18px); }
@@ -44,8 +44,8 @@
 
 @media (min-width: 1500px) { .gh::after { --l: calc((100vw - var(--breite)) / 2); background: linear-gradient(90deg, rgba(6, 18, 48, .94), rgba(6, 18, 48, .9) calc(var(--l) + 380px), rgba(6, 18, 48, .66) calc(var(--l) + 560px), rgba(6, 18, 48, .14) calc(var(--l) + 780px), rgba(6, 18, 48, 0) calc(var(--l) + 900px)), linear-gradient(0deg, rgba(6, 18, 48, .92), rgba(6, 18, 48, .7) 110px, rgba(6, 18, 48, 0) 230px); } }
 @media (max-width: 860px) {
-  .gh { height: calc(100svh - 86px); min-height: 520px; }
-  .gh::after { background: linear-gradient(180deg, rgba(6, 18, 48, .95), rgba(6, 18, 48, .9) max(31%, var(--tu, 0px) - 22px), rgba(6, 18, 48, .42) max(40%, var(--tu, 0px) + 24px), rgba(6, 18, 48, 0) max(49%, var(--tu, 0px) + 80px)), linear-gradient(0deg, rgba(6, 18, 48, .95), rgba(6, 18, 48, .84) 104px, rgba(6, 18, 48, 0) 190px); }
+  .gh { height: 100svh; min-height: 480px; } .gh.quer { min-height: 340px; }
+  .gh::after { background: linear-gradient(180deg, rgba(6, 18, 48, .95), rgba(6, 18, 48, .9) max(31%, var(--tu, 0px) - 22px), rgba(6, 18, 48, .42) max(40%, var(--tu, 0px) + 24px), rgba(6, 18, 48, 0) max(49%, var(--tu, 0px) + 80px)), linear-gradient(0deg, rgba(6, 18, 48, .95), rgba(6, 18, 48, .86) calc(var(--bo, 190px) - 12px), rgba(6, 18, 48, 0) calc(var(--bo, 190px) + 70px)); }
   .gh__text { left: var(--seite); right: var(--seite); width: auto; top: calc(var(--kopf) + 10px); bottom: auto; display: block; }
   .gh__text h1 { font-size: clamp(2.5rem, 11.6vw, 3.4rem); margin-bottom: 10px; }
   .gh__text .lead { font-size: 1.1rem; line-height: 1.4; margin-bottom: 0; }
@@ -53,8 +53,8 @@
   .gh__befund { left: var(--seite); width: auto; display: flex; align-items: baseline; gap: 12px; padding: 9px 16px; border-radius: 14px; }
   .gh__befund h2 { font-size: 1.2rem; margin: 0; }
   .gh__befund p, .gh.eng .gh__befund { display: none; }
-  .gh__pfeil path { stroke-width: 4; }
-  .gh.quer::after { background: linear-gradient(90deg, rgba(6, 18, 48, .93), rgba(6, 18, 48, .86) 44%, rgba(6, 18, 48, .4) 62%, rgba(6, 18, 48, 0) 78%), linear-gradient(0deg, rgba(6, 18, 48, .95), rgba(6, 18, 48, .84) 104px, rgba(6, 18, 48, 0) 190px); }
+  .gh__pfeil path { stroke-width: 4; } .gh__pfeil .k { stroke-width: 8; }
+  .gh.quer::after { background: linear-gradient(90deg, rgba(6, 18, 48, .93), rgba(6, 18, 48, .86) 44%, rgba(6, 18, 48, .4) 62%, rgba(6, 18, 48, 0) 78%), linear-gradient(0deg, rgba(6, 18, 48, .95), rgba(6, 18, 48, .86) calc(var(--bo, 150px) - 12px), rgba(6, 18, 48, 0) calc(var(--bo, 150px) + 50px)); }
   .gh__posten b { white-space: nowrap; }
   .gh__zahl { font-size: 1.75rem; margin: 0; }
   .gh__akte { left: var(--seite); right: var(--seite); grid-template-columns: 1fr; border-top: 0; }
@@ -71,3 +71,13 @@
 @media (max-width: 380px) { .gh__summe small { font-size: .75rem; white-space: nowrap; } .gh__summe strong { font-size: 1.8rem; } }
 @media (prefers-reduced-motion: reduce) { .gh * { transition: none !important; } }
 @media (max-width: 345px) { .gh__posten b { font-size: .96rem; } }
+/* Wenig Höhe (Handy mit Browserleiste): Beträge je Teil stehen schon in der Karte, unten bleiben Fortschritt und Summe */
+@media (max-width: 860px) {
+  .gh.knapp .gh__posten button, .gh.quer .gh__posten button { display: block; min-height: 0; height: 14px; padding: 0; pointer-events: none; }
+  .gh.knapp .gh__posten span, .gh.knapp .gh__posten b, .gh.quer .gh__posten span, .gh.quer .gh__posten b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gh.eng .gh__posten button { height: 28px; padding-top: 5px; } .gh.eng .gh__posten span { position: static; width: auto; height: auto; clip-path: none; font-size: .84rem; opacity: .7; } .gh.eng .gh__posten .an span { opacity: 1; color: #fff; font-weight: 600; }
+  .gh.quer .gh__befund, .gh.quer .gh__text .knoepfe { display: none; } .gh.quer .gh__text { right: 50vw; top: var(--kopf); } .gh.quer .gh__text h1 { font-size: 2.5rem; margin-bottom: 6px; } .gh.quer .gh__text .lead { font-size: 1rem; hyphens: none; }
+}
+@media (max-width: 599px) { .gh__text .lead { font-size: clamp(.95rem, calc((100vw - 32px) * .048), 1.1rem); } }
+@media (max-width: 700px) { .gh__ki { bottom: 88px; } .gh__akte { bottom: 80px; } .gh.eng .gh__akte { bottom: 84px; } .gh.quer { min-height: 400px; } } /* so weit reicht die Anrufleiste */
+@media (max-width: 385px) { .gh__befund { gap: 9px; padding: 9px 12px; } .gh__befund h2 { font-size: 1.08rem; white-space: nowrap; } .gh__zahl { font-size: 1.55rem; } }

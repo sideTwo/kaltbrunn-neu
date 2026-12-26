@@ -11,6 +11,9 @@
   const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, p) => a + (b - a) * p, raus = (p) => 1 - (1 - kl(p)) ** 4, inout = (p) => (p = kl(p), p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches, N = A.stellen.length, GESAMT = A.stellen.reduce((s, x) => s + x.betrag, 0);
 
+  // Handys laden kleinere Bilder und ein leichteres Video
+  const handy = matchMedia("(max-width: 599px), (max-height: 480px) and (max-width: 960px)").matches, datei = (s) => (handy ? s.replace(/(\.\w+)$/, "-handy$1") : s);
+
   // Tempo in Metern je Sekunde, Zeiten in Sekunden
   const TEMPO = { schleich: .034, normal: .5, weiter: 1.7 }, ZEIT = { titel: .9, stelle: 2.8, anlauf: .8 };
 
@@ -31,12 +34,12 @@
   function wegBei(a, t) { if (t <= a.r1) return a.va * t + (a.vp - a.va) * a.r1 * Sm(t / a.r1); const w1 = (a.va + a.vp) / 2 * a.r1; if (t <= a.r1 + a.h) return w1 + a.vp * (t - a.r1); const q = a.T - t; return a.weg - (a.vb * q + (a.vp - a.vb) * a.r2 * Sm(q / a.r2)); }
   function fahrplan() {
     const m = schmal(); vw = gh.clientWidth; vh = gh.clientHeight; 
+    quer = m && vw > vh * 1.25; // Handy quer: Text links, Auto rechts wie am PC
+    for (const [k, an_] of [["quer", quer], ["knapp", m && !quer && vh < 730], ["eng", m && !quer && vh < 600]]) gh.classList.toggle(k, an_); // wenig Höhe: Leiste unten schmaler, zuletzt ohne Karte
     const boden = akte.offsetTop, tr = text.offsetLeft + $(".knoepfe").lastElementChild.offsetLeft + $(".knoepfe").lastElementChild.offsetWidth, tu = text.offsetTop + text.offsetHeight;
     // Größe: 1 = ganzes Auto in der Höhe (am Handy Haube unter dem Text), A.nah holt die Kamera näher heran
-    quer = m && vw > vh * 1.25; // Handy quer: Text links, Auto rechts wie am PC
-    const nah = m ? A.nahHandy : A.nah; S = nah * (m ? kl((boden - tu + 20) / 690, .42, .8) : Math.max((boden - 30) / A.hoch, vw / 1900));
-    gh.classList.toggle("quer", quer); textEnde = m && !quer ? tu : 0; gh.style.setProperty("--tu", textEnde + "px"); // bis hier bleibt der Schleier dicht
-    gh.classList.toggle("eng", m && boden - tu < 330); // wenig Höhe: Der Betrag zählt dann nur unten in der Leiste
+    const nah = m ? A.nahHandy : A.nah; S = nah * (m ? kl((boden - tu + 20) / 690, quer || vh < 600 ? .4 : .5, .8) : Math.max((boden - 30) / A.hoch, vw / 1900));
+    textEnde = m && !quer ? tu : 0; gh.style.setProperty("--tu", textEnde + "px"); gh.style.setProperty("--bo", vh - boden + "px"); // bis hier bleibt der Schleier dicht
     if (!befund.querySelector("h2").textContent) { befund.querySelector("h2").textContent = A.stellen[0].name; befund.querySelector("p").textContent = A.stellen[0].befund; }
     if (schmal()) { befund.style.left = ""; befund.style.top = text.offsetTop + text.offsetHeight + 12 + "px"; } else { const b = befund.offsetWidth; const bx = Math.round(Math.min(akte.offsetLeft + akte.offsetWidth - b, vw * .63 + Math.max(150, vw * .12))), by = Math.round(text.offsetTop + 26); befund.style.left = bx + "px"; befund.style.top = by + "px"; } kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight };
     yh = boden - (m ? 4 : 6) - (m ? A.unterHandy : A.unter) * S;
@@ -45,7 +48,7 @@
     D = A.stellen.map((e, i) => fahrtBis(e, ziel, achse[i]));
     D0 = Math.min(D[0] - .3, fahrtBis(A.nase, m && !quer ? vw * mix(.32, .13, kl((S - .42) / .15)) : Math.max(tr + 30, vw * .5), achse[0])); // Start immer vor dem ersten Schaden
     // Platz für den Pfeil: Liegt ein Schaden zu dicht an der Karte (am Handy am Text), rückt das Auto tiefer
-    if (!quer) { const orte = A.stellen.map((e, i) => (mx = achse[i], wo(e.px, e.py, D[i]))), unten = kasten.b ? kasten.y + kasten.h : tu; const fehlt = Math.max(0, ...orte.map((o) => (m || kasten.x - o.x < 95 ? unten + 62 - o.y : 0))); yh += Math.min(fehlt, Math.max(0, boden - 16 - Math.max(...orte.map((o) => o.y)))); }
+    { const orte = A.stellen.map((e, i) => (mx = achse[i], wo(e.px, e.py, D[i]))), unten = quer ? 62 : kasten.b ? kasten.y + kasten.h : tu; const fehlt = Math.max(0, ...orte.map((o) => (m || kasten.x - o.x < 95 ? unten + 62 - o.y : 0))); yh += Math.min(fehlt, Math.max(0, boden - 16 - Math.max(...orte.map((o) => o.y)))); }
     schwenk = [[D0, achse[0]], ...D.map((d, i) => [d, achse[i]])]; const raus_ = fahrtBis(A.heck, -50, achse[3]); // Ende: Das Heck ist links aus dem Bild
     schwenk.push([raus_ + 1, achse[3]]);
     const s = TEMPO.schleich, halb = s * ZEIT.stelle / 2; plan = []; an = []; ab = []; let ort = D0, t = 0;
@@ -146,15 +149,16 @@
     if (imVideo) videoBild(); else if (z >= U.schluss && !video.paused) video.pause();
     if (runde.t >= runde.ende) { video.pause(); runde = null; t = 0; }
   }
-  if (video) { Object.assign(video, { muted: true, playsInline: true, preload: "auto" }); video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.addEventListener("error", () => { if (video.src.startsWith("blob:")) { video.src = U.src; video.load(); } else kaputt = true; }); if (video.requestVideoFrameCallback) { const r = (_, m) => { medien = m.mediaTime; video.requestVideoFrameCallback(r); }; video.requestVideoFrameCallback(r); } }
-  let geholt = false; const holeVideo = () => { if (!video || geholt) return; geholt = true; fetch(U.src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => URL.createObjectURL(b.type === "video/mp4" ? b : new Blob([b], { type: "video/mp4" }))).catch(() => U.src).then((q) => { video.src = q; video.load(); return video.play().then(() => { if (!runde) video.pause(); }); }).catch(() => {}); }; // kurz anspielen: iPhones laden sonst nicht vor
+  if (video) { Object.assign(video, { muted: true, playsInline: true, preload: "auto" }); video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.addEventListener("error", () => { if (video.src.startsWith("blob:")) { video.src = datei(U.src); video.load(); } else kaputt = true; }); if (video.requestVideoFrameCallback) { const r = (_, m) => { medien = m.mediaTime; video.requestVideoFrameCallback(r); }; video.requestVideoFrameCallback(r); } }
+  let geholt = false; const holeVideo = () => { if (!video || geholt || (navigator.connection || {}).saveData) return; geholt = true; fetch(datei(U.src)).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => URL.createObjectURL(b.type === "video/mp4" ? b : new Blob([b], { type: "video/mp4" }))).catch(() => datei(U.src)).then((q) => { video.src = q; video.load(); return video.play().then(() => { if (!runde) video.pause(); }); }).catch(() => {}); }; // kurz anspielen: iPhones laden sonst nicht vor
   // erst wenn der Film schon läuft; ganz in den Speicher, damit nichts hakt und der Sprung zum Anfang immer geht
 
   /* ---------- Zeichnen ---------- */
   const bilder = {};
   const lade = (src) => new Promise((ok, nein) => { const i = new Image(); i.decoding = "async"; i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(bilder[src] = i)); i.onerror = nein; i.src = src; });
+  let cvVoll = true;
   function male(L_) {
-    const d = L_.d; mx = achseBei(d); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingQuality = "high";
+    const d = L_.d; mx = achseBei(d); if (cvVoll) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); } cvVoll = L_.dunkel > 0 || alt.ab;
     if (L_.dunkel > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(6, 18, 48, ${L_.dunkel})`; c.fillRect(0, 0, cv.width, cv.height); } // Abblende in der Runde
     male3d(L_);
     if (alt.ab) { const q = (performance.now() - alt.ab) / BLENDE; if (q >= 1) alt.ab = 0; else { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - q * q * (3 - 2 * q); c.drawImage(alt.bild, 0, 0); c.globalAlpha = 1; } }
@@ -162,25 +166,26 @@
   }
 
   /* ---------- Pfeil: kommt aus der Karte, die Spitze liegt am Schaden und bleibt beim Fahren dort ---------- */
-  befund.insertAdjacentHTML("beforebegin", '<svg class="gh__pfeil" aria-hidden="true"><path/><path/></svg>');
-  const pfeil = $(".gh__pfeil"), striche = pfeil.querySelectorAll("path");
+  befund.insertAdjacentHTML("beforebegin", '<svg class="gh__pfeil" aria-hidden="true"><path class="k"/><path class="k"/><path/><path/></svg>');
+  const pfeil = $(".gh__pfeil"), striche = pfeil.querySelectorAll("path"); let pfeilAlt = "";
   function zeiger(L_) {
     const da = L_.i >= 0 && L_.z[L_.i] > 0; pfeil.classList.toggle("da", da); if (zeigtI < 0 || !da && !L_.d) return;
     const e = A.stellen[zeigtI], o = wo(e.px, e.py, L_.d), k = kasten, m = schmal(), kopf = m ? 17 : 25;
     let x, y; // Anfang an der Karte: unten, wenn der Schaden tiefer liegt, sonst an der linken Seite
-    if (!k.b) { x = o.x + (quer ? 46 : 26); y = quer ? o.y - 72 : textEnde + 8; } else if (m || o.y > k.y + k.h + 45) { x = kl(o.x + (m ? 0 : 60), k.x + 34, k.x + k.b - 34); y = k.y + k.h - 4; } else { x = k.x + 4; y = kl(o.y - 46, k.y + 34, k.y + k.h - 30); }
+    if (!k.b) { x = o.x + (quer ? -70 : 26); y = quer ? o.y - 40 : textEnde + 8; } else if (m || o.y > k.y + k.h + 45) { x = kl(o.x + (m ? 0 : 60), k.x + 34, k.x + k.b - 34); y = k.y + k.h - 4; } else { x = k.x + 4; y = kl(o.y - 46, k.y + 34, k.y + k.h - 30); }
     const l = Math.hypot(o.x - x, o.y - y) || 1, ux = (o.x - x) / l, uy = (o.y - y) / l, p = da ? raus(Math.min(1, L_.z[L_.i] * 3.5)) : 1, w = Math.max(kopf + 6, (l - 5) * p), sx = x + ux * w, sy = y + uy * w, hx = sx - ux * kopf, hy = sy - uy * kopf, q = kopf * .56;
-    const f = (n) => n.toFixed(1); striche[0].setAttribute("d", `M${f(x)} ${f(y)}L${f(hx + ux * 3)} ${f(hy + uy * 3)}`);
-    striche[1].setAttribute("d", `M${f(sx)} ${f(sy)}L${f(hx - uy * q)} ${f(hy + ux * q)}L${f(hx + uy * q)} ${f(hy - ux * q)}Z`);
+    const f = (n) => n.toFixed(1), linie = `M${f(x)} ${f(y)}L${f(hx + ux * 3)} ${f(hy + uy * 3)}`, spitze = `M${f(sx)} ${f(sy)}L${f(hx - uy * q)} ${f(hy + ux * q)}L${f(hx + uy * q)} ${f(hy - ux * q)}Z`;
+    if (linie + spitze !== pfeilAlt) { pfeilAlt = linie + spitze; striche.forEach((s, i) => s.setAttribute("d", i % 2 ? spitze : linie)); }
   }
 
   /* ---------- Oberfläche ---------- */
   let zeigtI = -1, drin = "";
+  const setz = (el, txt) => { if (el.zuletzt !== txt) el.textContent = el.zuletzt = txt; }; // unveränderten Text nicht neu setzen, das spart auf dem Handy Rechenzeit
   function oberflaeche(L_) {
     if (L_.i >= 0 && L_.i !== zeigtI) { const e = A.stellen[L_.i]; befund.querySelector("h2").textContent = e.name; befund.querySelector("p").textContent = e.befund; zeigtI = L_.i; kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight }; }
-    befund.classList.toggle("da", L_.i >= 0); if (zeigtI >= 0) zahl.textContent = euro(A.stellen[zeigtI].betrag * L_.z[zeigtI]);
-    summe.textContent = euro(L_.summe);
-    posten.forEach((li, i) => { const z = L_.frei ? 1 : L_.z[i], fertig = z >= 1 && i !== L_.i; li.classList.toggle("fertig", fertig || z > .999); li.classList.toggle("an", i === L_.i); li.firstElementChild.style.setProperty("--voll", L_.voll[i]); li.querySelector("b").textContent = euro(A.stellen[i].betrag * z); });
+    befund.classList.toggle("da", L_.i >= 0); if (zeigtI >= 0) setz(zahl, euro(A.stellen[zeigtI].betrag * L_.z[zeigtI]));
+    setz(summe, euro(L_.summe));
+    posten.forEach((li, i) => { const z = L_.frei ? 1 : L_.z[i], fertig = z >= 1 && i !== L_.i; li.classList.toggle("fertig", fertig || z > .999); li.classList.toggle("an", i === L_.i); const v = L_.voll[i].toFixed(3); if (li.voll !== v) li.firstElementChild.style.setProperty("--voll", li.voll = v); setz(li.b ||= li.querySelector("b"), euro(A.stellen[i].betrag * z)); });
     const zustand = frei && frei.i >= 0 ? "ganz" : laeuft ? "halt" : t >= ENDE ? "neu" : "weiter";
     if (zustand !== drin) { drin = zustand; const [txt, d] = { halt: ["Anhalten", "M9 6v12M15 6v12"], weiter: ["Weiter", "M8 5.5v13l10.5-6.5Z"], neu: ["Noch einmal ansehen", "M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"], ganz: ["Film weiter ansehen", "M8 5.5v13l10.5-6.5Z"] }[zustand]; steuer.title = txt; steuer.setAttribute("aria-label", txt); steuer.querySelector("path").setAttribute("d", d); }
   }
@@ -199,7 +204,8 @@
     los();
   }
   new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) los(); else if (runde) video.pause(); }).observe(gh);
-  document.addEventListener("visibilitychange", () => { if (document.hidden && runde) video.pause(); los(); }); addEventListener("resize", groesse);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && runde) video.pause(); los(); }); addEventListener("resize", () => { if (gh.clientWidth !== vw || gh.clientHeight !== vh || Math.min(2, devicePixelRatio || 1) !== dpr) groesse(); }); // Browserleiste klappt beim Scrollen ein: nichts neu aufbauen
+  cg.addEventListener("webglcontextlost", () => { bereit = false; if (video) video.pause(); gh.classList.remove("js", "bereit"); }); // Handy räumt den Grafikspeicher: Standbild zeigen
 
   function zu(i) { // per Klick gerade zu einer Stelle fahren
     if (runde) { const d = i < 0 ? D0 : D[i]; blende(); video.pause(); runde = null; t = ab[N - 1]; frei = { von: d + .3, nach: d, i, seit: performance.now(), T: 1 }; laeuft = true; return los(); }
@@ -214,7 +220,7 @@
   if (fest !== null) t = +fest; document.fonts.ready.then(groesse);
   const zeigRunde = async (x) => { laeuft = false; holeVideo(); for (let i = 0; i < 100 && video.readyState < 4; i++) await new Promise((r) => setTimeout(r, 50)); starteRunde(); if (x > runde.T) { video.currentTime = Math.min(U.dauer - .02, x - runde.T + .001); while (video.seeking) await new Promise((r) => setTimeout(r, 20)); medien = x - runde.T; videoBild(); } runde.t = x; bild(performance.now()); return runde; }; // Prüfhilfe: Moment der Runde zeigen
   window.__hero = { runde: (x) => (x === undefined ? runde : zeigRunde(x)), video, ort: (x) => (x === undefined ? (runde ? lageRunde() : frei ? lageFrei(performance.now()) : lage(t)).d : ortBei(x)), zeit: (x) => { t = x; runde = frei = null; bild(performance.now()); }, zu, achse: (x) => achseBei(ortBei(x)), plan: () => ({ an, ab, ENDE, S, D0, D }) };
-  const B = [["auto", A.auto.src, "deckung"], ["schatten", A.schatten.src, "deckung"], ["platz", P.src, "spiegel"], ["boden", A.boden, "reihe"]];
+  const B = [["auto", datei(A.auto.src), "deckung"], ["schatten", datei(A.schatten.src), "deckung"], ["platz", datei(P.src), "spiegel"], ["boden", datei(A.boden), "reihe"]];
   Promise.all([...B.map(([, s]) => lade(s)), document.fonts.ready]).then(() => { for (const [n, s, art] of B) textur(n, bilder[s], art); fahrplan(); bild(performance.now()); gh.classList.add("bereit"); bereit = true; letzte = performance.now(); los(); document.documentElement.dataset.bereit = "1"; })
     .catch((e) => { console.warn(e); gh.classList.remove("js", "bereit"); }); // Bild fehlt: Standbild bleibt stehen
 })();
