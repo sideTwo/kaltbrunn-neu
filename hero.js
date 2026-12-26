@@ -18,8 +18,8 @@
   const zr = new Uint16Array(Uint8Array.from(atob(T.d), (x) => x.charCodeAt(0)).buffer), zAn = (i, j) => T.z0 + zr[kl(j, 0, T.m - 1) * T.n + kl(i, 0, T.n - 1)] / 65535 * T.zw;
   function tiefe(u, v) { const x = kl((u - T.x0) / T.st, 0, T.n - 1.001), y = kl((v - T.y0) / T.st, 0, T.m - 1.001), i = x | 0, j = y | 0, a = x - i, b = y - j; return mix(mix(zAn(i, j), zAn(i + 1, j), a), mix(zAn(i, j + 1), zAn(i + 1, j + 1), a), b); }
   const bodenZ = (u, v) => K.hoehe / ((v - K.v0) / K.f);
-  let vw = 0, vh = 0, dpr = 1, S = 1, mx = 0, yh = 0, frK = null; // frK: freie Kamera in der Runde
-  function wo(u, v, d, z = tiefe(u, v)) { if (frK) { const { V, C } = frK, a = (u - K.u0) / K.f * z - C[0], b = (v - K.v0) / K.f * z - C[1], e = z - C[2], w = V[6] * a + V[7] * b + V[8] * e; return { x: (V[0] * a + V[1] * b + V[2] * e) / w, y: (V[3] * a + V[4] * b + V[5] * e) / w, z: w }; } const x = (u - K.u0) / K.f * z - K.ax * d, y = (v - K.v0) / K.f * z, w = z - K.az * d; return { x: mx + K.f * S * x / w, y: yh + K.f * S * y / w, z: w }; }
+  let vw = 0, vh = 0, dpr = 1, S = 1, mx = 0, yh = 0;
+  function wo(u, v, d, z = tiefe(u, v)) {  const x = (u - K.u0) / K.f * z - K.ax * d, y = (v - K.v0) / K.f * z, w = z - K.az * d; return { x: mx + K.f * S * x / w, y: yh + K.f * S * y / w, z: w }; }
   function fahrtBis(p, sx, mx) { const z = tiefe(p.x, p.y), k = (sx - mx) / (K.f * S), x = (p.x - K.u0) / K.f * z; return (x - k * z) / (K.ax - k * K.az); } // wie weit fahren, bis Punkt p bei sx steht
   const schmal = () => vw < 861;
 
@@ -98,10 +98,9 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, art === "reihe" ? gl.REPEAT : art === "spiegel" ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, art === "reihe" ? gl.REPEAT : gl.CLAMP_TO_EDGE); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
   const binde = (P, name, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[name]); gl.uniform1i(P.u[name === "auto" || name === "schatten" ? "bild" : name], i); };
   const gerade = (d) => ({ V: [K.f * S, 0, mx, 0, K.f * S, yh, 0, 0, 1], C: [K.ax * d, 0, K.az * d] }); // Kamera im Film
-  const mal = (a, b) => [0, 1, 2].flatMap((z) => [0, 1, 2].map((s) => a[z * 3] * b[s] + a[z * 3 + 1] * b[s + 3] + a[z * 3 + 2] * b[s + 6]));
   function kehrwert(m) { const [a, b, c, d, e, f, g, h, i] = m, A = e * i - f * h, D = f * g - d * i, G = d * h - e * g, q = 1 / (a * A + b * D + c * G); return [A, c * h - b * i, b * f - c * e, D, a * i - c * g, c * d - a * f, G, b * g - a * h, a * e - b * d].map((x) => x * q); }
   function male3d(L_) {
-    const { V, C } = L_.kamera || gerade(L_.d), film = L_.film; gl.viewport(0, 0, cg.width, cg.height); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
+    const { V, C } = gerade(L_.d), film = L_.film; gl.viewport(0, 0, cg.width, cg.height); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
     if (!film || film.w < 1) {
       gl.useProgram(HINTEN.p); gl.uniform4f(HINTEN.u.B, vw, vh, dpr, 0); gl.uniform3fv(HINTEN.u.C, C); gl.uniformMatrix3fv(HINTEN.u.I, true, kehrwert(V)); binde(HINTEN, "platz", 0); binde(HINTEN, "boden", 1); gl.bindVertexArray(voll); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(FLAECHE.p); const u = FLAECHE.u; gl.uniform4f(u.B, vw, vh, dpr, 0); gl.uniform3fv(u.C, C); gl.uniformMatrix3fv(u.V, true, V);
@@ -112,40 +111,33 @@
   }
 
   /* ---------- Runde ums Auto: Reset am Ende (runde.js, bilder/runde.mp4) ----------
-     Die Kamera fährt dicht an den schwarzen Lack, dort wechselt die Szene unsichtbar ins Video, das am Heck wieder aufzieht. Auf der rechten Seite taucht
-     sie wieder in den Lack und kommt links an der vorderen Tür im echten Foto heraus, zurück zur Front. */
+     Die Kamera fährt im gleichen Abstand am Heck vorbei, das Bild blendet kurz ins Dunkelblau der Seite, das Video fährt ums Heck.
+     Nach einer zweiten Abblende kommt die Kamera vorn im Film an. Kein Zoom, keine Überblendung zweier Autos. */
   const U = window.RUNDE, video = U && !ruhig && !(navigator.connection || {}).saveData ? document.createElement("video") : null; let runde = null, medien = -1, kaputt = false;
   const reihe = (p, x) => { x = kl(x, 0, p.length - 1); const i = Math.min(p.length - 2, x | 0); return p[i].map((v, k) => mix(v, p[i + 1][k], x - i)); };
   function ausschnitt(z) { // wie das Video im Fenster liegt; links und oben darf es fehlen, dort ist der Schleier fast deckend
     const m = schmal(), o = m ? textEnde - 6 : 0, h = Math.max(m ? vh - o - 40 : vh, vw * 9 / 16), b = h * 16 / 9, q = reihe(m ? U.mitteHandy : U.mitte, z / U.schluss * ((m ? U.mitteHandy : U.mitte).length - 1))[0];
-    const x = kl(vw * (m ? .5 : .64) - q / 1280 * b, vw - b, m ? 0 : vw * .15), y = m ? vh - 40 - h : (vh - h) * .6, vorn = z < U.schluss / 2, g = vorn ? 1 - weich(z / U.weg) : weich((z - U.schluss + U.rein) / U.rein); if (g <= 0) return [x, y, b, h];
-    const n = vorn ? U.nah : U.fern, k = n.lupe ** g, [zx, zy] = blick(), fx = mix(x + n.x / 1280 * b, zx, g), fy = mix(y + n.y / 720 * h, zy, g); return [fx - n.x / 1280 * b * k, fy - n.y / 720 * h * k, b * k, h * k]; }
-  const blick = () => schmal() ? [vw * .5, (textEnde + akte.offsetTop) / 2] : [vw * .66, vh * .5]; // dorthin rückt der Lack beim Schnitt
-  const vorFilm = (d, m) => [K.ax * d, K.hoehe, K.az * d, 0, 0, 0, Math.log(K.f * S), m, yh];
-  function kamera(p) { // Kamerawerte → V und C
-    const [cx, h, cz, g, n, r, f, u, v] = p, [cg, sg, cn, sn, cr, sr] = [g, n, r].flatMap((w) => [Math.cos(w), Math.sin(w)]), F = Math.exp(f), a = [cg, 0, -sg], y = [-sn * sg, cn, -sn * cg], z = [cn * sg, sn, cn * cg], X = a.map((w, i) => w * cr - y[i] * sr), Y = a.map((w, i) => w * sr + y[i] * cr);
-    const V = mal([F, 0, u, 0, F, v, 0, 0, 1], [X[0], -X[1], X[2], -Y[0], Y[1], -Y[2], z[0], -z[1], z[2]]); return { V, C: [cx, K.hoehe - h, cz] }; }
+    const x = kl(vw * (m ? .5 : .64) - q / 1280 * b, vw - b, m ? 0 : vw * .15), y = m ? vh - 40 - h : (vh - h) * .6; return [x, y, b, h]; }
   const bereitZurRunde = () => video && !kaputt && video.readyState >= 3;
   function starteRunde() { runde = { t: 0, d: ortBei(ab[N - 1]), spielt: false, T: U.hin, ende: U.hin + U.schluss + U.zurueck }; video.currentTime = 0; medien = -1; }
-  function amLack(l) { // Kamera dicht vor der Tür, Lack in Bildmitte
-    const z = tiefe(l.x, l.y), F = K.f * S * l.lupe, [zx, zy] = blick(), x = (l.x - K.u0) / K.f * z, y = K.hoehe - (l.y - K.v0) / K.f * z; return [x - .15, y, z - l.meter, 0, 0, 0, Math.log(F), zx - F * .15 / l.meter, zy]; }
   function lageRunde() { // Filmlage während der Runde
-    const t = runde.t, z = t - runde.T, y = z - U.schluss, q = ausschnitt(kl(z, 0, U.schluss)), hinten = y > -U.schluss / 2, film = hinten ? vorFilm(D0, achseBei(D0)) : vorFilm(runde.d, achseBei(runde.d)), nah = amLack(hinten ? U.front : U.lack), k = sanft(hinten ? 1 - y / U.zurueck : t / runde.T);
-    const w = hinten ? 1 - weich(y / U.schnitt + .5) : weich(z / U.schnitt + .15), zu = 1 - weich((y - .9) / 1.2), dunkel = (x) => weich(1 - Math.abs(x) / .9);
-    return { d: hinten ? D0 : runde.d, z: A.stellen.map(() => zu), i: -1, summe: GESAMT * zu, voll: A.stellen.map(() => zu), kamera: kamera(film.map((v, j) => mix(v, nah[j], k))), dFilm: runde.d, dunkel: .6 * Math.max(dunkel(z - .15), dunkel(y)), film: z >= 0 && w > 0 && tex.film ? { w, lage: q, farbe: U.farbe } : null };
+    const t = runde.t, z = t - runde.T, y = z - U.schluss, zu = 1 - weich((y - .2) / 1.2), a = Math.min(1, t / U.anlauf);
+    const d = y < 0 ? runde.d + U.tempo * (U.anlauf * Sm(a) + Math.max(0, t - U.anlauf)) + TEMPO.schleich * (a - Sm(a)) * U.anlauf : D0 - U.ankunft * (1 - sanft(kl(.5 + y / U.zurueck / 2)) ) * 2;
+    const dunkel = Math.max(weich(1 + z / U.ab) * (z < 0), weich(1 - z / U.auf) * (z >= 0 && y < -U.ab), weich(1 + y / U.ab) * (y < 0), weich(1 - y / U.auf) * (y >= 0));
+    return { d, z: A.stellen.map(() => zu), i: -1, summe: GESAMT * zu, voll: A.stellen.map(() => zu), dunkel, film: z >= 0 && y < 0 && tex.film ? { w: 1, lage: ausschnitt(z), farbe: U.farbe } : null };
   }
   const weich = (x) => (x = kl(x), x * x * (3 - 2 * x)), sanft = (x) => (x = kl(x), x * x * x * (x * (x * 6 - 15) + 10));
   function videoBild() { // aktuelles Videobild auf die Grafikkarte
     if (!tex.film) { gl.bindTexture(gl.TEXTURE_2D, tex.film = gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT], [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT]]) gl.texParameteri(gl.TEXTURE_2D, a, b); }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex.film); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, video); } catch { kaputt = true; } }
   function taktRunde(dt) { // Uhr läuft mit dem Video mit; bleibt das Video hängen, wartet sie
-    const z = runde.t - runde.T, imVideo = z >= 0 && z < U.schluss + U.schnitt;
+    const z = runde.t - runde.T, imVideo = z >= 0 && z < U.schluss;
     if (!runde.spielt && z > -.06) { runde.spielt = true; video.play().catch(() => { kaputt = true; }); }
     if (kaputt) { runde = null; return anfang(); }
     if (imVideo && video.paused && runde.spielt && !video.ended) video.play().catch(() => { kaputt = true; });
     const vz = medien >= 0 ? medien : video.currentTime; const vorn = vz + .02 - z - dt; // so weit ist das Video voraus
     runde.t += !imVideo || video.ended ? dt : vorn > .12 ? vorn + dt : vorn < -.12 ? 0 : dt + vorn * .15;
-    if (imVideo) videoBild(); else if (z >= U.schluss + U.schnitt && !video.paused) video.pause();
+    if (imVideo) videoBild(); else if (z >= U.schluss && !video.paused) video.pause();
     if (runde.t >= runde.ende) { video.pause(); runde = null; t = 0; }
   }
   if (video) { Object.assign(video, { muted: true, playsInline: true, preload: "auto" }); video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.addEventListener("error", () => { if (video.src.startsWith("blob:")) { video.src = U.src; video.load(); } else kaputt = true; }); if (video.requestVideoFrameCallback) { const r = (_, m) => { medien = m.mediaTime; video.requestVideoFrameCallback(r); }; video.requestVideoFrameCallback(r); } }
@@ -156,8 +148,8 @@
   const bilder = {};
   const lade = (src) => new Promise((ok, nein) => { const i = new Image(); i.decoding = "async"; i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(bilder[src] = i)); i.onerror = nein; i.src = src; });
   function male(L_) {
-    const d = L_.dFilm ?? L_.d; mx = achseBei(d); frK = L_.kamera || null; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingQuality = "high";
-    if (L_.dunkel > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(4, 7, 14, ${L_.dunkel})`; c.fillRect(0, 0, cv.width, cv.height); } // im Lack wird es kurz dunkel
+    const d = L_.d; mx = achseBei(d); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingQuality = "high";
+    if (L_.dunkel > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(6, 18, 48, ${L_.dunkel})`; c.fillRect(0, 0, cv.width, cv.height); } // Abblende in der Runde
     male3d(L_);
     if (alt.ab) { const q = (performance.now() - alt.ab) / BLENDE; if (q >= 1) alt.ab = 0; else { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - q * q * (3 - 2 * q); c.drawImage(alt.bild, 0, 0); c.globalAlpha = 1; } }
     if (L_.i >= 0 && L_.z[L_.i] > 0 && !schmal()) { const e = A.stellen[L_.i], o = wo(e.px, e.py, d), p = raus(L_.z[L_.i] * 2.2); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.strokeStyle = "#fbfcfd"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(o.x, o.y); c.lineTo(mix(o.x, bx, p), mix(o.y, by + 60, p)); c.stroke(); c.fillStyle = "#003da5"; c.beginPath(); c.arc(o.x, o.y, 7, 0, 7); c.fill(); c.stroke(); }
