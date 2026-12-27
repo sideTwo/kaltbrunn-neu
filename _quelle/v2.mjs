@@ -161,7 +161,7 @@ const person = (s) => `<section class="person" id="ueber-mich" aria-labelledby="
     <div class="lob__stimmen">
 ${[0, 1, 2, 5].map((n, i) => `      <blockquote id="lob-${i}"${i ? " hidden" : ""}><p>„${STIMMEN[n].text}“</p></blockquote>`).join("\n")}
       <div class="lob__wahl" role="group" aria-label="Bewertung wählen">${[0, 1, 2, 5].map((n, i) => `<button type="button" aria-pressed="${!i}" aria-controls="lob-${i}">${STIMMEN[n].name}</button>`).join("")}</div>
-      <p class="lob__quelle">Stand ${BETRIEB.bewertung.stand}. <a class="link" href="${BETRIEB.google}" rel="noopener">Alle Bewertungen bei Google</a></p>
+      <p class="lob__quelle">Stand ${BETRIEB.bewertung.stand}. Das Büro hieß früher ${BETRIEB.auchGenannt}. <a class="link" href="${BETRIEB.google}" rel="noopener">Alle Bewertungen bei Google</a></p>
     </div>
   </div>
 </section>`;

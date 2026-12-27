@@ -426,7 +426,7 @@ const ueberMich = seite({
       ["Werkstatt", "Ausbildung zum Nutzfahrzeug-Mechatroniker. Dort habe ich Fahrzeuge selbst repariert."],
       ["Studium", "Bachelor of Engineering in Maschinenbau."],
       ["Industrie", "Qualitätsingenieur bei einem Premium-Automobilhersteller. Meine Aufgabe war zu prüfen, ob so gebaut wurde, wie es sein sollte."],
-      ["Gutachter", `Ingenieurbüro Kaltbrunn, ${BETRIEB.strasse} in ${BETRIEB.ort}.`],
+      ["Gutachter", `Ingenieurbüro Kaltbrunn, ${BETRIEB.strasse} in ${BETRIEB.ort}. Früher hieß es ${BETRIEB.auchGenannt}.`],
     ])],
     ["Qualifikationen", tafel(["Qualifikation", "Was sie Ihnen nützt"], [
       ["Nutzfahrzeug-Mechatroniker", "Ich weiß aus der Werkstatt, welche Arbeitsschritte eine Reparatur braucht."],

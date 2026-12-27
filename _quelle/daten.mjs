@@ -61,8 +61,10 @@ export const LEISTUNGEN = [
 ];
 
 /* ---------- Kundenstimmen: wörtlich aus dem Google-Profil, Namen gekürzt (Stand November 2026) ---------- */
+// Wörtlich von Google. Einzige Änderung: der frühere Büroname, in eckigen Klammern kenntlich gemacht (Umbenennung laut Bilal, 27.12.2026).
+// „Nuri“ als Person bleibt stehen, so nennen ihn die Kunden
 export const STIMMEN = [
-  { name: "Andre E.", text: "Kann das Ingenieurbüro Nuri nur jedem empfehlen. Bei mir wurde ein Unfallgutachten erstellt. Super professionelle Arbeit, schnelle Termine, sehr faires Gutachten. Genau so, wie es sein soll. Es hat einfach alles gepasst!" },
+  { name: "Andre E.", text: "Kann das Ingenieurbüro [Kaltbrunn] nur jedem empfehlen. Bei mir wurde ein Unfallgutachten erstellt. Super professionelle Arbeit, schnelle Termine, sehr faires Gutachten. Genau so, wie es sein soll. Es hat einfach alles gepasst!" },
   { name: "Albi R.", text: "Ich bin mit dem Kfz-Gutachten wirklich sehr zufrieden. Nuri war von Anfang an freundlich, kompetent und zuverlässig. Er hat sich Zeit genommen, alles verständlich zu erklären, und das Gutachten wurde zügig sowie sehr sorgfältig erstellt." },
   { name: "Baris K.", text: "Herr Nuri war nicht nur sehr kompetent, sondern auch überaus freundlich und geduldig. Er hat alle meine Fragen verständlich beantwortet und den gesamten Prozess transparent erklärt. Besonders beeindruckt hat mich, wie schnell ich einen Termin erhalten habe." },
   { name: "Aysun B.", text: "Ich kann Nuri als Gutachter nur wärmstens empfehlen. Er war äußerst professionell, pünktlich und nahm sich viel Zeit, um alle Details meines Autos gründlich zu prüfen. Seine Expertise und klare Erklärung der Ergebnisse haben mir sehr geholfen, alles genau zu verstehen. Ich fühlte mich bestens betreut und geschätzt – ein Service, wie man ihn sich wünscht!" },
