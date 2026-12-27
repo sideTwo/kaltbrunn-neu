@@ -9,7 +9,7 @@ const kennung = (t) => t.replace(/&shy;/g, "").toLowerCase().replace(/ä/g, "ae"
 /* ---------- Quellen: Aktenzeichen → Eintrag ---------- */
 const WEITERE_QUELLEN = [
   { name: "BGH, 12. März 2024, VI ZR 280/22", was: "Gutachterkosten: Stellt der Gutachter mehr in Rechnung als erforderlich, geht das im Grundsatz nicht zulasten des Geschädigten.", url: "https://rewis.io/urteile/urteil/equ-12-03-2024-vi-zr-28022/" },
-  { name: "BGH, 23. November 2004, VI ZR 357/03", was: "Wertminderung: keine feste Grenze bei Alter oder Kilometerstand. Bei einem 16 Jahre alten Auto mit rund 164.000 Kilometern durfte das Gericht sie verneinen.", url: "https://dejure.org/2004,19" },
+  { name: "BGH, 23. November 2004, VI ZR 357/03", was: "Wertminderung: keine feste Grenze bei Alter oder Kilometerstand. Bei einem 16 Jahre alten Auto mit rund 164.000 Kilometern durfte das Gericht sie verneinen.", url: "https://lexetius.com/2004,3020" },
   { name: "BGH, 16. Juli 2024, VI ZR 205/23", was: "Wertminderung: wird vom Nettoverkaufspreis aus geschätzt und auch ersetzt, wenn Sie das Auto behalten.", url: "https://www.anwaltonline.com/verkehrsrecht/urteile/36918/merkantiler-minderwert-und-der-umsatzsteueranteil" },
   { name: "BGH, 13. November 2007, VI ZR 89/07", was: "130-Prozent-Regel: Wer mehr als den Wiederbeschaffungswert ersetzt haben will, muss das Auto in der Regel sechs Monate weiter nutzen.", url: "https://dejure.org/2007,647" },
   { name: "BGH, 27. September 2016, VI ZR 673/15", was: "Restwert: Sie dürfen das Unfallauto zu dem Restwert verkaufen, den Ihr Gutachter für den regionalen Markt ermittelt hat, und müssen nicht auf ein höheres Angebot der Versicherung warten.", url: "https://dejure.org/2016,42676" },
@@ -418,7 +418,7 @@ const ueberMich = seite({
   titel: "Nurettin Sogukcesme, Kfz-Sachverständiger Heppenheim",
   beschreibung: "Nurettin Sogukcesme ist Kfz-Sachverständiger in Heppenheim: gelernter Nutzfahrzeug-Mechatroniker, Ingenieur für Maschinenbau, Prozessauditor nach VDA 6.3.",
   h1: "Nurettin Sogukcesme, Kfz-Sachverständiger in Heppenheim",
-  lead: "Ich bin gelernter Nutzfahrzeug-Mechatroniker und Ingenieur für Maschinenbau. In Heppenheim schreibe ich Gutachten für Fahrzeughalter, Anwälte und Gerichte, nie im Auftrag einer Versicherung. Wer mich kennt, sagt Nuri.",
+  lead: "Ich bin gelernter Nutzfahrzeug-Mechatroniker, Ingenieur für Maschinenbau und seit mehr als 15 Jahren in der Fahrzeugbranche. In Heppenheim schreibe ich Gutachten für Fahrzeughalter, Anwälte und Gerichte, nie im Auftrag einer Versicherung. Wer mich kennt, sagt Nuri.",
   wa: "Guten Tag, ich habe eine Frage zu einem Gutachten: ", knopf: "WhatsApp schreiben",
   bild: (s) => `<figure class="skopf__bild skopf__bild--person"><img src="${s.u("bilder/nurettin-sogukcesme-256.webp")}" width="256" height="256" alt="${BETRIEB.inhaber}, Kfz-Sachverständiger in Heppenheim"></figure>`,
   teile: (s) => [
