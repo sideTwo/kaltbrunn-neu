@@ -61,29 +61,29 @@ export const LEISTUNGEN = [
 ];
 
 /* ---------- Kundenstimmen: wörtlich aus dem Google-Profil, Namen gekürzt (Stand November 2026) ---------- */
-// Wörtlich von Google. Einzige Änderung: der frühere Büroname, in eckigen Klammern kenntlich gemacht (Umbenennung laut Bilal, 27.12.2026).
+// Änderungen sind kenntlich: der frühere Büroname in eckigen Klammern (Umbenennung laut Bilal, 27.12.2026), ausgelassene Absätze als […].
 // „Nuri“ als Person bleibt stehen, so nennen ihn die Kunden
 export const STIMMEN = [
   { name: "Andre E.", text: "Kann das Ingenieurbüro [Kaltbrunn] nur jedem empfehlen. Bei mir wurde ein Unfallgutachten erstellt. Super professionelle Arbeit, schnelle Termine, sehr faires Gutachten. Genau so, wie es sein soll. Es hat einfach alles gepasst!" },
-  { name: "Albi R.", text: "Ich bin mit dem Kfz-Gutachten wirklich sehr zufrieden. Nuri war von Anfang an freundlich, kompetent und zuverlässig. Er hat sich Zeit genommen, alles verständlich zu erklären, und das Gutachten wurde zügig sowie sehr sorgfältig erstellt." },
+  { name: "Albi R.", text: "Ich bin mit dem Kfz-Gutachten wirklich sehr zufrieden. Nuri war von Anfang an freundlich, kompetent und zuverlässig. Er hat sich Zeit genommen, alles verständlich zu erklären, und das Gutachten wurde zügig sowie sehr sorgfältig erstellt. […]" },
   { name: "Baris K.", text: "Herr Nuri war nicht nur sehr kompetent, sondern auch überaus freundlich und geduldig. Er hat alle meine Fragen verständlich beantwortet und den gesamten Prozess transparent erklärt. Besonders beeindruckt hat mich, wie schnell ich einen Termin erhalten habe." },
   { name: "Aysun B.", text: "Ich kann Nuri als Gutachter nur wärmstens empfehlen. Er war äußerst professionell, pünktlich und nahm sich viel Zeit, um alle Details meines Autos gründlich zu prüfen. Seine Expertise und klare Erklärung der Ergebnisse haben mir sehr geholfen, alles genau zu verstehen. Ich fühlte mich bestens betreut und geschätzt – ein Service, wie man ihn sich wünscht!" },
-  { name: "Daniel M.", text: "Ein Freund hat mir diesen Gutachter empfohlen und es hat sich definitiv gelohnt! Die Kontaktaufnahme war schnell und unkompliziert, und wir konnten schnell einen Termin vereinbaren. Der Gutachter erwies sich als äußerst kompetent und bot mir eine ausgezeichnete Unterstützung. Ich wurde über alle Schritte gründlich aufgeklärt und stets auf dem neuesten Stand gehalten." },
+  { name: "Daniel M.", text: "Ein Freund hat mir diesen Gutachter empfohlen und es hat sich definitiv gelohnt! Die Kontaktaufnahme war schnell und unkompliziert, und wir konnten schnell einen Termin vereinbaren. Der Gutachter erwies sich als äußerst kompetent und bot mir eine ausgezeichnete Unterstützung. Ich wurde über alle Schritte gründlich aufgeklärt und stets auf dem neuesten Stand gehalten. […]" },
   { name: "Baryalei A.", text: "Nuri arbeitet schnell und professionell. Ich bin sehr zufrieden. Gutachten bei Nuri kann ich nur weiter empfehlen." },
 ];
 
 /* ---------- Anlagen: echte Aufnahmen aus abgeschlossenen Gutachten (Texte von der alten Seite, vom Kunden freigegeben) ---------- */
 export const ANLAGEN = [
   { bild: "mercedes-e-klasse-front-massstab", wagen: "Mercedes-Benz E-Klasse", titel: "Front rechts, mit Maßstab", monat: "Juli 2025",
-    text: "Der Maßstab hält die Höhe über der Fahrbahn fest, bevor das Fahrzeug bewegt wird. Danach lässt sie sich nicht mehr sauber ermitteln." },
-  { bild: "bmw-x1-streifschaden", wagen: "BMW X1", titel: "Streifschaden über beide Türen", monat: "Februar 2026",
-    text: "Langgezogener Streifschaden über hintere Tür, Schweller und Seitenwand. Die Höhe über der Fahrbahn zeigt, welche Fahrzeughöhe zum Schadenbild passt." },
+    text: "Der Maßstab hält fest, wie hoch der Schaden über der Fahrbahn sitzt. Nach der Reparatur lässt sich das nicht mehr messen." },
+  { bild: "bmw-x1-streifschaden", wagen: "BMW X1", titel: "Langgezogener Streifschaden", monat: "Februar 2026",
+    text: "Betroffen sind hintere Tür, Schweller und Seitenwand. Die Höhe über der Fahrbahn zeigt, welche Fahrzeughöhe zum Schadenbild passt." },
   { bild: "toyota-corolla-heck-links", wagen: "Toyota Corolla Hybrid", titel: "Lenkachse gebrochen", monat: "Januar 2025",
     text: "Von außen sieht man Stoßfänger und Radlauf. Dass die Achse gebrochen ist, zeigt sich erst darunter. Solche verdeckten Schäden entscheiden über die Reparaturkosten." },
   { bild: "bmw-dellensegel-lack", wagen: "BMW", titel: "Delle im Dellensegel", monat: "Mai 2025",
     text: "Eine flache Delle sieht man auf dunklem Lack kaum. Im gespiegelten Streifenmuster verzieht sie sich zum Wirbel und ist damit belegt. Mit derselben Technik prüft man in der Fertigung Oberflächen." },
   { bild: "toyota-corolla-stossfaenger", wagen: "Toyota Corolla Hybrid", titel: "Heckstoßfänger im Detail", monat: "August 2024",
-    text: "Stoßfänger großflächig eingedrückt und aufgerissen. Kunststoff federt zurück: Ohne Aufnahme im verformten Zustand lässt sich die Tiefe später nicht mehr belegen." },
+    text: "Stoßfänger großflächig eingedrückt und aufgerissen. Kunststoff kann zurückfedern. Dann lässt sich die Tiefe ohne ein Foto vom verformten Zustand kaum noch belegen." },
   { bild: "audi-a5-front-massstab", wagen: "Audi A5", titel: "Front, Aufnahme mit Maßstab", monat: "Juli 2024",
     text: "Auch ohne sichtbare Verformung gehört die Aufnahme dazu. Sie belegt den Zustand zum Zeitpunkt der Besichtigung." },
   { bild: "audi-a6-heck-rechts", wagen: "Audi A6", titel: "Heckschaden mit starker Verformung", monat: "Juni 2024",
@@ -112,20 +112,20 @@ export const GRUPPEN = [
     titel: "Kosten und Ihr Recht",
     fragen: [
       { frage: "Wer zahlt das Gutachten nach einem Unfall?", mehr: ["kosten/", "Alle Fälle in der Übersicht"],
-        antwort: "War der Unfall nicht Ihre Schuld, zahlt die Haftpflichtversicherung des Unfallverursachers das Gutachten. Die Kosten gehören zum Schaden, der Ihnen ersetzt wird. Ist die Schuld geteilt, zahlt die Gegenseite nur ihren Anteil (Haftungsquote, BGH VI ZR 133/11)." },
+        antwort: "War der Unfall nicht Ihre Schuld, zahlt die Haftpflichtversicherung des Unfallverursachers das Gutachten, sobald der Schaden über einer Bagatelle liegt. Die Kosten gehören zum Schaden, der Ihnen ersetzt wird. Ist die Schuld geteilt, zahlt die Gegenseite nur ihren Anteil (Haftungsquote, BGH VI ZR 133/11)." },
       { frage: "Darf ich den Gutachter selbst aussuchen?",
         antwort: "Ja. Nach einem unverschuldeten Unfall wählen Sie den Gutachter selbst. Sie müssen sich nicht auf einen Gutachter einlassen, den die Versicherung des Unfallgegners vorschlägt oder schickt." },
       { frage: "Ab welcher Schadenhöhe lohnt sich ein Gutachten?",
         antwort: "Bei sehr kleinen Schäden reicht oft ein Kostenvoranschlag. Die Gerichte ziehen diese Bagatellgrenze meist irgendwo zwischen 750 und 1.000 Euro. Der Bundesgerichtshof hat 2004 nicht beanstandet, dass schon bei rund 716 Euro kein Bagatellschaden mehr vorlag (VI ZR 365/03). Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer, denn hinter Stoßfängern sitzen Träger, Halter und Sensoren. Das klären wir bei der kostenlosen Erstanfrage.",
         kurz: "Meist ab 750 bis 1.000 Euro Schaden. Darunter reicht oft ein Kostenvoranschlag. Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer. Das klären wir bei der kostenlosen Erstanfrage." },
       { frage: "Was ist der Unterschied zwischen Gutachten und Kostenvoranschlag?", mehr: ["kosten/", "Beide im Vergleich"],
-        antwort: "Ein Kostenvoranschlag nennt nur den Reparaturpreis einer Werkstatt. Ein Gutachten hält zusätzlich Wertminderung, Wiederbeschaffungswert, Restwert und Reparaturdauer fest und sichert den Schaden mit Fotos als Beweis." },
+        antwort: "Ein Kostenvoranschlag nennt in der Regel nur den Reparaturpreis einer Werkstatt. Ein Gutachten hält zusätzlich Wertminderung, Wiederbeschaffungswert, Restwert und Reparaturdauer fest und sichert den Schaden mit Fotos als Beweis." },
       { frage: "Was passiert bei einem Totalschaden?", mehr: ["totalschaden/", "Totalschaden mit Rechenbeispiel"],
-        antwort: "Liegen die Reparaturkosten über dem Wiederbeschaffungswert, spricht man von einem wirtschaftlichen Totalschaden. Ersetzt wird dann in der Regel der Wiederbeschaffungswert abzüglich des Restwerts. Unter bestimmten Bedingungen dürfen Sie trotzdem reparieren lassen, bis zu 130 Prozent des Wiederbeschaffungswerts. Beide Werte stehen im Gutachten." },
+        antwort: "Liegen die Reparaturkosten über dem Wiederbeschaffungswert, spricht man von einem wirtschaftlichen Totalschaden. Ersetzt wird dann in der Regel der Wiederbeschaffungswert abzüglich des Restwerts. Unter bestimmten Bedingungen dürfen Sie trotzdem reparieren lassen, wenn Reparaturkosten und Wertminderung zusammen höchstens 130 Prozent des Wiederbeschaffungswerts ausmachen. Alle Werte stehen im Gutachten." },
       { frage: "Brauche ich bei einem Kaskoschaden einen eigenen Gutachter?",
-        antwort: "Meist nicht. Bei Kaskoschäden beauftragt in der Regel Ihre eigene Versicherung den Gutachter. Eine zweite, unabhängige Einschätzung ist möglich, die Kosten tragen Sie dann normalerweise selbst." },
+        antwort: "Meist nicht. Bei Kaskoschäden beauftragt in der Regel Ihre eigene Versicherung den Gutachter. Einen eigenen bezahlt sie nach den üblichen Bedingungen nur, wenn sie vorher zugestimmt hat. Eine zweite, unabhängige Einschätzung ist möglich, die Kosten tragen Sie dann selbst." },
       { frage: "Was kostet ein Wertgutachten?", mehr: ["wertgutachten/", "Mehr zum Wertgutachten"],
-        antwort: "Das hängt vom Fahrzeug und vom Zweck ab. Ein Wertgutachten zahlen Sie selbst, weil es keinen Unfallgegner gibt. Fragen Sie vorher nach dem Preis, bevor Sie einen Termin ausmachen." },
+        antwort: "Das hängt vom Fahrzeug und vom Zweck ab. Ein Wertgutachten zahlen Sie selbst, weil es keinen Unfallgegner gibt. Fragen Sie nach dem Preis, bevor Sie einen Termin ausmachen." },
     ],
   },
   {
@@ -158,7 +158,7 @@ export const GRUPPEN_MEHR = [
     titel: "Wertminderung und Ausfall",
     fragen: [
       { frage: "Was ist die Wertminderung nach einem Unfall?", mehr: ["wertminderung/", "Wer die Wertminderung bekommt"],
-        antwort: "Ein Unfallwagen bringt beim Verkauf weniger, auch wenn er fachgerecht repariert ist. Diesen Verlust nennt man merkantile Wertminderung. Bei einem unverschuldeten Unfall gehört er zum Schaden. Im Gutachten steht der Betrag, im Kostenvoranschlag nicht." },
+        antwort: "Ein Unfallwagen bringt beim Verkauf weniger, auch wenn er fachgerecht repariert ist. Diesen Verlust nennt man merkantile Wertminderung. Bei einem unverschuldeten Unfall gehört er zum Schaden. Der Betrag steht im Gutachten, im Kostenvoranschlag in der Regel nicht." },
       { frage: "Bekomme ich Geld, solange mein Auto in der Werkstatt steht?",
         antwort: "Nach einem unverschuldeten Unfall kommt entweder ein Mietwagen oder eine Entschädigung für den Nutzungsausfall in Frage. Beides richtet sich danach, wie lange das Auto ausfällt. Deshalb steht die Reparaturdauer im Gutachten." },
     ],
@@ -187,13 +187,13 @@ export const GRUPPEN_MEHR = [
 
 // Urteile, am Wortlaut oder in Fachquellen geprüft
 export const URTEILE = [
-  { name: "§ 249 BGB", was: "Wer den Schaden verursacht, muss den Zustand vor dem Unfall herstellen oder das Geld dafür zahlen. Darauf stützt sich auch der Anspruch auf die Gutachterkosten.", url: "https://www.gesetze-im-internet.de/bgb/__249.html" },
-  { name: "BGH, 30. November 2004, VI ZR 365/03", was: "Bagatellgrenze: Bei rund 716 Euro Schaden durfte ein Gericht den Bagatellschaden verneinen.", url: "https://lexetius.com/2004,3154" },
-  { name: "BGH, 7. Februar 2012, VI ZR 133/11", was: "Geteilte Schuld: Die Gutachterkosten werden wie der übrige Schaden nur nach der Haftungsquote ersetzt.", url: "https://www.otto-schmidt.de/news//schadensersatz-nach-verkehrsunfallen-bgh-entscheidet-sich-fur-quotelung-von-sachverstandigenkosten-2012-02-08.html" },
-  { name: "BGH, 20. Oktober 2009, VI ZR 53/09", was: "Stundensätze: Wer nach Gutachten abrechnet, darf grundsätzlich die Sätze einer Markenwerkstatt ansetzen. Auf eine günstigere, gleichwertige Werkstatt darf die Versicherung nur verweisen, wenn das zumutbar ist.", url: "https://dejure.org/2009,17" },
-  { name: "BGH, 7. Februar 2017, VI ZR 182/16", was: "Günstigere Werkstatt: Bei Autos bis drei Jahre ist der Verweis darauf in der Regel unzumutbar. Bei älteren kommt es darauf an, ob sie durchgehend in der Markenwerkstatt gewartet wurden.", url: "https://www.otto-schmidt.de/news//zur-zumutbarkeit-des-verweises-eines-geschadigten-auf-eine-gunstigere-reparaturmoglichkeit-in-einer-freien-fachwerkstatt-2017-03-14.html" },
-  { name: "BGH, 25. September 2018, VI ZR 65/18", was: "Aufschläge auf Ersatzteile: Sie zählen auch ohne Reparatur zum Schaden, wenn sie in der Region üblich sind. Anders kann es sein, wenn die Versicherung eine gleichwertige Werkstatt ohne Aufschlag nennt.", url: "https://rewis.io/urteile/urteil/nvr-25-09-2018-vi-zr-6518/" },
-  { name: "BGH, 17. September 2019, VI ZR 396/18", was: "Mitlackieren angrenzender Teile: Auch wer nach Gutachten abrechnet, kann diese Kosten verlangen, wenn sie nötig sind. Das Gericht muss es im Einzelfall prüfen.", url: "https://www.autohaus.de/nachrichten/autohandel/bgh-urteil-ersatz-von-beilackierungskosten-bei-fiktiver-abrechnung-2704409" },
+  { name: "§ 249 BGB", was: "Schadenersatz: Zustand vor dem Unfall herstellen oder das Geld dafür zahlen. Mehrwertsteuer nur, wenn sie anfällt.", url: "https://www.gesetze-im-internet.de/bgb/__249.html" },
+  { name: "BGH, 30. November 2004, VI ZR 365/03", was: "Bagatellgrenze: Bei rund 716 Euro durfte ein Gericht den Bagatellschaden verneinen.", url: "https://lexetius.com/2004,3154" },
+  { name: "BGH, 7. Februar 2012, VI ZR 133/11", was: "Geteilte Schuld: Auch die Gutachterkosten werden nur nach der Haftungsquote ersetzt.", url: "https://www.otto-schmidt.de/news//schadensersatz-nach-verkehrsunfallen-bgh-entscheidet-sich-fur-quotelung-von-sachverstandigenkosten-2012-02-08.html" },
+  { name: "BGH, 20. Oktober 2009, VI ZR 53/09", was: "Stundensätze: Grundsätzlich gelten die Sätze der Markenwerkstatt. Der Verweis auf eine günstigere, gleichwertige Werkstatt muss zumutbar sein.", url: "https://dejure.org/2009,17" },
+  { name: "BGH, 7. Februar 2017, VI ZR 182/16", was: "Günstigere Werkstatt: Unzumutbar kann der Verweis auch bei Autos über drei Jahren sein, wenn sie stets in der Markenwerkstatt gewartet und repariert wurden.", url: "https://www.otto-schmidt.de/news//zur-zumutbarkeit-des-verweises-eines-geschadigten-auf-eine-gunstigere-reparaturmoglichkeit-in-einer-freien-fachwerkstatt-2017-03-14.html" },
+  { name: "BGH, 25. September 2018, VI ZR 65/18", was: "Aufschläge auf Ersatzteile: Sie zählen auch ohne Reparatur zum Schaden, wenn sie in der Region üblich sind.", url: "https://rewis.io/urteile/urteil/nvr-25-09-2018-vi-zr-6518/" },
+  { name: "BGH, 17. September 2019, VI ZR 396/18", was: "Mitlackieren angrenzender Teile: Auch ohne Reparatur ersatzfähig, wenn es nötig ist. Das prüft das Gericht im Einzelfall.", url: "https://www.autohaus.de/nachrichten/autohandel/bgh-urteil-ersatz-von-beilackierungskosten-bei-fiktiver-abrechnung-2704409" },
 ];
 
 export const ALLE_FRAGEN = GRUPPEN.flatMap((g) => g.fragen);
@@ -216,7 +216,7 @@ export const LAGEN = [
   [100, "Der andere war schuld", "zahlt nichts", "Das Gutachten gehört zu Ihrem Schaden. Deshalb zahlt es die Haftpflichtversicherung des Unfallgegners, sobald der Schaden über einer Bagatelle liegt."],
   [50, "Beide haben Schuld", "Ihr Anteil an der Schuld", "Jede Seite zahlt so viel vom Gutachten, wie sie Schuld am Unfall hat. Schieben Sie den Regler auf den Anteil des Unfallgegners."],
   [0, "Ich war schuld", "Meist Ihre Kasko", "Mit Vollkasko beauftragt meist Ihre Versicherung den Gutachter. Eine eigene zweite Einschätzung zahlen Sie in der Regel selbst."],
-  [0, "Kein Unfall, nur der Wert", "Sie als Auftraggeber", "Beim Wertgutachten gibt es keinen Unfallgegner. Den Preis erfahren Sie vorher."],
+  [0, "Kein Unfall, nur der Wert", "Sie als Auftraggeber", "Beim Wertgutachten gibt es keinen Unfallgegner. Fragen Sie vorher nach dem Preis."],
 ];
 
 /* ---------- Fälle der Startseite: Foto, kurzer Name für die Leiste ---------- */

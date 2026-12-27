@@ -21,16 +21,16 @@ const hero = (s) => {
 
 /* ---------- Prüfstreifen: x = Mitte des Streifens, ziel = rotes Teil, beides in Prozent des Bildes ---------- */
 export const ZONEN = [
-  { id: "front", sicht: "vorn", tab: "Front", x: 41, ziel: [43.2, 76.5], titel: "Querträger verbogen", text: "Der Stoßfänger davor ist aus Kunststoff und federt zurück. Der Träger dahinter bleibt krumm." },
-  { id: "achse", sicht: "vorn", tab: "Rad und Achse", x: 57, ziel: [53.4, 77.6], titel: "Spurstange krumm", text: "Außen ist oft nur eine Schramme an der Felge. Ob die Spur noch stimmt, zeigt erst die Vermessung." },
-  { id: "seite", sicht: "vorn", tab: "Tür und Seite", x: 77.5, ziel: [77.2, 72.6], titel: "Türträger eingedrückt", text: "Außen sind es Kratzer und eine Delle. Dieser Träger schützt Sie beim Seitenaufprall." },
-  { id: "heck", sicht: "hinten", tab: "Heck", x: 82, ziel: [77.6, 72.2], titel: "Träger am Heck gestaucht", text: "Nach einem Auffahrunfall sieht der Stoßfänger oft wieder heil aus. Der Träger dahinter ist es nicht." },
+  { id: "front", sicht: "vorn", tab: "Front", x: 41, ziel: [43.2, 76.5], titel: "Querträger verbogen", text: "Der Stoßfänger davor ist aus Kunststoff und federt oft zurück. Der Träger dahinter bleibt verformt." },
+  { id: "achse", sicht: "vorn", tab: "Rad und Achse", x: 57, ziel: [53.4, 77.6], titel: "Spurstange verbogen", text: "Außen ist oft nur eine Schramme an der Felge. Ob die Spur noch stimmt, zeigt erst die Achsvermessung." },
+  { id: "seite", sicht: "vorn", tab: "Tür und Seite", x: 77.5, ziel: [77.2, 72.6], titel: "Türaufprallträger eingedrückt", text: "Außen sind es Kratzer und eine Delle. Dieser Träger schützt Sie beim Seitenaufprall." },
+  { id: "heck", sicht: "hinten", tab: "Heck", x: 82, ziel: [77.6, 72.2], titel: "Querträger am Heck verbogen", text: "Nach einem Auffahrunfall sieht der Stoßfänger oft wieder heil aus. Der Träger dahinter kann trotzdem verbogen sein." },
 ];
 const schaden = (s) => {
   const Z = ZONEN[0];
   const bilder = (art) => ["vorn", "hinten"].map((v) => `<div class="sicht${v === "vorn" ? " da" : ""}" data-sicht="${v}">${s.bild(art === "innen" ? `offen-${v}` : v === "vorn" ? "heil" : "heil-hinten", { alt: art === "innen" ? "" : v === "vorn" ? "Schwarzer BMW X5 von vorn links, ohne Schaden" : "Schwarzer BMW X5 von hinten links, ohne Schaden", sizes: "(max-width: 1100px) 1000px, 100vw" })}</div>`).join("");
   return `<section class="schau" id="schaden" aria-labelledby="schau-titel">
-  <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2><p class="lead">Schieben Sie den Streifen über das Auto. Rot ist, was man von außen nicht sieht und was trotzdem ins Gutachten gehört.</p></div>
+  <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2><p class="lead">Schieben Sie den Streifen über das Auto. Rot ist, was man von außen nicht sieht.</p></div>
   <div class="schau__wahl" role="group" aria-label="Stelle am Auto">${ZONEN.map((z, i) => `<button type="button" aria-pressed="${!i}" data-zone="${i}">${z.tab.replace(/^(.+ und )(.+)$/, "<span>$1</span>$2")}</button>`).join("")}</div>
   <div class="schau__buehne">
     <div class="schau__welt">
@@ -42,7 +42,7 @@ const schaden = (s) => {
   <div class="schau__schiene"><i aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M11 5 4 12l7 7M29 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></i><input type="range" min="0" max="${ZONEN.length - 1}" step="1" value="0" aria-label="Prüfstreifen verschieben" aria-valuetext="${Z.tab}"></div>
   <div class="schau__sagt" aria-live="polite"><h3>${Z.titel}</h3><p>${Z.text}</p></div>
   ${PFEIL_EBENE}
-  <p class="schau__marke">Beispiel: Fotomontage mit vereinfachtem 3D-Modell, kein echter Fall.</p>
+  <p class="schau__marke">Beispiel, KI-Bild</p>
   <script type="application/json" id="zonen">${JSON.stringify(ZONEN.map(({ sicht, x, ziel, titel, text, tab }) => ({ sicht, x, ziel, titel, text, tab })))}</script>
 </section>`;
 };
@@ -52,20 +52,20 @@ const INHALT = [
   ["Reparaturkosten", "Ersatzteile, Arbeitszeit und Lackierung, einzeln kalkuliert."],
   ["Wertminderung", "Ein reparierter Unfallwagen bringt beim Verkauf weniger. Auch dieser Verlust gehört zu Ihrem Schaden.", ["wertminderung/", "Wer sie bekommt"]],
   ["Wiederbeschaffungswert und Restwert", "Wichtig beim Totalschaden: was ein gleichwertiges Auto kostet und was Ihres noch wert ist.", ["totalschaden/", "Rechenbeispiel"]],
-  ["Reparaturdauer", "So lange fällt Ihr Auto aus. Danach richten sich Mietwagen oder Nutzungsausfall."],
-  ["Fotos mit Maßstab", "Aufgenommen, bevor repariert wird. Im Streitfall ist das Ihr Beweis."],
+  ["Reparaturdauer", "Wie lange die Reparatur voraussichtlich dauert. Danach richten sich Mietwagen oder Nutzungsausfall."],
+  ["Fotos mit Maßstab", "Aufgenommen, bevor repariert wird. Im Streitfall belegen sie den Schaden."],
 ];
 const ZAHLT = [
   ["Der andere war schuld", "Seine Haftpflicht&shy;versicherung", "Die Gutachterkosten gehören zu Ihrem Schaden. Das gilt, sobald er über einer Bagatelle liegt."],
-  ["Beide waren schuld", "Beide, je nach Anteil", "Die Kosten werden so aufgeteilt wie die Schuld am Unfall."],
-  ["Sie waren schuld", "Meist Ihre Vollkasko", "Sie beauftragt dann in der Regel auch den Gutachter. Eine zweite Einschätzung zahlen Sie selbst."],
+  ["Beide waren schuld", "Beide, je nach Anteil", "Die Gegenseite zahlt nur ihren Anteil an der Schuld. Den Rest tragen Sie."],
+  ["Sie waren schuld", "Meist Ihre Vollkasko", "Sie beauftragt dann in der Regel auch den Gutachter. Einen eigenen zahlt sie nur, wenn sie vorher zugestimmt hat."],
 ];
 const unfall = (s) => { const a = anlage("audi-a6-heck-rechts"); return `<section class="unfall" id="unfallgutachten" aria-labelledby="unfall-titel">
   <div class="rahmen unfall__raster">
-    <div class="unfall__kopf"><h2 id="unfall-titel">Was im Unfallgutachten steht</h2><p class="lead">Ein Unfallgutachten hält fest, was der Unfall an Ihrem Auto angerichtet hat. Danach richtet sich, was die Versicherung zahlen muss.</p><p class="weiter"><a class="link" href="${s.basis}unfallgutachten/">Mehr zum Unfallgutachten</a></p></div>
+    <div class="unfall__kopf"><h2 id="unfall-titel">Was im Unfallgutachten steht</h2><p class="lead">Ein Unfallgutachten hält fest, was der Unfall an Ihrem Auto angerichtet hat. Es ist die Grundlage für das, was Sie von der Versicherung verlangen können.</p><p class="weiter"><a class="link" href="${s.basis}unfallgutachten/">Mehr zum Unfallgutachten</a></p></div>
     <table class="posten"><caption class="nur-leser">Inhalt eines Unfallgutachtens</caption><thead class="nur-leser"><tr><th scope="col">Position</th><th scope="col">Was das für Sie bedeutet</th></tr></thead><tbody>${INHALT.map(([n, t, ziel]) => `<tr><th scope="row">${n}</th><td>${t}${ziel ? ` <a class="link" href="${s.basis}${ziel[0]}">${ziel[1]}</a>` : ""}</td></tr>`).join("")}</tbody></table>
   </div>
-  <figure class="breit">${s.bild("audi-a6-heck-rechts", { alt: "Audi A6 mit starken Dellen und Streifspuren am Heck rechts, Aufnahme aus einem Gutachten" })}<figcaption><b>${a.wagen}, ${a.monat}.</b> Streifspuren und Dellen sind nur das, was man von außen sieht. Der ganze Schaden zeigt sich erst am zerlegten Fahrzeug. <a class="link" href="${s.basis}faelle/">Weitere echte Fälle</a></figcaption></figure>
+  <figure class="breit">${s.bild("audi-a6-heck-rechts", { alt: "Audi A6 mit starken Dellen und Streifspuren am Heck rechts, Aufnahme aus einem Gutachten" })}<figcaption><b>${a.wagen}.</b> Der ganze Schaden zeigt sich erst am zerlegten Fahrzeug. <a class="link" href="${s.basis}faelle/">Weitere echte Fälle</a></figcaption></figure>
   <div class="rahmen zahlt">
     <h2 id="kosten">Wer zahlt das Unfallgutachten?</h2>
     <table class="zahlt__tafel"><thead class="nur-leser"><tr><th scope="col">Schuld am Unfall</th><th scope="col">Wer das Gutachten zahlt</th><th scope="col">Warum</th></tr></thead><tbody>${ZAHLT.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td><strong>${b}</strong></td><td>${c}</td></tr>`).join("")}</tbody></table>
@@ -75,7 +75,7 @@ const unfall = (s) => { const a = anlage("audi-a6-heck-rechts"); return `<sectio
 
 /* ---------- Kürzung: gestrichene Positionen und wann sie trotzdem dazugehören. Urteile stehen auf der Fragenseite ---------- */
 const GRUND = [
-  ["Stundensatz der Markenwerkstatt", "Wenn Ihr Auto höchstens drei Jahre alt ist. Bei älteren, wenn Sie es immer in der Markenwerkstatt warten ließen."],
+  ["Stundensatz der Markenwerkstatt", "Wenn Ihr Auto höchstens drei Jahre alt ist. Bei älteren, wenn Sie es immer in der Markenwerkstatt warten und reparieren ließen."],
   ["Aufschlag auf Ersatzteile", "Wenn Werkstätten in der Region ihn üblicherweise berechnen."],
   ["Transport zum Lackierer", "Wenn die Werkstatt nicht selbst lackiert und Betriebe in der Region die Fahrt berechnen."],
   ["Angrenzende Teile mitlackieren", "Wenn der Farbton sonst sichtbar abweicht."],
@@ -85,27 +85,28 @@ const kuerzung = (s) => `<section class="kurz_" id="gekuerzt" aria-labelledby="k
     <div class="kurz_text"><h2 id="kurz-titel">Die Versicherung hat Ihr Gutachten gekürzt?</h2><p class="lead">Nicht jede Kürzung ist berechtigt. Ich prüfe den Prüfbericht der Versicherung Punkt für Punkt und begründe schriftlich, was trotzdem dazugehört. Bei Bedarf als Gegengutachten.</p>
     ${knopf({ href: wa("Guten Tag, die Versicherung hat mein Gutachten gekürzt. Können Sie den Prüfbericht ansehen?"), ico: WHATSAPP, text: "Prüfbericht schicken" })}</div>
     <table class="kurz_tafel"><thead><tr><th scope="col">Oft gestrichen</th><th scope="col">Wann es meist trotzdem ersetzt wird</th></tr></thead><tbody>${GRUND.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>
-    <p class="kurz_quelle">Grundlage sind Urteile des Bundesgerichtshofs. <a class="link" href="${s.basis}gegengutachten/">Alle Posten mit Urteil</a></p>
+    <p class="kurz_quelle"><a class="link" href="${s.basis}gegengutachten/">Urteile zu den Kürzungen</a></p>
   </div>
 </section>`;
 
 /* ---------- Weitere Gutachten ---------- */
-const DELLE = "Eine flache Delle sieht man auf dunklem Lack kaum. Im gespiegelten Streifenmuster wird sie zum Wirbel.";
-// Ziel, Name, Text, Foto zur Zeile, Bildtext, Symbolfoto?
+// Bildtext nur, wo das Bild sonst nicht zu verstehen ist oder gekennzeichnet werden muss
+const DELLE = "Flache Delle, sichtbar im Streifenmuster", SYMBOL = "Symbolfoto";
+// Ziel, Name, Text, Foto zur Zeile, Bildtext
 const WEITERE = [
-  ["wertgutachten", "Wertgutachten", "Für Kauf, Verkauf oder Versicherung. Es hält Zustand und Wert Ihres Fahrzeugs am Tag der Besichtigung fest, mit Vorschäden, Ausstattung und Pflege.", "audi-a5-front-massstab", "Auch ein Auto ohne sichtbaren Schaden wird fotografiert. Das Bild belegt den Zustand am Tag der Besichtigung."],
-  ["karosserievermessung", "Karosserie&shy;vermessung", "Zeigt, ob die Karosserie verzogen ist, ob ein Auto schon einen Unfall hatte und ob nach der Reparatur alle Maße stimmen.", "bmw-dellensegel-lack", DELLE],
-  ["nutzfahrzeuge-fuhrpark", "Nutzfahrzeuge und Fuhrpark", "Unfallschaden, Wert und Technik bei Lkw, Transporter, Bus und Anhänger. Betriebe betreue ich auch mit dem ganzen Fuhrpark.", "lkw", "Bei Nutzfahrzeugen zählt neben dem Schaden, wie lange das Fahrzeug im Betrieb fehlt.", true],
-  ["wohnmobil-wohnwagen", "Wohnmobil und Wohnwagen", "Nach Unfall, Hagel oder Sturm und beim Verkauf. Am Aufbau zählt, ob Wasser eindringen kann. Deshalb prüfe ich ihn genauso wie das Fahrgestell.", "wohnmobil", "Am Aufbau entscheidet, ob Wasser eindringen kann.", true],
-  ["elektroauto-hybrid", "Elektro und Hybrid", "Ich bin Elektrofachkraft für Hochvolt-Komponenten. So gehört auch die Frage dazu, ob nach dem Unfall Batterie oder Leitungen betroffen sind.", "toyota-corolla-stossfaenger", "Bei einem Hybrid gehört zum Blechschaden immer die Frage, ob die Hochvolttechnik etwas abbekommen hat."],
+  ["wertgutachten", "Wertgutachten", "Für Kauf, Verkauf oder Versicherung. Es hält Zustand und Wert Ihres Fahrzeugs am Tag der Besichtigung fest, mit Vorschäden, Ausstattung und Pflege.", "audi-a5-front-massstab", ""],
+  ["karosserievermessung", "Karosserie&shy;vermessung", "Zeigt, ob die Karosserie verzogen ist, ob die Maße auf einen früheren Unfall hinweisen und ob nach der Reparatur alles stimmt.", "bmw-dellensegel-lack", DELLE],
+  ["nutzfahrzeuge-fuhrpark", "Nutzfahrzeuge und Fuhrpark", "Unfallschaden, Wert und Technik bei Lkw, Transporter, Bus und Anhänger. Betriebe betreue ich auch mit dem ganzen Fuhrpark.", "lkw", SYMBOL],
+  ["wohnmobil-wohnwagen", "Wohnmobil und Wohnwagen", "Nach Unfall, Hagel oder Sturm und beim Verkauf. Am Aufbau zählt, ob Wasser eindringen kann. Deshalb prüfe ich ihn genauso wie das Fahrgestell.", "wohnmobil", SYMBOL],
+  ["elektroauto-hybrid", "Elektro und Hybrid", "Ich bin Elektrofachkraft für Hochvolt-Komponenten. So gehört auch die Frage dazu, ob nach dem Unfall Batterie oder Leitungen betroffen sind.", "toyota-corolla-stossfaenger", ""],
 ];
-const vorrat = (s, name, text, sym) => { const a = sym ? null : anlage(name); return `<template>${s.bild(name, { alt: "", sizes: "42vw" })}<span><b>${sym ? "Symbolfoto." : `${a.wagen}, ${a.monat}.`}</b> ${text}</span></template>`; };
-const weitere = (s) => { const a = anlage("bmw-dellensegel-lack"); return `<section class="weitere" id="gutachten" aria-labelledby="weitere-titel">
-  <figure class="weitere__bild">${s.bild("bmw-dellensegel-lack", { alt: "Streifenmuster auf dunklem Lack, das sich über einer Delle zum Wirbel verzieht", sizes: "(max-width: 1100px) 100vw, 42vw" })}<figcaption><b>${a.wagen}, ${a.monat}.</b> ${DELLE}</figcaption></figure>
+const vorrat = (s, name, text) => `<template>${s.bild(name, { alt: "", sizes: "42vw" })}<span>${text}</span></template>`;
+const weitere = (s) => `<section class="weitere" id="gutachten" aria-labelledby="weitere-titel">
+  <figure class="weitere__bild">${s.bild("bmw-dellensegel-lack", { alt: "Streifenmuster auf dunklem Lack, das sich über einer Delle zum Wirbel verzieht", sizes: "(max-width: 1100px) 100vw, 42vw" })}<figcaption class="bildmarke">${DELLE}</figcaption></figure>
   <div class="weitere__liste"><h2 id="weitere-titel">Weitere Kfz-Gutachten</h2>
     <ul>${WEITERE.map(([z, n, t, ...foto]) => `<li><h3><a href="${s.basis}${z}/">${n}</a></h3><p>${t}</p><span class="weitere__pfeil">${PFEIL}</span>${vorrat(s, ...foto)}</li>`).join("")}</ul>
     ${knopf({ href: wa("Guten Tag, ich brauche ein Gutachten für mein Fahrzeug. Es geht um: "), ico: WHATSAPP, text: "Gutachten anfragen" })}</div>
-</section>`; };
+</section>`;
 
 /* ---------- Person und Bewertungen ---------- */
 const KANN = ["Nutzfahrzeug-Mechatroniker", "Ingenieur für Maschinenbau (B. Eng.)", "Prozessauditor nach VDA 6.3", "DGQ-Qualitätsmanager", "Elektrofachkraft für Hochvolt-Komponenten"];
@@ -122,18 +123,18 @@ const person = (s) => `<section class="person" id="ueber-mich" aria-labelledby="
     <div class="lob__stimmen">
 ${[0, 1, 2, 5].map((n, i) => `      <blockquote id="lob-${i}"${i ? " hidden" : ""}><p>„${STIMMEN[n].text}“</p></blockquote>`).join("\n")}
       <div class="lob__wahl" role="group" aria-label="Bewertung wählen"><i class="lob__gleiter" aria-hidden="true"></i>${[0, 1, 2, 5].map((n, i) => `<button type="button" aria-pressed="${!i}" aria-controls="lob-${i}">${STIMMEN[n].name}</button>`).join("")}</div>
-      <p class="lob__quelle">Stand ${BETRIEB.bewertung.stand}. Das Büro hieß früher ${BETRIEB.auchGenannt}. <a class="link" href="${BETRIEB.google}" rel="noopener">Alle Bewertungen bei Google</a></p>
+      <p class="lob__quelle"><a class="link" href="${BETRIEB.google}" rel="noopener">Alle Bewertungen bei Google</a>, Stand ${BETRIEB.bewertung.stand}</p>
     </div>
   </div>
 </section>`;
 
 /* ---------- Ablauf und die drei wichtigsten Fragen ---------- */
 const DREI = ["Darf ich den Gutachter", "Ab welcher Schadenhöhe", "Darf ich das Auto vor"];
-const ablauf = (s) => { const a = anlage("audi-a5-front-massstab"), anzahl = [...GRUPPEN, ...GRUPPEN_MEHR].reduce((n, g) => n + g.fragen.length, 0); return `<section class="ablauf" id="ablauf" aria-labelledby="ablauf-titel">
+const ablauf = (s) => { const anzahl = [...GRUPPEN, ...GRUPPEN_MEHR].reduce((n, g) => n + g.fragen.length, 0); return `<section class="ablauf" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="ablauf__text"><h2 id="ablauf-titel">So läuft das Kfz-Gutachten ab</h2>
     <ol>${ABLAUF.map(([n, t]) => `<li><h3>${n}</h3><p>${t}</p></li>`).join("")}</ol>
     <p class="ablauf__mit"><strong>Zum Termin mitbringen:</strong> Fahrzeugschein, Daten des Unfallgegners, Schadennummer und Ihre Fotos vom Unfallort, soweit vorhanden.</p></div>
-  <figure class="ablauf__bild">${s.bild("audi-a5-front-massstab", { alt: "Front eines Audi A5 mit Maßstab daneben, Aufnahme aus einem Gutachten", sizes: "(max-width: 1100px) 100vw, 42vw" })}<figcaption><b>${a.wagen}, ${a.monat}.</b> Der Maßstab belegt die Höhe über der Fahrbahn.</figcaption></figure>
+  <figure class="ablauf__bild">${s.bild("audi-a5-front-massstab", { alt: "Front eines Audi A5 mit Maßstab daneben, Aufnahme aus einem Gutachten", sizes: "(max-width: 1100px) 100vw, 42vw" })}</figure>
 </section>
 
 <section class="drei" id="fragen" aria-labelledby="drei-titel">
@@ -185,7 +186,7 @@ export const fragenseite2 = (s) => {
     titel: "Fragen zum Kfz-Gutachten: Kosten, Ablauf, Rechte",
     beschreibung: "Wer zahlt das Kfz-Gutachten, ab welcher Schadenhöhe, was tun bei Kürzung? Kfz-Gutachter Nurettin Sogukcesme aus Heppenheim antwortet, mit Urteilen und Quellen.",
     faq: gruppen.flatMap((g) => g.fragen),
-    inhalt: `<div class="fragenkopf"><div class="rahmen"><nav class="pfad" aria-label="Pfad"><a href="${s.basis}">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Fragen und Antworten</span></nav><h1>Fragen zum Kfz-Gutachten</h1><p class="lead">Kosten, Ablauf und Ihre Rechte nach einem Unfall. Beantwortet von ${BETRIEB.inhaber}, Kfz-Gutachter in Heppenheim.</p>
+    inhalt: `<div class="fragenkopf"><div class="rahmen"><h1>Fragen zum Kfz-Gutachten</h1><p class="lead">Kosten, Ablauf und Ihre Rechte nach einem Unfall. Beantwortet von ${BETRIEB.inhaber}, Kfz-Gutachter in Heppenheim.</p>
   <ul>${gruppen.map((g) => `<li><a href="#${kennung(g.titel)}">${g.titel}</a></li>`).join("")}<li><a href="#urteile">Urteile und Quellen</a></li></ul></div></div>
 <div class="rahmen fragenliste">
 ${gruppen.map((g) => `<section id="${kennung(g.titel)}" aria-labelledby="t-${kennung(g.titel)}"><h2 id="t-${kennung(g.titel)}">${g.titel}</h2><div>${g.fragen.map((f) => `<article><h3>${f.frage}</h3><p>${f.antwort}</p>${f.mehr ? `<p class="fragenliste__mehr"><a class="link" href="${s.basis}${f.mehr[0]}">${f.mehr[1]}</a></p>` : ""}</article>`).join("")}</div></section>`).join("\n")}

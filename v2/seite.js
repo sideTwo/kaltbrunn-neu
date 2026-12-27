@@ -42,7 +42,7 @@
     const erst = $("picture", bild), satz0 = document.createElement("span"); buehne.className = "weitere__buehne"; erst.before(buehne); buehne.append(erst); satz0.append(...text.childNodes); text.append(satz0);
     const lade = () => { schichten ||= zeilen.map((li) => { const [p, s] = [...$("template", li).content.cloneNode(true).children]; p.className = "weitere__foto"; $("img", p).loading = "eager"; /* verdeckt würde „lazy“ nie laden */ s.hidden = true; buehne.append(p); text.append(s); return { li, p, s }; }); };
     const zeige = (n) => {
-      if (n === da || !breit.matches) return; lade(); const neu = schichten[n], vorher = schichten[da]; da = n; satz0.hidden = true;
+      if (n === da || !breit.matches) return; lade(); const neu = schichten[n], vorher = schichten[da]; da = n; satz0.hidden = true; text.hidden = !neu.s.textContent;
       schichten.forEach((x, i) => { x.li.classList.toggle("da", i === n); x.s.hidden = i !== n; x.s.classList.toggle("neu", i === n); if (x !== vorher && x !== neu) x.p.classList.remove("alt", "neu"); });
       if (vorher) { vorher.p.classList.remove("neu"); vorher.p.classList.add("alt"); } neu.p.classList.remove("alt", "neu");
       const los = () => { if (da !== n) return; void neu.p.offsetWidth; neu.p.classList.add("neu"); }; $("img", neu.p).decode().then(los, los);
