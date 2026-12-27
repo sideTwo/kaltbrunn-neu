@@ -132,17 +132,20 @@ const kuerzung = (s) => `<section class="kurz_" id="gekuerzt" aria-labelledby="k
 </section>`;
 
 /* ---------- Weitere Gutachten ---------- */
+const DELLE = "Eine flache Delle sieht man auf dunklem Lack kaum. Im gespiegelten Streifenmuster wird sie zum Wirbel.";
+// Ziel, Name, Text, Foto zur Zeile, Bildtext, Symbolfoto?
 const WEITERE = [
-  ["wertgutachten", "Wertgutachten", "Für Kauf, Verkauf oder Versicherung. Es hält Zustand und Wert Ihres Fahrzeugs am Tag der Besichtigung fest, mit Vorschäden, Ausstattung und Pflege."],
-  ["karosserievermessung", "Karosserie&shy;vermessung", "Zeigt, ob die Karosserie verzogen ist, ob ein Auto schon einen Unfall hatte und ob nach der Reparatur alle Maße stimmen."],
-  ["nutzfahrzeuge-fuhrpark", "Nutzfahrzeuge und Fuhrpark", "Unfallschaden, Wert und Technik bei Lkw, Transporter, Bus und Anhänger. Betriebe betreue ich auch mit dem ganzen Fuhrpark."],
-  ["wohnmobil-wohnwagen", "Wohnmobil und Wohnwagen", "Nach Unfall, Hagel oder Sturm und beim Verkauf. Am Aufbau zählt, ob Wasser eindringen kann. Deshalb prüfe ich ihn genauso wie das Fahrgestell."],
-  ["elektroauto-hybrid", "Elektro und Hybrid", "Ich bin Elektrofachkraft für Hochvolt-Komponenten. So gehört auch die Frage dazu, ob nach dem Unfall Batterie oder Leitungen betroffen sind."],
+  ["wertgutachten", "Wertgutachten", "Für Kauf, Verkauf oder Versicherung. Es hält Zustand und Wert Ihres Fahrzeugs am Tag der Besichtigung fest, mit Vorschäden, Ausstattung und Pflege.", "audi-a5-front-massstab", "Auch ein Auto ohne sichtbaren Schaden wird fotografiert. Das Bild belegt den Zustand am Tag der Besichtigung."],
+  ["karosserievermessung", "Karosserie&shy;vermessung", "Zeigt, ob die Karosserie verzogen ist, ob ein Auto schon einen Unfall hatte und ob nach der Reparatur alle Maße stimmen.", "bmw-dellensegel-lack", DELLE],
+  ["nutzfahrzeuge-fuhrpark", "Nutzfahrzeuge und Fuhrpark", "Unfallschaden, Wert und Technik bei Lkw, Transporter, Bus und Anhänger. Betriebe betreue ich auch mit dem ganzen Fuhrpark.", "lkw", "Bei Nutzfahrzeugen zählt neben dem Schaden, wie lange das Fahrzeug im Betrieb fehlt.", true],
+  ["wohnmobil-wohnwagen", "Wohnmobil und Wohnwagen", "Nach Unfall, Hagel oder Sturm und beim Verkauf. Am Aufbau zählt, ob Wasser eindringen kann. Deshalb prüfe ich ihn genauso wie das Fahrgestell.", "wohnmobil", "Am Aufbau entscheidet, ob Wasser eindringen kann.", true],
+  ["elektroauto-hybrid", "Elektro und Hybrid", "Ich bin Elektrofachkraft für Hochvolt-Komponenten. So gehört auch die Frage dazu, ob nach dem Unfall Batterie oder Leitungen betroffen sind.", "toyota-corolla-stossfaenger", "Bei einem Hybrid gehört zum Blechschaden immer die Frage, ob die Hochvolttechnik etwas abbekommen hat."],
 ];
+const vorrat = (s, name, text, sym) => { const a = sym ? null : anlage(name); return `<template>${s.bild(name, { alt: "", sizes: "42vw" })}<span><b>${sym ? "Symbolfoto." : `${a.wagen}, ${a.monat}.`}</b> ${text}</span></template>`; };
 const weitere = (s) => { const a = anlage("bmw-dellensegel-lack"); return `<section class="weitere" id="gutachten" aria-labelledby="weitere-titel">
-  <figure class="weitere__bild">${s.bild("bmw-dellensegel-lack", { alt: "Streifenmuster auf dunklem Lack, das sich über einer Delle zum Wirbel verzieht", sizes: "(max-width: 1100px) 100vw, 42vw" })}<figcaption><b>${a.wagen}, ${a.monat}.</b> Eine flache Delle sieht man auf dunklem Lack kaum. Im gespiegelten Streifenmuster wird sie zum Wirbel.</figcaption></figure>
+  <figure class="weitere__bild">${s.bild("bmw-dellensegel-lack", { alt: "Streifenmuster auf dunklem Lack, das sich über einer Delle zum Wirbel verzieht", sizes: "(max-width: 1100px) 100vw, 42vw" })}<figcaption><b>${a.wagen}, ${a.monat}.</b> ${DELLE}</figcaption></figure>
   <div class="weitere__liste"><h2 id="weitere-titel">Weitere Kfz-Gutachten</h2>
-    <ul>${WEITERE.map(([z, n, t]) => `<li><h3><a href="${s.basis}${z}/">${n}</a></h3><p>${t}</p></li>`).join("")}</ul>
+    <ul>${WEITERE.map(([z, n, t, ...foto]) => `<li><h3><a href="${s.basis}${z}/">${n}</a></h3><p>${t}</p><span class="weitere__pfeil">${PFEIL}</span>${vorrat(s, ...foto)}</li>`).join("")}</ul>
     ${knopf({ href: wa("Guten Tag, ich brauche ein Gutachten für mein Fahrzeug. Es geht um: "), ico: WHATSAPP, text: "Gutachten anfragen" })}</div>
 </section>`; };
 
@@ -160,7 +163,7 @@ const person = (s) => `<section class="person" id="ueber-mich" aria-labelledby="
     <h3 class="lob__note"><strong>${BETRIEB.bewertung.schnitt}</strong><span>von 5 bei ${BETRIEB.bewertung.anzahl} Google-Bewertungen</span></h3>
     <div class="lob__stimmen">
 ${[0, 1, 2, 5].map((n, i) => `      <blockquote id="lob-${i}"${i ? " hidden" : ""}><p>„${STIMMEN[n].text}“</p></blockquote>`).join("\n")}
-      <div class="lob__wahl" role="group" aria-label="Bewertung wählen">${[0, 1, 2, 5].map((n, i) => `<button type="button" aria-pressed="${!i}" aria-controls="lob-${i}">${STIMMEN[n].name}</button>`).join("")}</div>
+      <div class="lob__wahl" role="group" aria-label="Bewertung wählen"><i class="lob__gleiter" aria-hidden="true"></i>${[0, 1, 2, 5].map((n, i) => `<button type="button" aria-pressed="${!i}" aria-controls="lob-${i}">${STIMMEN[n].name}</button>`).join("")}</div>
       <p class="lob__quelle">Stand ${BETRIEB.bewertung.stand}. Das Büro hieß früher ${BETRIEB.auchGenannt}. <a class="link" href="${BETRIEB.google}" rel="noopener">Alle Bewertungen bei Google</a></p>
     </div>
   </div>

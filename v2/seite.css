@@ -137,7 +137,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .person__text h2 { margin-bottom: 18px; font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.8rem); } .person__text p { max-width: 36em; margin: 0 0 .9em; }
 .person__kann { margin: 6px 0 0; padding: 0; list-style: none; border-top: 3px solid var(--tinte); } .person__kann li { padding: 12px 0 13px; border-bottom: 1px solid var(--linie); font-weight: 500; line-height: 1.35; }
 .lob { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 24px clamp(30px, 4.4vw, 72px); margin-top: clamp(44px, 5vw, 76px); } .lob__note { margin: 0; font: 500 1.05rem/1.4 var(--schrift); letter-spacing: 0; } .lob__note strong { display: block; margin-bottom: 8px; font: 750 clamp(4.4rem, 6vw, 6rem)/.82 var(--titel); letter-spacing: -.02em; color: var(--tinte); } .lob__note span { display: block; }
-.lob blockquote { margin: 0; min-height: 5.6em; max-width: 36em; font: 500 clamp(1.3rem, 1.05rem + .8vw, 1.75rem)/1.42 var(--titel); } .lob blockquote[hidden] { display: none; } .lob blockquote p { margin: 0; } .lob blockquote.neu { animation: blende .35s; }
+.lob blockquote { margin: 0; min-height: 5.6em; max-width: 36em; font: 500 clamp(1.3rem, 1.05rem + .8vw, 1.75rem)/1.42 var(--titel); } .lob blockquote[hidden] { display: none; } .lob blockquote p { margin: 0; }
 .lob__wahl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; } .lob__wahl button { min-height: 46px; padding: 0 16px; border: 1.5px solid var(--linie-stark); border-radius: 4px; background: none; font-weight: 500; font-size: 1.02rem; cursor: pointer; transition: background .15s, color .15s; } .lob__wahl button[aria-pressed="true"] { border-color: var(--tinte); background: var(--tinte); color: #fff; } @media (hover: hover) { .lob__wahl button:not([aria-pressed="true"]):hover { border-color: var(--blau); color: var(--blau); } }
 .lob__quelle { margin: 16px 0 0; font-size: 1rem; color: var(--text-2); }
 
@@ -150,12 +150,12 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 /* ---------- Drei Fragen ---------- */
 .drei { padding: var(--ab) 0; background: #fff; } .drei__spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(28px, 4vw, 64px); margin: clamp(22px, 2.6vw, 38px) 0 clamp(28px, 3vw, 44px); } .drei__spalten > div { padding-top: 18px; border-top: 3px solid var(--tinte); }
 .drei h3 { margin: 0 0 10px; font-size: 1.55rem; line-height: 1.16; } .drei p { margin: 0; line-height: 1.52; color: #30363c; }
-.drei__alle { display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 24px; border: 1.5px solid var(--blau); border-radius: var(--r); color: var(--blau); font-weight: 600; text-decoration: none; transition: background .2s, color .2s; } .drei__alle:active { transform: scale(.98); } @media (hover: hover) { .drei__alle:hover { background: var(--blau); color: #fff; } .drei__alle:hover .ico--pfeil { transform: translateX(4px); } }
+.drei__alle { display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 24px; border: 1.5px solid var(--blau); border-radius: var(--r); color: var(--blau); font-weight: 600; text-decoration: none; transition: color .2s, transform .2s var(--kurve); } .drei__alle:active { transform: scale(.98); } @media (hover: hover) { .drei__alle:hover { color: #fff; } }
 
 /* ---------- Kontakt und Fuß ---------- */
 .melden { padding: clamp(50px, 5.6vw, 84px) 0; color: #fff; background: var(--blau); }
 .melden__raster { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px clamp(36px, 6vw, 100px); align-items: start; } .melden h2 { grid-column: 1 / -1; max-width: none; font-size: clamp(1.9rem, 1.2rem + 2.1vw, 3.1rem); }
-.melden__tel { display: block; width: fit-content; font: 750 clamp(3rem, 1rem + 7vw, 7.6rem)/.98 var(--titel); letter-spacing: -.03em; white-space: nowrap; text-decoration: none; color: #fff; } @media (hover: hover) { .melden__tel:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; } } .melden__ruf p { margin: 14px 0 0; font-size: 1.2rem; }
+.melden__tel { display: block; width: fit-content; font: 750 clamp(3rem, 1rem + 7vw, 7.6rem)/.98 var(--titel); letter-spacing: -.03em; white-space: nowrap; text-decoration: none; color: #fff; } .melden__ruf p { margin: 14px 0 0; font-size: 1.2rem; }
 .melden__wo { display: grid; gap: 16px; } .melden address { font-style: normal; } .melden__wo p { margin: 0; line-height: 1.9; } .melden .link { color: #fff; } .melden__orte { grid-column: 1 / -1; max-width: 62em; margin: 10px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .4); }
 .fuss { --tinte: #f6f6f4; --text-2: #c3c7ca; --linie: rgba(255, 255, 255, .24); color: var(--tinte); background: var(--nacht); }
 .fuss--kurz .fuss__innen { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 34px clamp(24px, 3.4vw, 60px); padding-top: clamp(40px, 4.4vw, 64px); } .fuss--kurz .fuss__innen img { width: 180px; } .fuss--kurz address { margin-top: 18px; font-style: normal; line-height: 1.6; color: var(--text-2); }
@@ -171,7 +171,6 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .fuss--kurz nav a:is(:focus-visible, :active) { color: #fff; } .fuss--kurz nav a:is(:focus-visible, :active)::before { transform: none; } .fuss--kurz nav a:is(:focus-visible, :active) span { transform: translateX(26px); }
 @media (hover: hover) { .fuss--kurz nav a:hover::before { transform: none; } .fuss--kurz nav a:hover span { transform: translateX(26px); } }
 @media (max-width: 359px) { .melden__tel { font-size: 2.85rem; } }
-@media (prefers-reduced-motion: reduce) { .fuss--kurz nav :is(a, a::before, span) { transition: none; } .fuss--kurz nav a::before { transition: none; } }
 .anrufleiste, .anrufleiste a { border-radius: 6px; } .anrufleiste { box-shadow: 0 2px 14px rgba(0, 0, 0, .3); }
 
 /* ---------- Fragenseite, Impressum, Datenschutz ---------- */
@@ -188,7 +187,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .pfad { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0 0 clamp(18px, 2.2vw, 30px); font-size: 1rem; color: var(--text-2); } .pfad a { color: var(--blau); font-weight: 600; text-underline-offset: 4px; }
 .skopf { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 46vw); background: #fff; border-bottom: 1px solid var(--linie); }
 .skopf__text { align-self: center; padding: clamp(28px, 3.4vw, 52px) clamp(28px, 4.4vw, 72px) clamp(32px, 4vw, 60px) var(--rand); } .skopf--ohne { grid-template-columns: minmax(0, 1fr); } .skopf--ohne .skopf__text { max-width: calc(var(--rand) + 62rem); }
-.skopf h1 { margin: 0; font-size: clamp(2.35rem, 1.3rem + 2.9vw, 4.1rem); line-height: 1.04; hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; } .skopf h1 span { display: block; } .skopf .lead { margin: 18px 0 26px; }
+.skopf h1 { margin: 0; font-size: clamp(2.35rem, 1.3rem + 2.9vw, 4.1rem); line-height: 1.04; hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; } .skopf h1 span:not(.fest_) { display: block; } .skopf .lead { margin: 18px 0 26px; }
 .skopf__knoepfe { display: flex; flex-wrap: wrap; gap: 12px; } .skopf__von { margin: 24px 0 0; font-size: 1rem; color: var(--text-2); } .skopf__von a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
 .skopf__bild { display: flex; flex-direction: column; min-height: clamp(440px, 44vw, 700px); background: var(--nacht); color: #e6e8e9; } .skopf__bild picture { flex: 1; position: relative; } .skopf__bild picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .skopf__bild figcaption { padding: 15px var(--seite) 17px 26px; font-size: 1.05rem; line-height: 1.45; } .skopf__bild b { color: #fff; } .skopf__sym { white-space: nowrap; color: #b9bec2; }
@@ -204,8 +203,8 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 @media (min-width: 861px) { .faelle figure:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: end; } .faelle figure:first-child h2 { font-size: clamp(1.75rem, 1.25rem + 1.3vw, 2.4rem); } }
 .stimme { margin: 0 0 24px; padding: 0; } .stimme p { font-size: 1.15rem; } .stimme cite { font-style: normal; font-weight: 600; }
 .dazu { padding: clamp(40px, 4.6vw, 68px) 0; background: var(--hellgrau); } .dazu h2 { margin-bottom: 20px; font-size: clamp(1.75rem, 1.25rem + 1.3vw, 2.4rem); } .dazu ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 3.4vw, 56px); margin: 0; padding: 0; list-style: none; } .dazu li { padding-top: 14px; border-top: 3px solid var(--tinte); }
-.dazu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font: 700 1.5rem/1.16 var(--titel); color: var(--tinte); text-decoration: none; } .dazu a .ico { flex: none; transition: transform .2s; } .dazu a:hover { color: var(--blau); } .dazu a:hover .ico { transform: translateX(4px); } .dazu p { margin: 4px 0 0; color: #30363c; line-height: 1.48; }
-.weiter { margin: 18px 0 0; } .zahlt .weiter { margin-top: 24px; } .weitere__liste h3 a { color: inherit; text-decoration-color: var(--linie-stark); text-decoration-thickness: 1.5px; text-underline-offset: 5px; } .weitere__liste h3 a:hover { color: var(--blau); text-decoration-color: currentColor; } .fragenliste .fragenliste__mehr { margin-top: 6px; }
+.dazu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font: 700 1.5rem/1.16 var(--titel); color: var(--tinte); text-decoration: none; } .dazu a .ico { flex: none; } .dazu p { margin: 4px 0 0; color: #30363c; line-height: 1.48; }
+.weiter { margin: 18px 0 0; } .zahlt .weiter { margin-top: 24px; } .weitere__liste h3 a { color: inherit; } .fragenliste .fragenliste__mehr { margin-top: 6px; }
 
 /* ---------- Breiten ---------- */
 @media (max-width: 1240px) { .nav { display: none; } .kopf__menue { display: inline-flex; } }
@@ -255,3 +254,88 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 @media (scripting: none) { .schau__sagt, .schau > .zeig { opacity: 1; } .wort > span { display: none; } .wort select { position: static; width: auto; height: auto; opacity: 1; } .schau__schiene i, .lob__wahl { display: none; } .lob blockquote[hidden] { display: block; margin-top: 18px; } }
 @media print { .schau, .gh, .zeig { display: none !important; } }
 @media (max-width: 400px) { .skopf h1 { font-size: 9.7vw; } }
+
+/* ==================== Kleine Antworten auf Maus, Tippen und Tastatur ====================
+   Eine Kurve, 0,3 bis 0,5 s, gerade Wege. Ideen gesehen auf 21st.dev, Code selbst geschrieben */
+
+/* Knöpfe: Das Symbolfeld zieht über den ganzen Knopf, der Pfeil läuft nach, der Text bleibt lesbar */
+.knopf { --f: 54px; justify-content: flex-start; gap: 0; padding: 0 26px 0 calc(var(--f) + 18px) !important; transition: border-color .2s, transform .2s var(--kurve); }
+.knopf--klein { --f: 46px; padding: 0 18px 0 calc(var(--f) + 14px) !important; }
+.knopf__punkt { position: absolute; inset: 0; z-index: 0; display: block; width: auto; height: auto; margin: 0 !important; }
+.knopf__punkt::before { inset: -2px; border-radius: 0; background: var(--k-punkt); transform: none; clip-path: inset(0 calc(100% - var(--f) - 2px) 0 0); transition: clip-path .4s var(--kurve); }
+.knopf__punkt .ico { position: absolute; left: calc(var(--f) / 2 - 11px); top: calc(50% - 11px); width: 22px; height: 22px; opacity: 1; transition: transform .3s var(--kurve), opacity .16s; }
+.knopf__text { z-index: 1; opacity: 1; transform: none; transition: color .22s; }
+.knopf__neu { z-index: 1; inset: 0 auto 0 0; width: var(--f); overflow: hidden; opacity: 1; transform: none; }
+.knopf__neu::before { content: none; }
+.knopf__neu .ico { width: 22px; height: 22px; transform: translateX(-44px); transition: transform .4s var(--kurve); }
+.knopf__punkt:not(.knopf__punkt--ico) ~ .knopf__neu .ico { transform: none; }
+.knopf:not(:disabled):is(:focus-visible, :active) .knopf__punkt::before { clip-path: inset(0); }
+.knopf:not(:disabled):is(:focus-visible, :active) .knopf__text { color: var(--k-neu); }
+.knopf:not(:disabled):is(:focus-visible, :active) .knopf__punkt .ico { transform: translateX(26px); opacity: 0; }
+.knopf:not(:disabled):is(:focus-visible, :active) .knopf__neu .ico { transform: none; }
+.knopf:not(:disabled):focus-visible .knopf__punkt:not(.knopf__punkt--ico) ~ .knopf__neu .ico { animation: durch .45s var(--kurve); }
+@media (hover: hover) {
+  .knopf:not(:disabled):hover .knopf__punkt::before { clip-path: inset(0); }
+  .knopf:not(:disabled):hover .knopf__text { color: var(--k-neu); }
+  .knopf:not(:disabled):hover .knopf__punkt .ico { transform: translateX(26px); opacity: 0; }
+  .knopf:not(:disabled):hover .knopf__neu .ico { transform: none; }
+  .knopf:not(:disabled):hover .knopf__punkt:not(.knopf__punkt--ico) ~ .knopf__neu .ico { animation: durch .45s var(--kurve); }
+}
+@keyframes durch { 0% { transform: none; } 40% { transform: translateX(44px); } 41% { transform: translateX(-44px); } 100% { transform: none; } }
+.knopf--hell .knopf__punkt--ico { --k-punkt: var(--nacht); }
+.drei__alle { position: relative; flex-direction: row-reverse; justify-content: flex-end; gap: 18px; padding: 0 26px 0 0; overflow: hidden; isolation: isolate; }
+.drei__alle::before { content: ""; position: absolute; z-index: -1; inset: -2px; background: var(--blau); clip-path: inset(0 calc(100% - 56px) 0 0); transition: clip-path .4s var(--kurve); }
+.drei__alle .ico { width: 22px; height: 22px; margin: 0 16px; color: #fff; }
+.drei__alle:is(:focus-visible, :active) { color: #fff; } .drei__alle:is(:focus-visible, :active)::before { clip-path: inset(0); }
+@media (hover: hover) { .drei__alle:hover { background: none; } .drei__alle:hover::before { clip-path: inset(0); } .drei__alle:hover .ico--pfeil { transform: none; animation: durch .45s var(--kurve); } }
+
+/* Rückruf klappt weich auf */
+.rueckruf { interpolate-size: allow-keywords; }
+.rueckruf::details-content { height: 0; overflow: clip; opacity: 0; transition: height .35s var(--kurve), opacity .25s, content-visibility .35s allow-discrete; }
+.rueckruf[open]::details-content { height: auto; opacity: 1; }
+
+/* Links: Die Linie läuft rechts hinaus und zeichnet sich von links neu */
+.link { padding-bottom: 3px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 var(--ly, 100%) / 100% 2px no-repeat; }
+/* Links als eigene Zeile sind am Handy 44 px hoch, die Linie bleibt trotzdem dicht am Wort */
+@media (pointer: coarse), (max-width: 860px) { .link { --ly: calc(50% + .78em); padding-bottom: 0; } :is(.stoff, .breit, .zahlt, .posten, .kurz_tafel) :is(p, td, figcaption, li) .link, :is(.kurz_quelle, .recht__text) .link { --ly: 100%; padding-bottom: 2px; } .weiter:is(p) > .link.link.link { --ly: calc(50% + .78em); padding-bottom: 0; } }
+.link:focus-visible { animation: linie .5s var(--kurve); }
+@media (hover: hover) { .link:hover { animation: linie .5s var(--kurve); } }
+@keyframes linie { 0% { background-size: 100% 2px; background-position: 100% var(--ly, 100%); } 38% { background-size: 0 2px; background-position: 100% var(--ly, 100%); } 39% { background-size: 0 2px; background-position: 0 var(--ly, 100%); } 100% { background-size: 100% 2px; background-position: 0 var(--ly, 100%); } }
+
+/* Weitere Gutachten: Die Zeile unter der Maus holt ihr Foto */
+.weitere__liste li { position: relative; transition: border-color .2s; }
+.weitere__liste li::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--blau); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--kurve); }
+.weitere__liste h3 a { display: inline !important; text-decoration: none; transition: color .15s; } .weitere__liste h3 a::after { content: ""; position: absolute; inset: 0; }
+.weitere__pfeil { position: absolute; right: 0; top: 22px; width: 26px; height: 26px; overflow: hidden; color: var(--blau); pointer-events: none; } .weitere__pfeil .ico { display: block; width: 26px; height: 26px; transform: translateX(-28px); transition: transform .4s var(--kurve); }
+.weitere__liste li > p { padding-right: 44px; }
+.weitere__liste li:is(.da, :focus-within, :active)::before, .weitere__liste li:is(.da, :focus-within, :active) .weitere__pfeil .ico { transform: none; } .weitere__liste li:is(.da, :focus-within, :active) h3 a { color: var(--blau); }
+.weitere__foto { position: absolute !important; inset: 0; min-height: 0 !important; clip-path: inset(0 100% 0 0); visibility: hidden; }
+.weitere__foto.neu { visibility: visible; z-index: 2; clip-path: inset(0); transition: clip-path .55s var(--kurve); } .weitere__foto.alt { visibility: visible; z-index: 1; clip-path: inset(0); }
+@media (min-width: 1101px) { .weitere__buehne { flex: 1; position: relative; min-height: 420px; } .weitere__buehne > picture:first-child { position: absolute; inset: 0; min-height: 0; } }
+.weitere__bild figcaption { display: grid; min-height: 5.6em; align-content: start; } .weitere__bild figcaption .neu { animation: schub .35s var(--kurve); }
+@keyframes schub { from { opacity: 0; transform: translateX(-14px); } }
+@media (max-width: 1100px) {
+  .weitere__buehne { display: contents; } .weitere__foto { display: none !important; }
+  .weitere__pfeil .ico { transform: none; } .weitere__liste li { padding-right: 40px; } .weitere__liste li > p { padding-right: 0; } .weitere__bild figcaption { min-height: 0; }
+}
+
+/* Bewertungen: Die Markierung gleitet zum Namen, der Text kommt nach */
+.lob__wahl { position: relative; } .lob__wahl button { position: relative; z-index: 1; transition: color .2s; } .gleitet button[aria-pressed="true"] { border-color: transparent; background: none; }
+.lob__gleiter { position: absolute; left: 0; top: 0; z-index: 1; border-radius: 4px; background: var(--tinte); transition: transform .4s var(--kurve), width .4s var(--kurve); }
+.lob blockquote.neu { animation: herein .42s var(--kurve); } .lob blockquote.neu.rueck { animation-name: heraus; }
+@keyframes herein { from { opacity: 0; transform: translateX(34px); } } @keyframes heraus { from { opacity: 0; transform: translateX(-34px); } }
+
+/* Nummer: Die Ziffern rollen einmal durch */
+.rolle { display: inline-block; overflow: hidden; height: .98em; vertical-align: top; } .rolle b { display: block; height: .98em; font: inherit; transition: transform .5s var(--kurve); transition-delay: calc(var(--n) * 16ms); }
+.melden__tel:focus-visible .rolle b { transform: translateY(-100%); }
+@media (hover: hover) { .melden__tel:hover .rolle b { transform: translateY(-100%); } }
+.melden__tel:active { transform: scale(.985); transform-origin: 0 50%; }
+
+/* „Passt dazu“ auf den Unterseiten antwortet wie die Zeilen oben */
+.dazu li { position: relative; } .dazu a::after { content: ""; position: absolute; inset: 0; } .dazu a { transition: color .15s; }
+.dazu li::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--blau); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--kurve); }
+.dazu li:is(:focus-within, :active)::before { transform: none; } .dazu li:is(:focus-within, :active) a { color: var(--blau); }
+@media (hover: hover) { .dazu li:hover::before { transform: none; } .dazu li:hover a { color: var(--blau); } .dazu li:hover .ico path { animation: durch .45s var(--kurve); } }
+
+@media (max-width: 345px) { .knopf { --f: 48px; padding-right: 10px !important; padding-left: calc(var(--f) + 14px) !important; } }
+@media (prefers-reduced-motion: reduce) { .rueckruf::details-content { transition: none; } .rolle b { transform: none !important; } } /* alles andere hält stil.css an */

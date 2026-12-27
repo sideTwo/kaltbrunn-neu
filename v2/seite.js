@@ -1,5 +1,5 @@
 // Zweite Fassung der Startseite: Prüfstreifen, fertige Nachricht, Bewertungen, Formular.
-// Keine Scroll-Effekte: Bewegung nur über Ziehen, Tippen und einmal beim ersten Blick auf das Auto. Der Film steht in ../hero.js.
+// Keine Scroll-Effekte: Bewegung nur als Antwort auf Maus, Tippen und Tastatur und einmal beim ersten Blick auf das Auto. Der Film steht in ../hero.js.
 (() => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -35,7 +35,26 @@
   }
   const setze = (svg, d, neu) => { $$("path", svg).forEach((p) => p.setAttribute("d", d)); if (neu) { svg.classList.remove("neu"); void svg.getBoundingClientRect(); svg.classList.add("neu"); } };
 
-  if (!$(".schau")) return; // Fragen, Impressum, Datenschutz
+  /* ---------- Große Nummer: jede Ziffer doppelt, unter der Maus rollen sie einmal durch ---------- */
+  const tel = $(".melden__tel");
+  if (tel) { const z = tel.textContent; tel.setAttribute("aria-label", z); tel.innerHTML = [...z].map((c, i) => (/\d/.test(c) ? `<span class="rolle" aria-hidden="true" style="--n:${i}"><b>${c}</b><b>${c}</b></span>` : c)).join(""); }
+
+  if (!$(".schau")) return; // alles Weitere gibt es nur auf der Startseite
+
+  /* ---------- Weitere Gutachten: Die Zeile unter der Maus holt ihr Foto. Am Handy steht das Foto über der Liste, dort bleibt es, wie es ist ---------- */
+  {
+    const bild = $(".weitere__bild"), zeilen = $$(".weitere__liste li"), breit = matchMedia("(min-width: 1101px)"), text = $("figcaption", bild), buehne = document.createElement("div"); let da = -1, schichten = null;
+    const erst = $("picture", bild), satz0 = document.createElement("span"); buehne.className = "weitere__buehne"; erst.before(buehne); buehne.append(erst); satz0.append(...text.childNodes); text.append(satz0);
+    const lade = () => { schichten ||= zeilen.map((li) => { const [p, s] = [...$("template", li).content.cloneNode(true).children]; p.className = "weitere__foto"; $("img", p).loading = "eager"; /* verdeckt würde „lazy“ nie laden */ s.hidden = true; buehne.append(p); text.append(s); return { li, p, s }; }); };
+    const zeige = (n) => {
+      if (n === da || !breit.matches) return; lade(); const neu = schichten[n], vorher = schichten[da]; da = n; satz0.hidden = true;
+      schichten.forEach((x, i) => { x.li.classList.toggle("da", i === n); x.s.hidden = i !== n; x.s.classList.toggle("neu", i === n); if (x !== vorher && x !== neu) x.p.classList.remove("alt", "neu"); });
+      if (vorher) { vorher.p.classList.remove("neu"); vorher.p.classList.add("alt"); } neu.p.classList.remove("alt", "neu");
+      const los = () => { if (da !== n) return; void neu.p.offsetWidth; neu.p.classList.add("neu"); }; $("img", neu.p).decode().then(los, los);
+    };
+    zeilen.forEach((li, i) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") zeige(i); }); li.addEventListener("focusin", () => zeige(i)); });
+    $(".weitere__liste").addEventListener("pointerenter", () => { if (breit.matches) lade(); }, { once: true });
+  }
 
   /* ---------- Prüfstreifen: p = Mitte im Bild (0–1) und zugleich auf dem Bildschirm. Ist das Bild breiter als der
      Bildschirm (Handy), fährt es gegenläufig mit, so bleibt der Streifen unter dem Finger ---------- */
@@ -95,7 +114,10 @@
   wo.addEventListener("change", () => zeige(wo.selectedIndex)); for (const s of [schuld, fahrt]) s.addEventListener("change", nachricht);
 
   /* ---------- Bewertungen ---------- */
-  const lob = $$(".lob__wahl button"); lob.forEach((b, i) => b.addEventListener("click", () => { lob.forEach((x, j) => { x.setAttribute("aria-pressed", String(i === j)); const q = $(`#lob-${j}`); q.hidden = i !== j; q.classList.toggle("neu", i === j); }); }));
+  const lob = $$(".lob__wahl button"), gleiter = $(".lob__gleiter"); let lobWar = 0;
+  const gleite = (sofort) => { const b = lob[lobWar]; gleiter.style.transition = sofort ? "none" : ""; gleiter.style.width = b.offsetWidth + "px"; gleiter.style.height = b.offsetHeight + "px"; gleiter.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`; if (sofort) void gleiter.offsetWidth; };
+  lob.forEach((b, i) => b.addEventListener("click", () => { lob.forEach((x, j) => { x.setAttribute("aria-pressed", String(i === j)); const q = $(`#lob-${j}`); q.hidden = i !== j; q.classList.toggle("neu", i === j); q.classList.toggle("rueck", i < lobWar); }); lobWar = i; gleite(); }));
+  $(".lob__wahl").classList.add("gleitet"); gleite(true); document.fonts?.ready.then(() => gleite(true)); if (window.ResizeObserver) new ResizeObserver(() => gleite(true)).observe($(".lob__wahl"));
 
   /* ---------- Einrichten und bei neuer Größe nachziehen ---------- */
   const alles = () => { messe(); if (!zieht) lege(kl(p, von, 1 - halb)); if (S.classList.contains("ruht")) pfeilSetzen(); fallPfeil(); };
