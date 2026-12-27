@@ -98,8 +98,12 @@ const leiste = `<div class="anrufleiste">
   <a href="${BETRIEB.whatsapp}">${WHATSAPP}<span>WhatsApp</span></a>
 </div>`;
 
+// Schluss der Fußzeile: der Name im Streifenmuster eines Dellenspiegels. Das SVG steht, bis lack.js übernimmt
+const LACK = `<div class="lack"><div class="lack__feld"><svg viewBox="0 0 1344 336" aria-hidden="true"><defs><pattern id="lack-a" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#484c50" stroke-width="5.5"/></pattern><pattern id="lack-b" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#17191b" stroke-width="5.5"/><path d="M0 8.25h20" stroke="#edeff0" stroke-width="5.5"/></pattern></defs><path fill="url(#lack-a)" d="M-3000 0h7344v336h-7344z"/><text x="0" y="269" textLength="1344" lengthAdjust="spacingAndGlyphs" font-size="292" fill="url(#lack-b)">Kaltbrunn</text></svg><canvas aria-hidden="true"></canvas></div>
+  <p class="rahmen">Im Streifenmuster fällt jede Delle auf. <span>Drücken Sie eine hinein.</span></p></div>`;
+
 // Fußzeile der Fassung 2: alle Seiten verlinkt, damit Besucher und Suchmaschinen jede in einem Schritt erreichen
-const spalte = (s, titel, ziele) => `<nav aria-label="${titel}"><p class="fuss__titel">${titel}</p><ul>${ziele.map(([z, n]) => `<li><a href="${s.basis}${z}">${n}</a></li>`).join("")}</ul></nav>`;
+const spalte = (s, titel, ziele) => `<nav aria-label="${titel}"><p class="fuss__titel">${titel}</p><ul>${ziele.map(([z, n]) => `<li><a href="${s.basis}${z}"><span>${n}</span></a></li>`).join("")}</ul></nav>`;
 const fuss2 = (s, x) => `<footer class="fuss fuss--kurz">
   <div class="rahmen fuss__innen">
     <div><img src="${s.u("bilder/logo-dunkel.svg")}" width="360" height="123" alt="Ingenieurbüro Kaltbrunn" loading="lazy">
@@ -108,6 +112,7 @@ const fuss2 = (s, x) => `<footer class="fuss fuss--kurz">
     ${spalte(s, "Nach dem Unfall", VERZEICHNIS.wissen)}
     ${spalte(s, "Büro", VERZEICHNIS.buero)}
   </div>
+  ${LACK}
   ${s.pfad === s.heim ? `<p class="rahmen fuss__hinweis">Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel: Fotomontage, Schäden und Film mit KI erstellt, die Teile unter der Verkleidung sind ein vereinfachtes 3D-Modell. Die Fotos mit eingeblendetem Datum stammen aus echten Gutachten, Kennzeichen sind unkenntlich gemacht.</p>` : /offen-vorn/.test(x.inhalt) ? `<p class="rahmen fuss__hinweis">Der schwarze BMW X5 ist ein Beispiel: Fotomontage, Schäden mit KI erstellt, die Teile unter der Verkleidung sind ein vereinfachtes 3D-Modell.</p>` : ""}
   ${unten(s)}
 </footer>
@@ -204,7 +209,7 @@ ${kopf(s)}
 ${s.fassung === 2 ? x.inhalt.replace(/<h[1-3][\s\S]*?<\/h[1-3]>/g, (h) => h.replace(/(>[^<]*?)(Kfz-[A-ZÄÖÜ][a-zäöüß]+)/g, `$1<span class="fest_">$2</span>`)) : x.inhalt}
 </main>
 ${fuss(s, x)}
-${(x.skripte || []).map((d) => `<script src="${u(d)}${v(d === s.heim + "pfade.js" ? "v2/pfade.js" : d)}"></script>`).join("")}<script src="${u(s.heim + "seite.js")}${v("v2/seite.js")}"></script>
+${(x.skripte || []).map((d) => `<script src="${u(d)}${v(d === s.heim + "pfade.js" ? "v2/pfade.js" : d)}"></script>`).join("")}<script src="${u(s.heim + "seite.js")}${v("v2/seite.js")}"></script>${s.fassung === 2 ? `<script src="${u(s.heim + "lack.js")}${v("v2/lack.js")}"></script>` : ""}
 </body></html>
 `;
 }
@@ -253,9 +258,9 @@ if (LIVE) {
   // Gemeinsame Dateien, dazu nur die Bilder, die wirklich vorkommen
   const holen = (von, zu = von) => { fs.mkdirSync(path.dirname(path.join(ZIEL, zu)), { recursive: true }); fs.copyFileSync(path.join(REPO, von), path.join(ZIEL, zu)); };
   const teile = ["stil.css", "hero.css", "favicon.svg", "kontakt.php", ...new Set(gebaut.flatMap((g) => g.x.skripte || []).filter((d) => d !== "pfade.js"))];
-  teile.forEach((d) => holen(d)); for (const d of ["seite.css", "seite.js", "pfade.js"]) holen("v2/" + d, d);
+  teile.forEach((d) => holen(d)); for (const d of ["seite.css", "seite.js", "lack.js", "pfade.js"]) holen("v2/" + d, d);
   holen("_quelle/htaccess", ".htaccess");
-  const alles = [...gebaut.map((g) => g.html), ...[...teile, "v2/seite.css", "v2/seite.js", "v2/pfade.js"].filter((d) => /\.(css|js)$/.test(d)).map((d) => fs.readFileSync(path.join(REPO, d), "utf8"))].join("\n");
+  const alles = [...gebaut.map((g) => g.html), ...[...teile, "v2/seite.css", "v2/seite.js", "v2/lack.js", "v2/pfade.js"].filter((d) => /\.(css|js)$/.test(d)).map((d) => fs.readFileSync(path.join(REPO, d), "utf8"))].join("\n");
   const handy = [...alles.matchAll(/bilder\/([\w-]+)\.(avif|webp|mp4|jpg)/g)].map((m) => `bilder/${m[1]}-handy.${m[2]}`).filter((d) => fs.existsSync(path.join(REPO, d)));
   for (const d of new Set([...[...alles.matchAll(/(?:bilder|schrift)\/[\w.-]+\.(?:avif|webp|svg|mp4|jpg|woff2)/g)].map((m) => m[0]), ...handy, "bilder/teilen.jpg"])) { if (!fs.existsSync(path.join(REPO, d))) fehler.push("Datei fehlt: " + d); else holen(d); }
 }

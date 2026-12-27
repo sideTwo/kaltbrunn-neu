@@ -23,7 +23,7 @@ Startseite, 13 Leistungs- und Ratgeberseiten, Fragenseite, Impressum und Datensc
 - `_quelle/v2.mjs`: Texte, Stellen am Auto (`ZONEN`, Lage in % des Bildes), Nachricht (`SCHULD`, `FAHRT`), Startseite und Unterseite `v2/fragen/`
 - `_quelle/daten.mjs`: `GRUPPEN` und `GRUPPEN_MEHR` sind die Fragen, `URTEILE` die Quellen. Die drei Fragen der Startseite stehen in `v2.mjs` unter `DREI`
 - `_quelle/seiten2.mjs`: die 13 Unterseiten, `WEITERE_QUELLEN` (Urteile), `VERZEICHNIS` (Fußzeile, „Passt dazu“, Leistungen im JSON-LD). Eine Seite je Suche, der erste Satz ist die Antwort
-- `v2/seite.css`, `v2/seite.js`: Gestaltung, Prüfstreifen, fertige Nachricht, Bewertungen. `v2/pfade.js` biegt die Bildpfade des Films um und schaltet `AUTO.offen` ein
+- `v2/seite.css`, `v2/seite.js`: Gestaltung, Prüfstreifen, fertige Nachricht, Bewertungen. `v2/lack.js`: Name im Streifenmuster im Fuß, Dellen mit Maus und Finger. `v2/pfade.js` biegt die Bildpfade des Films um und schaltet `AUTO.offen` ein
 - `bilder/offen-vorn-*`, `offen-hinten-*`: Originalfoto, in dem Verkleidung und Rad durch gerenderte Teile ersetzt sind, passgenau zu `heil-*` und `heil-hinten-*`
 - `bilder/auto-offen*`: dasselbe für den Halt an der Achse im Film, passgenau zu `auto*`
 - Schriften, Grundlage und Film teilen sich beide Fassungen
