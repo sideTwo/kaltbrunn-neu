@@ -26,7 +26,7 @@ export const BETRIEB = {
 };
 
 // Stand der Texte: steht sichtbar auf jeder Inhaltsseite und im JSON-LD (dateModified)
-export const STAND = { text: "Dezember 2026", iso: "2026-12-23" };
+export const STAND = { text: "Dezember 2026", iso: "2026-12-27" };
 
 export const esc = (t = "") =>
   String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -109,20 +109,20 @@ export const GRUPPEN = [
   {
     titel: "Kosten und Ihr Recht",
     fragen: [
-      { frage: "Wer zahlt das Gutachten nach einem Unfall?",
+      { frage: "Wer zahlt das Gutachten nach einem Unfall?", mehr: ["kosten/", "Alle Fälle in der Übersicht"],
         antwort: "War der Unfall nicht Ihre Schuld, zahlt die Haftpflichtversicherung des Unfallverursachers das Gutachten. Die Kosten gehören zum Schaden, der Ihnen ersetzt wird. Ist die Schuld geteilt, zahlt die Gegenseite nur ihren Anteil (Haftungsquote, BGH VI ZR 133/11)." },
       { frage: "Darf ich den Gutachter selbst aussuchen?",
         antwort: "Ja. Nach einem unverschuldeten Unfall wählen Sie den Gutachter selbst. Sie müssen sich nicht auf einen Gutachter einlassen, den die Versicherung des Unfallgegners vorschlägt oder schickt." },
       { frage: "Ab welcher Schadenhöhe lohnt sich ein Gutachten?",
         antwort: "Bei sehr kleinen Schäden reicht oft ein Kostenvoranschlag. Die Gerichte ziehen diese Bagatellgrenze meist irgendwo zwischen 750 und 1.000 Euro. Der Bundesgerichtshof hat 2004 nicht beanstandet, dass schon bei rund 716 Euro kein Bagatellschaden mehr vorlag (VI ZR 365/03). Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer, denn hinter Stoßfängern sitzen Träger, Halter und Sensoren. Das klären wir bei der kostenlosen Erstanfrage.",
         kurz: "Meist ab 750 bis 1.000 Euro Schaden. Darunter reicht oft ein Kostenvoranschlag. Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer. Das klären wir bei der kostenlosen Erstanfrage." },
-      { frage: "Was ist der Unterschied zwischen Gutachten und Kostenvoranschlag?",
+      { frage: "Was ist der Unterschied zwischen Gutachten und Kostenvoranschlag?", mehr: ["kosten/", "Beide im Vergleich"],
         antwort: "Ein Kostenvoranschlag nennt nur den Reparaturpreis einer Werkstatt. Ein Gutachten hält zusätzlich Wertminderung, Wiederbeschaffungswert, Restwert und Reparaturdauer fest und sichert den Schaden mit Fotos als Beweis." },
-      { frage: "Was passiert bei einem Totalschaden?",
+      { frage: "Was passiert bei einem Totalschaden?", mehr: ["totalschaden/", "Totalschaden mit Rechenbeispiel"],
         antwort: "Liegen die Reparaturkosten über dem Wiederbeschaffungswert, spricht man von einem wirtschaftlichen Totalschaden. Ersetzt wird dann in der Regel der Wiederbeschaffungswert abzüglich des Restwerts. Unter bestimmten Bedingungen dürfen Sie trotzdem reparieren lassen, bis zu 130 Prozent des Wiederbeschaffungswerts. Beide Werte stehen im Gutachten." },
       { frage: "Brauche ich bei einem Kaskoschaden einen eigenen Gutachter?",
         antwort: "Meist nicht. Bei Kaskoschäden beauftragt in der Regel Ihre eigene Versicherung den Gutachter. Eine zweite, unabhängige Einschätzung ist möglich, die Kosten tragen Sie dann normalerweise selbst." },
-      { frage: "Was kostet ein Wertgutachten?",
+      { frage: "Was kostet ein Wertgutachten?", mehr: ["wertgutachten/", "Mehr zum Wertgutachten"],
         antwort: "Das hängt vom Fahrzeug und vom Zweck ab. Ein Wertgutachten zahlen Sie selbst, weil es keinen Unfallgegner gibt. Fragen Sie vorher nach dem Preis, bevor Sie einen Termin ausmachen." },
     ],
   },
@@ -144,7 +144,7 @@ export const GRUPPEN = [
     fragen: [
       { frage: "Arbeiten Sie auch für Versicherungen?",
         antwort: "Nein. Ich arbeite für Fahrzeughalter, Anwälte und Gerichte, niemals im Auftrag einer Versicherung. Deshalb steht in meinem Gutachten, was der Schaden ist, nicht was eine Versicherung zahlen möchte." },
-      { frage: "Welche Qualifikation haben Sie?",
+      { frage: "Welche Qualifikation haben Sie?", mehr: ["ueber-mich/", "Mein Werdegang"],
         antwort: "Ich bin gelernter Nutzfahrzeug-Mechatroniker und Ingenieur für Maschinenbau (B. Eng.). Danach war ich Qualitätsingenieur bei einem Premium-Automobilhersteller. Ich bin Prozessauditor nach VDA 6.3, DGQ-Qualitätsmanager und Elektrofachkraft für Hochvolt-Komponenten." },
     ],
   },
@@ -155,7 +155,7 @@ export const GRUPPEN_MEHR = [
   {
     titel: "Wertminderung und Ausfall",
     fragen: [
-      { frage: "Was ist die Wertminderung nach einem Unfall?",
+      { frage: "Was ist die Wertminderung nach einem Unfall?", mehr: ["wertminderung/", "Wer die Wertminderung bekommt"],
         antwort: "Ein Unfallwagen bringt beim Verkauf weniger, auch wenn er fachgerecht repariert ist. Diesen Verlust nennt man merkantile Wertminderung. Bei einem unverschuldeten Unfall gehört er zum Schaden. Im Gutachten steht der Betrag, im Kostenvoranschlag nicht." },
       { frage: "Bekomme ich Geld, solange mein Auto in der Werkstatt steht?",
         antwort: "Nach einem unverschuldeten Unfall kommt entweder ein Mietwagen oder eine Entschädigung für den Nutzungsausfall in Frage. Beides richtet sich danach, wie lange das Auto ausfällt. Deshalb steht die Reparaturdauer im Gutachten." },
@@ -164,7 +164,7 @@ export const GRUPPEN_MEHR = [
   {
     titel: "Streit mit der Versicherung",
     fragen: [
-      { frage: "Was tun, wenn die Versicherung das Gutachten kürzt?",
+      { frage: "Was tun, wenn die Versicherung das Gutachten kürzt?", mehr: ["gegengutachten/", "Kürzungen Posten für Posten"],
         antwort: "Lassen Sie den Prüfbericht der Versicherung prüfen, bevor Sie zustimmen. Oft gestrichen werden Stundensätze der Markenwerkstatt, Aufschläge auf Ersatzteile, der Transport zum Lackierer und das Mitlackieren angrenzender Teile. Der Bundesgerichtshof hat mehrere dieser Posten unter bestimmten Bedingungen anerkannt, die Urteile stehen weiter unten. Ich begründe technisch, was zur Reparatur gehört. Rechtliche Fragen klärt Ihr Anwalt." },
       { frage: "Muss ich den Gutachter der gegnerischen Versicherung nehmen?",
         antwort: "Nein. Sie dürfen nach einem unverschuldeten Unfall einen eigenen Gutachter beauftragen. Der Gutachter der Gegenseite arbeitet im Auftrag der Versicherung, die am Ende zahlen soll. Verlangt sie später eine eigene Besichtigung, sprechen Sie vorher mit Ihrem Anwalt." },
@@ -175,9 +175,9 @@ export const GRUPPEN_MEHR = [
   {
     titel: "Fahrzeuge",
     fragen: [
-      { frage: "Begutachten Sie auch Elektro- und Hybridfahrzeuge?",
+      { frage: "Begutachten Sie auch Elektro- und Hybridfahrzeuge?", mehr: ["elektroauto-hybrid/", "Elektroauto nach dem Unfall"],
         antwort: "Ja. Ich bin Elektrofachkraft für Hochvolt-Komponenten. Bei Hybrid- und Elektrofahrzeugen gehört die Hochvolttechnik zur Beurteilung dazu, etwa wenn nach einem Unfall unklar ist, ob Batterie oder Leitungen betroffen sind." },
-      { frage: "Begutachten Sie auch Lkw, Wohnmobile und Anhänger?",
+      { frage: "Begutachten Sie auch Lkw, Wohnmobile und Anhänger?", mehr: ["nutzfahrzeuge-fuhrpark/", "Gutachten für Nutzfahrzeuge"],
         antwort: "Ja, Lkw, Transporter, Busse, Anhänger, Wohnmobile und Wohnwagen. Bei Nutzfahrzeugen zählt neben dem Schaden auch der Ausfall im Betrieb. Bei Wohnmobilen prüfe ich den Aufbau genauso wie das Fahrgestell, denn dort kann nach einem Schaden Wasser eindringen." },
     ],
   },

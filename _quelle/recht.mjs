@@ -9,7 +9,8 @@ ${inhalt}
 const BILDER1 = `  <p>Die Fotos unter „Referenzen“ und beim Ablauf stammen aus eigenen Gutachten des Ingenieurbüros Kaltbrunn. Kennzeichen sind unkenntlich gemacht.</p>
   <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel (Fotomontage aus Bildern von Pexels). Seine Schäden und die Fahrt um das Heck sind mit KI erstellt. Lkw: Foto von Malte Luk, Wohnmobil: Foto von Othmane Ettalbi, beide über Pexels.</p>`;
 const BILDER2 = `  <p>Die Fotos mit eingeblendetem Datum stammen aus eigenen Gutachten des Ingenieurbüros Kaltbrunn. Kennzeichen sind unkenntlich gemacht.</p>
-  <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel (Fotomontage aus Bildern von Pexels). Seine Schäden und die Fahrt um das Heck sind mit KI erstellt, die Teile unter der Verkleidung sind ein vereinfachtes 3D-Modell und zeigen nicht die genaue Bauweise.</p>`;
+  <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel (Fotomontage aus Bildern von Pexels). Seine Schäden und die Fahrt um das Heck sind mit KI erstellt, die Teile unter der Verkleidung sind ein vereinfachtes 3D-Modell und zeigen nicht die genaue Bauweise.</p>
+  <p>Lkw und Wohnmobil auf den Leistungsseiten sind Symbolfotos von Pexels: Malte Luk (Lkw), Othmane Ettalbi (Wohnmobil).</p>`;
 
 const impressum = (s) => blatt("Impressum", "Impressum", "Impressum des Ingenieurbüros Kaltbrunn, Heppenheim.", `  <h2>Angaben gemäß § 5 DDG</h2>
   <p>${BETRIEB.name}<br>Inhaber: ${BETRIEB.inhaber}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</p>
