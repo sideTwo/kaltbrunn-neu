@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { startseite } from "./start.mjs";
 import { rechtSeiten } from "./recht.mjs";
+import { startseite2, MENUE2 } from "./v2.mjs";
 import { DOMAIN, BETRIEB, LEISTUNGEN, esc, knopf, HOERER, WHATSAPP } from "./daten.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -35,7 +36,8 @@ function masse(datei) {
   throw new Error("Unbekanntes WebP: " + datei);
 }
 
-function kontext(pfad) {
+// fassung 2 liegt im Ordner v2/ und nutzt Bilder, Schriften, Grundlage und Hero der ersten mit
+function kontext(pfad, fassung = 1) {
   const wurzel = "../".repeat(pfad.split("/").filter(Boolean).length);
   const u = (ziel = "") => wurzel + ziel || "./";
   const satz = (name, ext) => BILDER[name].map((w) => `${u(`bilder/${name}-${w}.${ext}`)} ${w}w`).join(", ");
@@ -49,16 +51,18 @@ function kontext(pfad) {
     if (!nurWebp) quellen.push(quelle(name, "avif"));
     return `<picture>${quellen.join("")}<img src="${u(`bilder/${name}-${max}.webp`)}" srcset="${satz(name, "webp")}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"${attr ? " " + attr : ""}></picture>`;
   };
-  return { pfad, u, bild };
+  const heim = fassung === 2 ? "v2/" : "", basis = wurzel + heim;
+  return { pfad, fassung, heim, basis: pfad === heim ? "" : basis, u, bild };
 }
 
 /* ---------- Kopf und Fuß ---------- */
 const MENUE = [["#leistungen", "Leistungen"], ["#kosten", "Ablauf und Kosten"], ["#referenzen", "Referenzen"], ["#ueber-mich", "Über mich"], ["#kontakt", "Kontakt"]];
-const start = (s, anker = "") => (s.pfad ? s.u() + anker : anker || "#oben");
+const menue = (s) => (s.fassung === 2 ? MENUE2 : MENUE);
+const start = (s, anker = "") => (s.pfad !== s.heim ? (s.basis || "./") + anker : anker || "#oben");
 
 function kopf(s) {
   const { u } = s;
-  const punkte = MENUE.map(([z, n]) => `<li><a href="${start(s, z)}">${n}</a></li>`).join("");
+  const punkte = menue(s).map(([z, n]) => `<li><a href="${start(s, z)}">${n}</a></li>`).join("");
   return `<header class="kopf">
   <div class="rahmen kopf__innen">
     <a class="kopf__logo" href="${start(s)}"><img class="kopf__dunkel" src="${u("bilder/logo-dunkel.svg")}" width="360" height="123" alt="Ingenieurbüro Kaltbrunn – zur Startseite"><img class="kopf__hell" src="${u("bilder/logo-hell.svg")}" width="360" height="123" alt="" aria-hidden="true"></a>
@@ -67,12 +71,34 @@ function kopf(s) {
     <button class="kopf__menue" type="button" aria-expanded="false" aria-controls="menue-mobil">Menü<i></i></button>
   </div>
   <nav class="menue-mobil" id="menue-mobil" aria-label="Menü" hidden>
-    <ul>${punkte}<li><a href="${start(s, "#fragen")}">Häufige Fragen</a></li></ul>
+    <ul>${punkte}${s.fassung === 2 ? "" : `<li><a href="${start(s, "#fragen")}">Häufige Fragen</a></li>`}</ul>
   </nav>
 </header>`;
 }
 
+const unten = (s) => `<div class="rahmen fuss__unten">
+    <span>© <span data-jahr>2026</span> ${BETRIEB.name}</span>
+    <a href="${s.basis}impressum/">Impressum</a>
+    <a href="${s.basis}datenschutz/">Datenschutz</a>
+    <span class="fuss__von">Webseite von <a class="st-vermerk" href="https://sidetwo.de"><img class="st-logo" src="${s.u("bilder/sidetwo-s2.webp")}" alt="" width="72" height="72" loading="lazy"><span class="st-marke">side<b>Two</b></span></a></span>
+  </div>`;
+const leiste = `<div class="anrufleiste">
+  <a href="${BETRIEB.telefonLink}">${HOERER}<span>Anrufen</span></a>
+  <a href="${BETRIEB.whatsapp}">${WHATSAPP}<span>WhatsApp</span></a>
+</div>`;
+
+// Kontakt steht direkt darüber, deshalb nur Logo, Bildhinweis und Pflichtlinks
+const fuss2 = (s) => `<footer class="fuss fuss--kurz">
+  <div class="rahmen fuss__innen">
+    <img src="${s.u("bilder/logo-dunkel.svg")}" width="360" height="123" alt="Ingenieurbüro Kaltbrunn" loading="lazy">
+    <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel: Fotomontage, Schäden und Film mit KI erstellt, das Innenleben ist ein vereinfachtes 3D-Modell. Die Fotos mit eingeblendetem Datum stammen aus echten Gutachten, Kennzeichen sind unkenntlich gemacht.</p>
+  </div>
+  ${unten(s)}
+</footer>
+${leiste}`;
+
 function fuss(s) {
+  if (s.fassung === 2) return fuss2(s);
   const { u } = s;
   return `<footer class="fuss">
   <div class="rahmen fuss__innen">
@@ -93,17 +119,9 @@ function fuss(s) {
       <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel: Fotomontage, Schäden und Film mit KI erstellt. Die Fotos unter „Referenzen“ stammen aus echten Gutachten.</p>
     </div>
   </div>
-  <div class="rahmen fuss__unten">
-    <span>© <span data-jahr>2026</span> ${BETRIEB.name}</span>
-    <a href="${u("impressum/")}">Impressum</a>
-    <a href="${u("datenschutz/")}">Datenschutz</a>
-    <span class="fuss__von">Webseite von <a class="st-vermerk" href="https://sidetwo.de"><img class="st-logo" src="${u("bilder/sidetwo-s2.webp")}" alt="" width="72" height="72" loading="lazy"><span class="st-marke">side<b>Two</b></span></a></span>
-  </div>
+  ${unten(s)}
 </footer>
-<div class="anrufleiste">
-  <a href="${BETRIEB.telefonLink}">${HOERER}<span>Anrufen</span></a>
-  <a href="${BETRIEB.whatsapp}">${WHATSAPP}<span>WhatsApp</span></a>
-</div>`;
+${leiste}`;
 }
 
 const schema = () => ({
@@ -124,7 +142,7 @@ function seite(s, x) {
 <meta name="description" content="${esc(x.beschreibung)}"><meta name="theme-color" content="#061230">
 <link rel="preload" href="${u("schrift/sofia-sans-semi-condensed.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${u("schrift/host-grotesk.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${u("stil.css")}">${x.recht ? "" : `<link rel="stylesheet" href="${u("hero.css")}">`}<link rel="stylesheet" href="${u("seite.css")}">${x.recht ? "" : `
+<link rel="stylesheet" href="${u("stil.css")}">${x.recht ? "" : `<link rel="stylesheet" href="${u("hero.css")}">`}<link rel="stylesheet" href="${u(s.heim + "seite.css")}">${x.recht ? "" : `
 <script type="application/ld+json">${JSON.stringify(schema())}</script>`}</head>
 <body class="${x.recht ? "recht" : "start"}" id="oben">
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
@@ -133,16 +151,16 @@ ${kopf(s)}
 ${x.inhalt}
 </main>
 ${fuss(s)}
-${(x.skripte || []).map((d) => `<script src="${u(d)}"></script>`).join("")}<script src="${u("seite.js")}"></script>
+${(x.skripte || []).map((d) => `<script src="${u(d)}"></script>`).join("")}<script src="${u(s.heim + "seite.js")}"></script>
 </body></html>
 `;
 }
 
 /* ---------- Bauen und prüfen ---------- */
-const seiten = [["", startseite], ...rechtSeiten];
+const seiten = [["", startseite, 1], ...rechtSeiten.map((x) => [...x, 1]), ["v2/", startseite2, 2], ...rechtSeiten.map(([p, f]) => ["v2/" + p, f, 2])];
 const fehler = [];
-for (const [pfad, f] of seiten) {
-  const s = kontext(pfad), html = seite(s, f(s));
+for (const [pfad, f, fassung] of seiten) {
+  const s = kontext(pfad, fassung), html = seite(s, f(s));
   if ((html.match(/<h1/g) || []).length !== 1) fehler.push(`${pfad || "Start"}: nicht genau eine h1`);
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const [, z] of html.matchAll(/ href="([^"]*)"/g)) {

@@ -6,7 +6,12 @@ const blatt = (h1, titel, beschreibung, inhalt) => ({ recht: true, titel: `${tit
 ${inhalt}
 </div>` });
 
-const impressum = () => blatt("Impressum", "Impressum", "Impressum des Ingenieurbüros Kaltbrunn, Heppenheim.", `  <h2>Angaben gemäß § 5 DDG</h2>
+const BILDER1 = `  <p>Die Fotos unter „Referenzen“ und beim Ablauf stammen aus eigenen Gutachten des Ingenieurbüros Kaltbrunn. Kennzeichen sind unkenntlich gemacht.</p>
+  <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel (Fotomontage aus Bildern von Pexels). Seine Schäden und die Fahrt um das Heck sind mit KI erstellt. Lkw: Foto von Malte Luk, Wohnmobil: Foto von Othmane Ettalbi, beide über Pexels.</p>`;
+const BILDER2 = `  <p>Die Fotos mit eingeblendetem Datum stammen aus eigenen Gutachten des Ingenieurbüros Kaltbrunn. Kennzeichen sind unkenntlich gemacht.</p>
+  <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel (Fotomontage aus Bildern von Pexels). Seine Schäden und die Fahrt um das Heck sind mit KI erstellt, das Innenleben ist ein vereinfachtes 3D-Modell und zeigt nicht die genaue Bauweise.</p>`;
+
+const impressum = (s) => blatt("Impressum", "Impressum", "Impressum des Ingenieurbüros Kaltbrunn, Heppenheim.", `  <h2>Angaben gemäß § 5 DDG</h2>
   <p>${BETRIEB.name}<br>Inhaber: ${BETRIEB.inhaber}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</p>
   <h2>Kontakt</h2>
   <p>Telefon: <a href="${BETRIEB.telefonLink}">${BETRIEB.telefonIntl}</a><br>E-Mail: <a href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p>
@@ -19,8 +24,7 @@ const impressum = () => blatt("Impressum", "Impressum", "Impressum des Ingenieur
   <h2>Haftung für Inhalte und Links</h2>
   <p>Die Inhalte dieser Seiten wurden mit Sorgfalt erstellt. Die Hinweise zu Recht und Kosten sind allgemein und ersetzen keine Rechtsberatung. Für Inhalte verlinkter fremder Seiten sind deren Betreiber verantwortlich.</p>
   <h2>Bilder</h2>
-  <p>Die Fotos unter „Referenzen“ und beim Ablauf stammen aus eigenen Gutachten des Ingenieurbüros Kaltbrunn. Kennzeichen sind unkenntlich gemacht.</p>
-  <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel (Fotomontage aus Bildern von Pexels). Seine Schäden und die Fahrt um das Heck sind mit KI erstellt. Lkw: Foto von Malte Luk, Wohnmobil: Foto von Othmane Ettalbi, beide über Pexels.</p>
+${s.fassung === 2 ? BILDER2 : BILDER1}
   <h2>Gestaltung und Umsetzung</h2>
   <p><a href="https://sidetwo.de">sideTwo</a></p>`);
 
