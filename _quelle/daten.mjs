@@ -114,7 +114,8 @@ export const GRUPPEN = [
       { frage: "Darf ich den Gutachter selbst aussuchen?",
         antwort: "Ja. Nach einem unverschuldeten Unfall wählen Sie den Gutachter selbst. Sie müssen sich nicht auf einen Gutachter einlassen, den die Versicherung des Unfallgegners vorschlägt oder schickt." },
       { frage: "Ab welcher Schadenhöhe lohnt sich ein Gutachten?",
-        antwort: "Bei sehr kleinen Schäden reicht oft ein Kostenvoranschlag. Die Gerichte ziehen diese Bagatellgrenze meist irgendwo zwischen 750 und 1.000 Euro. Der Bundesgerichtshof hat 2004 nicht beanstandet, dass schon bei rund 716 Euro kein Bagatellschaden mehr vorlag (VI ZR 365/03). Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer, denn hinter Stoßfängern sitzen Träger, Halter und Sensoren. Das klären wir bei der kostenlosen Erstanfrage." },
+        antwort: "Bei sehr kleinen Schäden reicht oft ein Kostenvoranschlag. Die Gerichte ziehen diese Bagatellgrenze meist irgendwo zwischen 750 und 1.000 Euro. Der Bundesgerichtshof hat 2004 nicht beanstandet, dass schon bei rund 716 Euro kein Bagatellschaden mehr vorlag (VI ZR 365/03). Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer, denn hinter Stoßfängern sitzen Träger, Halter und Sensoren. Das klären wir bei der kostenlosen Erstanfrage.",
+        kurz: "Meist ab 750 bis 1.000 Euro Schaden. Darunter reicht oft ein Kostenvoranschlag. Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer. Das klären wir bei der kostenlosen Erstanfrage." },
       { frage: "Was ist der Unterschied zwischen Gutachten und Kostenvoranschlag?",
         antwort: "Ein Kostenvoranschlag nennt nur den Reparaturpreis einer Werkstatt. Ein Gutachten hält zusätzlich Wertminderung, Wiederbeschaffungswert, Restwert und Reparaturdauer fest und sichert den Schaden mit Fotos als Beweis." },
       { frage: "Was passiert bei einem Totalschaden?",
@@ -147,6 +148,50 @@ export const GRUPPEN = [
         antwort: "Ich bin gelernter Nutzfahrzeug-Mechatroniker und Ingenieur für Maschinenbau (B. Eng.). Danach war ich Qualitätsingenieur bei einem Premium-Automobilhersteller. Ich bin Prozessauditor nach VDA 6.3, DGQ-Qualitätsmanager und Elektrofachkraft für Hochvolt-Komponenten." },
     ],
   },
+];
+
+// Nur Fassung 2 (Unterseite v2/fragen/): weitere Fragen, die Leute bei der Suche stellen
+export const GRUPPEN_MEHR = [
+  {
+    titel: "Wertminderung und Ausfall",
+    fragen: [
+      { frage: "Was ist die Wertminderung nach einem Unfall?",
+        antwort: "Ein Unfallwagen bringt beim Verkauf weniger, auch wenn er fachgerecht repariert ist. Diesen Verlust nennt man merkantile Wertminderung. Bei einem unverschuldeten Unfall gehört er zum Schaden. Im Gutachten steht der Betrag, im Kostenvoranschlag nicht." },
+      { frage: "Bekomme ich Geld, solange mein Auto in der Werkstatt steht?",
+        antwort: "Nach einem unverschuldeten Unfall kommt entweder ein Mietwagen oder eine Entschädigung für den Nutzungsausfall in Frage. Beides richtet sich danach, wie lange das Auto ausfällt. Deshalb steht die Reparaturdauer im Gutachten." },
+    ],
+  },
+  {
+    titel: "Streit mit der Versicherung",
+    fragen: [
+      { frage: "Was tun, wenn die Versicherung das Gutachten kürzt?",
+        antwort: "Lassen Sie den Prüfbericht der Versicherung prüfen, bevor Sie zustimmen. Oft gestrichen werden Stundensätze der Markenwerkstatt, Aufschläge auf Ersatzteile, der Transport zum Lackierer und das Mitlackieren angrenzender Teile. Der Bundesgerichtshof hat mehrere dieser Posten unter bestimmten Bedingungen anerkannt, die Urteile stehen weiter unten. Ich begründe technisch, was zur Reparatur gehört. Rechtliche Fragen klärt Ihr Anwalt." },
+      { frage: "Muss ich den Gutachter der gegnerischen Versicherung nehmen?",
+        antwort: "Nein. Sie dürfen nach einem unverschuldeten Unfall einen eigenen Gutachter beauftragen. Der Gutachter der Gegenseite arbeitet im Auftrag der Versicherung, die am Ende zahlen soll. Verlangt sie später eine eigene Besichtigung, sprechen Sie vorher mit Ihrem Anwalt." },
+      { frage: "Was ist ein Gegengutachten?",
+        antwort: "Ein Gegengutachten prüft ein vorhandenes Gutachten oder den Prüfbericht einer Versicherung. Wo etwas fehlt oder falsch angesetzt ist, begründe ich das schriftlich, als Stellungnahme oder als eigenes Gutachten." },
+    ],
+  },
+  {
+    titel: "Fahrzeuge",
+    fragen: [
+      { frage: "Begutachten Sie auch Elektro- und Hybridfahrzeuge?",
+        antwort: "Ja. Ich bin Elektrofachkraft für Hochvolt-Komponenten. Bei Hybrid- und Elektrofahrzeugen gehört die Hochvolttechnik zur Beurteilung dazu, etwa wenn nach einem Unfall unklar ist, ob Batterie oder Leitungen betroffen sind." },
+      { frage: "Begutachten Sie auch Lkw, Wohnmobile und Anhänger?",
+        antwort: "Ja, Lkw, Transporter, Busse, Anhänger, Wohnmobile und Wohnwagen. Bei Nutzfahrzeugen zählt neben dem Schaden auch der Ausfall im Betrieb. Bei Wohnmobilen prüfe ich den Aufbau genauso wie das Fahrgestell, denn dort kann nach einem Schaden Wasser eindringen." },
+    ],
+  },
+];
+
+// Urteile, am Wortlaut oder in Fachquellen geprüft
+export const URTEILE = [
+  { name: "§ 249 BGB", was: "Wer den Schaden verursacht, muss den Zustand vor dem Unfall herstellen oder das Geld dafür zahlen. Darauf stützt sich auch der Anspruch auf die Gutachterkosten.", url: "https://www.gesetze-im-internet.de/bgb/__249.html" },
+  { name: "BGH, 30. November 2004, VI ZR 365/03", was: "Bagatellgrenze: Bei rund 716 Euro Schaden durfte ein Gericht den Bagatellschaden verneinen.", url: "https://lexetius.com/2004,3154" },
+  { name: "BGH, 7. Februar 2012, VI ZR 133/11", was: "Geteilte Schuld: Die Gutachterkosten werden wie der übrige Schaden nur nach der Haftungsquote ersetzt.", url: "https://www.otto-schmidt.de/news//schadensersatz-nach-verkehrsunfallen-bgh-entscheidet-sich-fur-quotelung-von-sachverstandigenkosten-2012-02-08.html" },
+  { name: "BGH, 20. Oktober 2009, VI ZR 53/09", was: "Stundensätze: Wer nach Gutachten abrechnet, darf grundsätzlich die Sätze einer Markenwerkstatt ansetzen. Auf eine günstigere, gleichwertige Werkstatt darf die Versicherung nur verweisen, wenn das zumutbar ist.", url: "https://dejure.org/2009,17" },
+  { name: "BGH, 7. Februar 2017, VI ZR 182/16", was: "Günstigere Werkstatt: Bei Autos bis drei Jahre ist der Verweis darauf in der Regel unzumutbar. Bei älteren kommt es darauf an, ob sie durchgehend in der Markenwerkstatt gewartet wurden.", url: "https://www.otto-schmidt.de/news//zur-zumutbarkeit-des-verweises-eines-geschadigten-auf-eine-gunstigere-reparaturmoglichkeit-in-einer-freien-fachwerkstatt-2017-03-14.html" },
+  { name: "BGH, 25. September 2018, VI ZR 65/18", was: "Aufschläge auf Ersatzteile: Sie zählen auch ohne Reparatur zum Schaden, wenn sie in der Region üblich sind. Anders kann es sein, wenn die Versicherung eine gleichwertige Werkstatt ohne Aufschlag nennt.", url: "https://rewis.io/urteile/urteil/nvr-25-09-2018-vi-zr-6518/" },
+  { name: "BGH, 17. September 2019, VI ZR 396/18", was: "Mitlackieren angrenzender Teile: Auch wer nach Gutachten abrechnet, kann diese Kosten verlangen, wenn sie nötig sind. Das Gericht muss es im Einzelfall prüfen.", url: "https://www.autohaus.de/nachrichten/autohandel/bgh-urteil-ersatz-von-beilackierungskosten-bei-fiktiver-abrechnung-2704409" },
 ];
 
 export const ALLE_FRAGEN = GRUPPEN.flatMap((g) => g.fragen);

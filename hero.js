@@ -101,8 +101,8 @@
     void main(){ vec3 k = V * (vec3((p.x - ${gz(K.u0)}) / ${gz(K.f)} * p.z, (p.y - ${gz(K.v0)}) / ${gz(K.f)} * p.z, p.z) - C);
       vec2 s = k.xy / B.xy; uv = (p.xy - R.xy) / R.zw;
       gl_Position = vec4(s.x * 2. - k.z, k.z - s.y * 2., (k.z - 12.) / 12. * k.z, k.z); }`, `
-    in vec2 uv; uniform sampler2D bild; out vec4 o;
-    void main(){ o = texture(bild, uv, -.35); if (o.a < .012) discard; }`);
+    in vec2 uv; uniform sampler2D bild, offen; uniform float r; out vec4 o; // offen: Auto ohne Verkleidung, erscheint mit r von vorn nach hinten
+    void main(){ o = texture(bild, uv, -.35); if (r > 0.) o = mix(o, texture(offen, uv, -.35), smoothstep(0., .16, r * 1.2 - .04 - clamp((uv.x - .12) / .62, 0., 1.))); if (o.a < .012) discard; }`);
   const VIDEO = programm(`in vec2 q; void main(){ gl_Position = vec4(q, 0., 1.); }`, `
     uniform vec4 B, O; uniform vec3 G, U; uniform float w; uniform sampler2D film; out vec4 o; // O: Lage des Videos (x, y, Breite, Höhe), G/U: Farbe an den Film angleichen, w: Deckung
     void main(){ vec2 p = (vec2(gl_FragCoord.x, B.y * B.z - gl_FragCoord.y) / B.z - O.xy) / O.zw; o = vec4(clamp(texture(film, p).rgb * G + U, 0., 1.) * w, w); }`);
@@ -149,8 +149,8 @@
     if (!film || film.w < 1) {
       gl.useProgram(HINTEN.p); gl.uniform4f(HINTEN.u.B, vw, vh, dpr, 0); gl.uniform3fv(HINTEN.u.C, C); gl.uniformMatrix3fv(HINTEN.u.I, true, kehrwert(V)); binde(HINTEN, "platz", 0); binde(HINTEN, "boden", 1); gl.bindVertexArray(voll); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(FLAECHE.p); const u = FLAECHE.u; gl.uniform4f(u.B, vw, vh, dpr, 0); gl.uniform3fv(u.C, C); gl.uniformMatrix3fv(u.V, true, V);
-      for (const [name, z] of [["schatten", nSch], ["auto", nAuto]]) { gl.uniform4f(u.R, z.r.x, z.r.y, z.r.w, z.r.h); binde(FLAECHE, name, 0); if (name === "auto") { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); } gl.bindVertexArray(z.vao); gl.drawElements(gl.TRIANGLES, z.n, gl.UNSIGNED_SHORT, 0); }
-      gl.disable(gl.DEPTH_TEST); if (L_.rg > 0) achseMalen({ V, C }, L_.rg);
+      for (const [name, z] of [["schatten", nSch], ["auto", nAuto]]) { gl.uniform4f(u.R, z.r.x, z.r.y, z.r.w, z.r.h); binde(FLAECHE, name, 0); const auf = name === "auto" && tex.offen ? L_.rg || 0 : 0; gl.uniform1f(u.r, auf); if (tex.offen) binde(FLAECHE, "offen", 1); if (name === "auto") { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); } gl.bindVertexArray(z.vao); gl.drawElements(gl.TRIANGLES, z.n, gl.UNSIGNED_SHORT, 0); }
+      gl.disable(gl.DEPTH_TEST); if (L_.rg > 0 && !tex.offen) achseMalen({ V, C }, L_.rg);
     }
     if (film && film.w > 0) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(VIDEO.p); const u = VIDEO.u; gl.uniform4f(u.B, vw, vh, dpr, 0); gl.uniform4fv(u.O, film.lage); gl.uniform3fv(u.G, film.farbe[0]); gl.uniform3fv(u.U, film.farbe[1]); gl.uniform1f(u.w, film.w); binde(VIDEO, "film", 0); gl.bindVertexArray(voll); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   }
@@ -262,7 +262,7 @@
   if (fest !== null) t = +fest; document.fonts.ready.then(groesse);
   const zeigRunde = async (x) => { laeuft = false; holeVideo(); for (let i = 0; i < 100 && video.readyState < 4; i++) await new Promise((r) => setTimeout(r, 50)); starteRunde(); if (x > runde.T) { video.currentTime = Math.min(U.dauer - .02, x - runde.T + .001); while (video.seeking) await new Promise((r) => setTimeout(r, 20)); medien = x - runde.T; videoBild(); } runde.t = x; bild(performance.now()); return runde; }; // Prüfhilfe: Moment der Runde zeigen
   window.__hero = { runde: (x) => (x === undefined ? runde : zeigRunde(x)), video, ort: (x) => (x === undefined ? (runde ? lageRunde() : frei ? lageFrei(performance.now()) : lage(t)).d : ortBei(x)), zeit: (x) => { t = x; runde = frei = null; bild(performance.now()); }, zu, achse: (x) => achseBei(ortBei(x)), rg: () => rgIst, hoehe: (x) => hoeheBei(ortBei(x)), plan: () => ({ an, ab, ENDE, S, D0, D }) };
-  const B = [["auto", datei(A.auto.src), "deckung"], ["schatten", datei(A.schatten.src), "deckung"], ["platz", datei(P.src), "spiegel"], ["boden", datei(A.boden), "reihe"]];
-  Promise.all([...B.map(([, s]) => lade(s)), document.fonts.ready]).then(() => { for (const [n, s, art] of B) textur(n, bilder[s], art); fahrplan(); if (RG >= 0) achseMalen(gerade(D0), 0); bild(performance.now()); gh.classList.add("bereit"); bereit = true; letzte = performance.now(); los(); document.documentElement.dataset.bereit = "1"; })
+  const B = [["auto", datei(A.auto.src), "deckung"], ["schatten", datei(A.schatten.src), "deckung"], ["platz", datei(P.src), "spiegel"], ["boden", datei(A.boden), "reihe"], ...(A.offen ? [["offen", datei(A.offen), "deckung"]] : [])];
+  Promise.all([...B.map(([, s]) => lade(s)), document.fonts.ready]).then(() => { for (const [n, s, art] of B) textur(n, bilder[s], art); fahrplan(); if (RG >= 0 && !tex.offen) achseMalen(gerade(D0), 0); bild(performance.now()); gh.classList.add("bereit"); bereit = true; letzte = performance.now(); los(); document.documentElement.dataset.bereit = "1"; })
     .catch((e) => { console.warn(e); gh.classList.remove("js", "bereit"); }); // Bild fehlt: Standbild bleibt stehen
 })();

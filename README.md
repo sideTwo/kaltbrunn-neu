@@ -16,14 +16,15 @@ Startseite, Impressum und Datenschutz im Stil des neuen Heros. Die weiteren Unte
 - `bilder/*-handy*`: kleinere Fassungen, die Handys laden
 - `kontakt.php`: Formular, läuft erst auf dem echten Server
 
-## Zweite Fassung unter `/v2/`
+## Fassung 2 unter `/v2/` (vom Kunden gewählt, 27.12.2026)
 
-Eigene Startseite „Schaden zeigen“ mit eigenem Impressum und Datenschutz. Die erste Fassung bleibt unverändert im Hauptordner.
+Eigene Startseite, Fragenseite, Impressum und Datenschutz. Die erste Fassung bleibt im Hauptordner.
 
-- `_quelle/v2.mjs`: Texte, Stellen am Auto (`ZONEN`, Lage in % des Bildes), Nachricht (`SCHULD`, `FAHRT`), Fotos am Schluss (`FOTOS`)
-- `v2/seite.css`, `v2/seite.js`: Prüfstreifen, fertige Nachricht, Rotstift, Fotografieren. `v2/pfade.js` biegt die Bildpfade des Films um
-- `bilder/innen-vorn-*`, `innen-hinten-*`: gerendertes 3D-Modell, passgenau zu `heil-*` und `heil-hinten-*`
-- `bilder/foto-*`: Ausschnitte für das Gutachten am Schluss
-- Hero, Schriften und Grundlage teilen sich beide Fassungen
+- `_quelle/v2.mjs`: Texte, Stellen am Auto (`ZONEN`, Lage in % des Bildes), Nachricht (`SCHULD`, `FAHRT`), Startseite und Unterseite `v2/fragen/`
+- `_quelle/daten.mjs`: `GRUPPEN` und `GRUPPEN_MEHR` sind die Fragen, `URTEILE` die Quellen. Die drei Fragen der Startseite stehen in `v2.mjs` unter `DREI`
+- `v2/seite.css`, `v2/seite.js`: Gestaltung, Prüfstreifen, fertige Nachricht, Bewertungen. `v2/pfade.js` biegt die Bildpfade des Films um und schaltet `AUTO.offen` ein
+- `bilder/offen-vorn-*`, `offen-hinten-*`: Originalfoto, in dem Verkleidung und Rad durch gerenderte Teile ersetzt sind, passgenau zu `heil-*` und `heil-hinten-*`
+- `bilder/auto-offen*`: dasselbe für den Halt an der Achse im Film, passgenau zu `auto*`
+- Schriften, Grundlage und Film teilen sich beide Fassungen
 
 Klassennamen `bereit`, `js` und `quer` gehören dem Hero (`.gh`), in den Abschnitten nicht verwenden.

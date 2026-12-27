@@ -11,8 +11,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { startseite } from "./start.mjs";
 import { rechtSeiten } from "./recht.mjs";
-import { startseite2, MENUE2 } from "./v2.mjs";
-import { DOMAIN, BETRIEB, LEISTUNGEN, esc, knopf, HOERER, WHATSAPP } from "./daten.mjs";
+import { startseite2, fragenseite2, MENUE2 } from "./v2.mjs";
+import { DOMAIN, BETRIEB, STAND, LEISTUNGEN, HEPPENHEIM, ORTE, esc, knopf, HOERER, WHATSAPP } from "./daten.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const nurWebp = process.argv.includes("--ohne-avif");
@@ -77,7 +77,8 @@ function kopf(s) {
 }
 
 const unten = (s) => `<div class="rahmen fuss__unten">
-    <span>© <span data-jahr>2026</span> ${BETRIEB.name}</span>
+    <span>© <span data-jahr>2026</span> ${BETRIEB.name}</span>${s.fassung === 2 ? `
+    <a href="${s.basis}fragen/">Fragen und Antworten</a>` : ""}
     <a href="${s.basis}impressum/">Impressum</a>
     <a href="${s.basis}datenschutz/">Datenschutz</a>
     <span class="fuss__von">Webseite von <a class="st-vermerk" href="https://sidetwo.de"><img class="st-logo" src="${s.u("bilder/sidetwo-s2.webp")}" alt="" width="72" height="72" loading="lazy"><span class="st-marke">side<b>Two</b></span></a></span>
@@ -87,11 +88,11 @@ const leiste = `<div class="anrufleiste">
   <a href="${BETRIEB.whatsapp}">${WHATSAPP}<span>WhatsApp</span></a>
 </div>`;
 
-// Kontakt steht direkt darüber, deshalb nur Logo, Bildhinweis und Pflichtlinks
+// Kontakt steht direkt darüber, deshalb nur Logo, Bildhinweis, Fragenseite und Pflichtlinks
 const fuss2 = (s) => `<footer class="fuss fuss--kurz">
   <div class="rahmen fuss__innen">
     <img src="${s.u("bilder/logo-dunkel.svg")}" width="360" height="123" alt="Ingenieurbüro Kaltbrunn" loading="lazy">
-    <p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel: Fotomontage, Schäden und Film mit KI erstellt, das Innenleben ist ein vereinfachtes 3D-Modell. Die Fotos mit eingeblendetem Datum stammen aus echten Gutachten, Kennzeichen sind unkenntlich gemacht.</p>
+    ${s.pfad !== s.heim ? `<address>${BETRIEB.strasse}, ${BETRIEB.plz} ${BETRIEB.ort}</address>` : `<p>Der schwarze BMW X5 auf dem Fachwerkplatz ist ein Beispiel: Fotomontage, Schäden und Film mit KI erstellt, die Teile unter der Verkleidung sind ein vereinfachtes 3D-Modell. Die Fotos mit eingeblendetem Datum stammen aus echten Gutachten, Kennzeichen sind unkenntlich gemacht.</p>`}
   </div>
   ${unten(s)}
 </footer>
@@ -134,21 +135,38 @@ const schema = () => ({
   makesOffer: LEISTUNGEN.map((l) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: l.name } })),
 });
 
+// Fassung 2: ausführlicher, damit Suchmaschinen und KI-Antworten Büro, Person und Leistungen sicher zuordnen
+const BUERO = DOMAIN + "#buero", PERSON = DOMAIN + "#nurettin-sogukcesme";
+const nackt = (t) => t.replace(/<[^>]+>/g, "").replace(/&shy;/g, "").replace(/&nbsp;/g, " ");
+const schema2 = (s, x) => ({ "@context": "https://schema.org", "@graph": [
+  { ...Object.fromEntries(Object.entries(schema()).filter(([k]) => !["@context", "founder"].includes(k))), "@id": BUERO,
+    description: "Unabhängiger Kfz-Gutachter in Heppenheim an der Bergstraße: Unfallgutachten, Wertgutachten, Gegengutachten, Nutzfahrzeuge und Wohnmobile.",
+    geo: { "@type": "GeoCoordinates", latitude: HEPPENHEIM[0], longitude: HEPPENHEIM[1] }, sameAs: [BETRIEB.google], founder: { "@id": PERSON },
+    areaServed: [BETRIEB.ort, ...ORTE.map(([o]) => o)].map((name) => ({ "@type": "City", name })),
+    makesOffer: LEISTUNGEN.map((l) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: l.name, description: l.kurz } })) },
+  { "@type": "Person", "@id": PERSON, name: BETRIEB.inhaber, alternateName: "Nuri", jobTitle: "Kfz-Gutachter, Kfz-Sachverständiger", worksFor: { "@id": BUERO },
+    hasCredential: [["degree", "Bachelor of Engineering Maschinenbau"], ["Berufsausbildung", "Nutzfahrzeug-Mechatroniker"], ["certificate", "Prozessauditor VDA 6.3"], ["certificate", "DGQ-Qualitätsmanager"], ["certificate", "Elektrofachkraft für Hochvolt-Komponenten"]].map(([c, name]) => ({ "@type": "EducationalOccupationalCredential", credentialCategory: c, name })),
+    knowsAbout: ["Unfallgutachten", "Wertminderung", "Wiederbeschaffungswert", "Gegengutachten", "Karosserievermessung", "Nutzfahrzeuge", "Hochvolttechnik"] },
+  x.faq ? { "@type": "FAQPage", "@id": DOMAIN + "fragen/#seite", url: DOMAIN + "fragen/", name: nackt(x.titel), inLanguage: "de", dateModified: STAND.iso, author: { "@id": PERSON }, publisher: { "@id": BUERO },
+    mainEntity: x.faq.map((f) => ({ "@type": "Question", name: f.frage, acceptedAnswer: { "@type": "Answer", text: nackt(f.antwort) } })) }
+    : { "@type": "WebPage", "@id": DOMAIN + "#seite", url: DOMAIN, name: nackt(x.titel), inLanguage: "de", dateModified: STAND.iso, about: { "@id": BUERO } },
+] });
+
 function seite(s, x) {
   const { u } = s;
   return `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="${LIVE && !x.recht ? "index, follow, max-image-preview:large" : "noindex, nofollow"}"><title>${x.titel}</title>
-<meta name="description" content="${esc(x.beschreibung)}"><meta name="theme-color" content="#061230">
+<meta name="description" content="${esc(x.beschreibung)}"><meta name="theme-color" content="${s.fassung === 2 ? "#fbfbfa" : "#061230"}">
 <link rel="preload" href="${u("schrift/sofia-sans-semi-condensed.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${u("schrift/host-grotesk.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${u("stil.css")}">${x.recht ? "" : `<link rel="stylesheet" href="${u("hero.css")}">`}<link rel="stylesheet" href="${u(s.heim + "seite.css")}">${x.recht ? "" : `
-<script type="application/ld+json">${JSON.stringify(schema())}</script>`}</head>
-<body class="${x.recht ? "recht" : "start"}" id="oben">
+<link rel="stylesheet" href="${u("stil.css")}">${x.recht || x.ohneFilm ? "" : `<link rel="stylesheet" href="${u("hero.css")}">`}<link rel="stylesheet" href="${u(s.heim + "seite.css")}">${x.recht ? "" : `
+<script type="application/ld+json">${JSON.stringify(s.fassung === 2 ? schema2(s, x) : schema())}</script>`}</head>
+<body class="${x.recht ? "recht" : x.ohneFilm ? "innen" : "start"}" id="oben">
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
 ${kopf(s)}
 <main id="inhalt">
-${x.inhalt}
+${s.fassung === 2 ? x.inhalt.replace(/<h[1-3][\s\S]*?<\/h[1-3]>/g, (h) => h.replace(/(>[^<]*?)(Kfz-[A-ZÄÖÜ][a-zäöüß]+)/g, `$1<span class="fest_">$2</span>`)) : x.inhalt}
 </main>
 ${fuss(s)}
 ${(x.skripte || []).map((d) => `<script src="${u(d)}"></script>`).join("")}<script src="${u(s.heim + "seite.js")}"></script>
@@ -157,7 +175,7 @@ ${(x.skripte || []).map((d) => `<script src="${u(d)}"></script>`).join("")}<scri
 }
 
 /* ---------- Bauen und prüfen ---------- */
-const seiten = [["", startseite, 1], ...rechtSeiten.map((x) => [...x, 1]), ["v2/", startseite2, 2], ...rechtSeiten.map(([p, f]) => ["v2/" + p, f, 2])];
+const seiten = [["", startseite, 1], ...rechtSeiten.map((x) => [...x, 1]), ["v2/", startseite2, 2], ["v2/fragen/", fragenseite2, 2], ...rechtSeiten.map(([p, f]) => ["v2/" + p, f, 2])];
 const fehler = [];
 for (const [pfad, f, fassung] of seiten) {
   const s = kontext(pfad, fassung), html = seite(s, f(s));

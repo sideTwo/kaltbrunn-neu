@@ -1,10 +1,10 @@
-// Zweite Fassung der Startseite: Prüfstreifen, fertige Nachricht, Bewertungen, Rotstift, Fotografieren, Formular.
+// Zweite Fassung der Startseite: Prüfstreifen, fertige Nachricht, Bewertungen, Formular.
 // Keine Scroll-Effekte: Bewegung nur über Ziehen, Tippen und einmal beim ersten Blick auf das Auto. Der Film steht in ../hero.js.
 (() => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const de = (n) => Math.round(n).toLocaleString("de-DE"), daten = (id) => JSON.parse($(id).textContent);
+  const daten = (id) => JSON.parse($(id).textContent);
   // Bewegung von a nach b in fester Zeit, sanft anlaufend und auslaufend. Gibt eine Funktion zum Abbrechen zurück
   function fahre(a, b, ms, bild, ende) {
     let raf = 0, t0 = 0; if (ruhig || a === b) { bild(b); ende && ende(); return () => {}; }
@@ -13,13 +13,12 @@
   }
 
   /* ---------- Kopf ---------- */
-  const kopf = $(".kopf"), menueKnopf = $(".kopf__menue"), menue = $("#menue-mobil"), film = $(".gh");
+  const kopf = $(".kopf"), menueKnopf = $(".kopf__menue"), menue = $("#menue-mobil");
   const menueZu = () => { menue.hidden = true; menueKnopf.setAttribute("aria-expanded", "false"); };
   menueKnopf.addEventListener("click", () => { menue.hidden = !menue.hidden; menueKnopf.setAttribute("aria-expanded", String(!menue.hidden)); });
   menue.addEventListener("click", (e) => { if (e.target.closest("a")) menueZu(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !menue.hidden) { menueZu(); menueKnopf.focus(); } });
   document.addEventListener("click", (e) => { if (!menue.hidden && !e.target.closest(".kopf")) menueZu(); });
-  if (film) new IntersectionObserver(([e]) => kopf.classList.toggle("fest", !e.isIntersecting), { rootMargin: "-80px 0px 0px" }).observe(film);
   $$("[data-jahr]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Pfeil: feine Kurve mit offener Spitze, dieselbe Form wie im Film ---------- */
@@ -36,7 +35,7 @@
   }
   const setze = (svg, d, neu) => { $$("path", svg).forEach((p) => p.setAttribute("d", d)); if (neu) { svg.classList.remove("neu"); void svg.getBoundingClientRect(); svg.classList.add("neu"); } };
 
-  if (!$(".schau")) return; // Impressum, Datenschutz
+  if (!$(".schau")) return; // Fragen, Impressum, Datenschutz
 
   /* ---------- Prüfstreifen: p = Mitte im Bild (0–1) und zugleich auf dem Bildschirm. Ist das Bild breiter als der
      Bildschirm (Handy), fährt es gegenläufig mit, so bleibt der Streifen unter dem Finger ---------- */
@@ -95,35 +94,11 @@
   }
   wo.addEventListener("change", () => zeige(wo.selectedIndex)); for (const s of [schuld, fahrt]) s.addEventListener("change", nachricht);
 
-  /* ---------- Nuri, Bewertungen, Rotstift ---------- */
-  const portraet = $(".nuri__bild"), ruf = $(".nuri__ruf");
-  const nuriPfeil = () => {
-    const zu = portraet.getBoundingClientRect(), r = ruf.getBoundingClientRect(), neben = r.left > zu.right;
-    setze($(".zeig", portraet), neben ? weg([r.left - zu.left - 6, r.top - zu.top + 14], [zu.width + 9, zu.height * .42], .24, 18) : weg([r.left - zu.left + 74, r.top - zu.top - 8], [zu.width * .4, zu.height + 11], .26, 22));
-  };
+  /* ---------- Bewertungen ---------- */
   const lob = $$(".lob__wahl button"); lob.forEach((b, i) => b.addEventListener("click", () => { lob.forEach((x, j) => { x.setAttribute("aria-pressed", String(i === j)); const q = $(`#lob-${j}`); q.hidden = i !== j; q.classList.toggle("neu", i === j); }); }));
-  const zeilen = $$(".stift__blatt button"), stand = $(".stift__stand");
-  zeilen.forEach((b) => { const s = $("small", b), alt = s.textContent; b.addEventListener("click", () => { const an = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(an)); s.textContent = an ? b.dataset.doch : alt; const n = zeilen.filter((x) => x.getAttribute("aria-pressed") === "true").length; stand.textContent = n ? "Genau das prüfe ich in Ihrem Fall." : "Tippen Sie eine Zeile an."; }); });
-
-  /* ---------- Schluss: Schaden fotografieren, Foto fliegt ins Gutachten, Betrag kommt dazu ---------- */
-  const A = $(".akte"), sucher = $$(".sucher", A), posten = $$(".papier li", A), summe = $(".papier__summe strong", A), name = $(".papier__name", A), alle = $(".akte__alle", A), hoert = $(".akte__sagt", A);
-  let gemacht = new Set(), betrag = 0, zaehler = () => {}, runde = 0; const labels = sucher.map((s) => s.getAttribute("aria-label"));
-  const zaehle = (nach) => { zaehler(); zaehler = fahre(betrag, nach, 600, (v) => { betrag = v; summe.textContent = `${de(v)} €`; }); };
-  const leeren = () => { runde++; gemacht = new Set(); zaehler(); betrag = 0; summe.textContent = "0 €"; posten.forEach((l) => l.classList.add("leer")); name.classList.add("leer"); sucher.forEach((s, i) => { s.classList.remove("fertig", "blitz"); s.setAttribute("aria-label", labels[i]); }); alle.textContent = "Alle auf einmal"; hoert.textContent = ""; };
-  const klick = (i) => {
-    if (gemacht.has(i)) return; gemacht.add(i); const s = sucher[i], l = posten[i], r = s.getBoundingClientRect(), z = $(".papier__foto", l).getBoundingClientRect(), diese = runde;
-    s.classList.add("fertig", "blitz"); s.setAttribute("aria-label", `${labels[i].replace(" fotografieren", "")} fotografiert, ${de(+l.dataset.betrag)} Euro`);
-    const an = () => { if (diese !== runde) return; l.classList.remove("leer"); let soll = 0; gemacht.forEach((n) => { if (!posten[n].classList.contains("leer")) soll += +posten[n].dataset.betrag; }); zaehle(soll); if (gemacht.size === posten.length && !posten.some((x) => x.classList.contains("leer"))) { name.classList.remove("leer"); alle.textContent = "Noch einmal"; hoert.textContent = `Gutachten fertig, Schadenhöhe ${de(soll)} Euro.`; } };
-    if (ruhig) return an();
-    const f = new Image(); f.src = $("img", l).src; f.className = "flug"; f.alt = ""; f.style.width = `${r.width}px`; f.style.height = `${r.height}px`; document.body.append(f);
-    const k = z.width / r.width;
-    f.animate([{ transform: `translate(${r.left}px, ${r.top}px)`, offset: 0 }, { transform: `translate(${r.left - 6}px, ${r.top - 12}px) rotate(-2deg)`, offset: .3, easing: "cubic-bezier(.5, 0, .2, 1)" }, { transform: `translate(${z.left}px, ${z.top}px) scale(${k})`, offset: 1 }], { duration: 760, easing: "ease-out", fill: "forwards" }).finished.then(() => { f.remove(); an(); }, () => f.remove());
-  };
-  leeren(); sucher.forEach((s, i) => s.addEventListener("click", () => klick(i)));
-  alle.addEventListener("click", () => { if (gemacht.size === posten.length) return leeren(); const offen = posten.map((_, i) => i).filter((i) => !gemacht.has(i)), diese = runde; offen.forEach((i, n) => setTimeout(() => { if (diese === runde) klick(i); }, ruhig ? 0 : n * 170)); });
 
   /* ---------- Einrichten und bei neuer Größe nachziehen ---------- */
-  const alles = () => { messe(); if (!zieht) lege(kl(p, von, 1 - halb)); if (S.classList.contains("ruht")) pfeilSetzen(); fallPfeil(); nuriPfeil(); };
+  const alles = () => { messe(); if (!zieht) lege(kl(p, von, 1 - halb)); if (S.classList.contains("ruht")) pfeilSetzen(); fallPfeil(); };
   rand.style.left = sagt.style.left = 0; messe(); texte(); nachricht();
   if (ruhig) { lege(kl(p, von, 1 - halb)); ruhe(false); }
   else { lege(1 - halb); const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); if (!S.classList.contains("benutzt") && !S.classList.contains("ruht")) zeige(zone, 1500); }, { threshold: .55 }); o.observe(buehne); }
