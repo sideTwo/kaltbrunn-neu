@@ -1,7 +1,7 @@
-// Zweite Fassung der Startseite (Ordner v2/), vom Kunden gewählt: Der Prüfstreifen zeigt, was unter der Verkleidung kaputt ist,
-// daraus entsteht die fertige Nachricht. Texte für Suche und KI-Antworten: Leistung und Ort in den Überschriften, die Antwort im ersten Satz.
+// Zweite Fassung der Startseite (Ordner v2/), vom Kunden gewählt: Der Prüfstreifen zeigt, was unter der Verkleidung kaputt ist.
+// Texte für Suche und KI-Antworten: Leistung und Ort in den Überschriften, die Antwort im ersten Satz.
 import fs from "node:fs";
-import { BETRIEB, STAND, STIMMEN, ABLAUF, ORTE, GRUPPEN, GRUPPEN_MEHR, URTEILE, anlage, frage, knopf, esc, WHATSAPP, HOERER, PFEIL } from "./daten.mjs";
+import { BETRIEB, STAND, STIMMEN, ABLAUF, ORTE, GRUPPEN, GRUPPEN_MEHR, URTEILE, anlage, frage, knopf, esc, WHATSAPP, PFEIL } from "./daten.mjs";
 
 const PFEIL_EBENE = `<svg class="zeig" aria-hidden="true"><path class="zeig__k" pathLength="1"/><path pathLength="1"/></svg>`;
 const wa = (text) => `${BETRIEB.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -21,26 +21,13 @@ const hero = (s) => {
 
 /* ---------- Prüfstreifen: x = Mitte des Streifens, ziel = rotes Teil, beides in Prozent des Bildes ---------- */
 export const ZONEN = [
-  { id: "front", sicht: "vorn", tab: "Front", x: 41, ziel: [43.2, 76.5], titel: "Querträger verbogen", text: "Der Stoßfänger davor ist aus Kunststoff und federt zurück. Der Träger dahinter bleibt krumm.",
-    satz: "an der Front", bild: "mercedes-e-klasse-front-massstab", zeigt: "27.5,56", bogen: -.2, fall: "Der Maßstab hält fest, wie hoch der Schaden sitzt. Ist das Auto erst bewegt, lässt sich das nicht mehr sauber messen." },
-  { id: "achse", sicht: "vorn", tab: "Rad und Achse", x: 57, ziel: [53.4, 77.6], titel: "Spurstange krumm", text: "Außen ist oft nur eine Schramme an der Felge. Ob die Spur noch stimmt, zeigt erst die Vermessung.",
-    satz: "an Rad und Achse", bild: "toyota-corolla-heck-links", zeigt: "49,60", bogen: .2, fall: "Von außen sieht man Stoßfänger und Radlauf. Dass die Achse gebrochen ist, zeigt sich erst darunter." },
-  { id: "seite", sicht: "vorn", tab: "Tür und Seite", x: 77.5, ziel: [77.2, 72.6], titel: "Türträger eingedrückt", text: "Außen sind es Kratzer und eine Delle. Dieser Träger schützt Sie beim Seitenaufprall.",
-    satz: "an der Seite", bild: "bmw-x1-streifschaden", zeigt: "51,45", bogen: -.2, fall: "Langer Streifschaden über Tür, Schweller und Seitenwand. Die Höhe zeigt, welches Fahrzeug dazu passt." },
-  { id: "heck", sicht: "hinten", tab: "Heck", x: 82, ziel: [77.6, 72.2], titel: "Träger am Heck gestaucht", text: "Nach einem Auffahrunfall sieht der Stoßfänger oft wieder heil aus. Der Träger dahinter ist es nicht.",
-    satz: "am Heck", bild: "toyota-corolla-stossfaenger", zeigt: "49,33", bogen: .2, fall: "Eingedrückt und aufgerissen. Ohne Foto in diesem Zustand lässt sich die Tiefe später nicht mehr belegen." },
+  { id: "front", sicht: "vorn", tab: "Front", x: 41, ziel: [43.2, 76.5], titel: "Querträger verbogen", text: "Der Stoßfänger davor ist aus Kunststoff und federt zurück. Der Träger dahinter bleibt krumm." },
+  { id: "achse", sicht: "vorn", tab: "Rad und Achse", x: 57, ziel: [53.4, 77.6], titel: "Spurstange krumm", text: "Außen ist oft nur eine Schramme an der Felge. Ob die Spur noch stimmt, zeigt erst die Vermessung." },
+  { id: "seite", sicht: "vorn", tab: "Tür und Seite", x: 77.5, ziel: [77.2, 72.6], titel: "Türträger eingedrückt", text: "Außen sind es Kratzer und eine Delle. Dieser Träger schützt Sie beim Seitenaufprall." },
+  { id: "heck", sicht: "hinten", tab: "Heck", x: 82, ziel: [77.6, 72.2], titel: "Träger am Heck gestaucht", text: "Nach einem Auffahrunfall sieht der Stoßfänger oft wieder heil aus. Der Träger dahinter ist es nicht." },
 ];
-const SCHULD = [
-  ["Der andere war schuld", "Die Versicherung des Unfallgegners zahlt das Gutachten, sobald der Schaden über einer Bagatelle liegt. Sie zahlen nichts."],
-  ["Wir hatten beide Schuld", "Jede Seite zahlt so viel vom Gutachten, wie sie Schuld am Unfall hat."],
-  ["Die Schuldfrage ist offen", "Das klären wir, wenn Sie sich melden. Die Erstanfrage ist kostenlos."],
-  ["Ich war schuld", "Mit Vollkasko beauftragt meist Ihre Versicherung den Gutachter. Eine eigene zweite Einschätzung zahlen Sie in der Regel selbst."],
-];
-const FAHRT = ["Es fährt noch", "Es fährt nicht mehr", "Ich bin nicht sicher, ob ich noch fahren darf"];
-const wort = (name, label, liste) => `<span class="wort"><span aria-hidden="true">${liste[0]}</span><select name="${name}" aria-label="${label}">${liste.map((x) => `<option>${x}</option>`).join("")}</select></span>`;
-
 const schaden = (s) => {
-  const Z = ZONEN[0], nachricht = `Guten Tag, mein Auto hat einen Schaden ${Z.satz}. ${SCHULD[0][0]}. ${FAHRT[0]}. Wann können Sie es sich ansehen?`;
+  const Z = ZONEN[0];
   const bilder = (art) => ["vorn", "hinten"].map((v) => `<div class="sicht${v === "vorn" ? " da" : ""}" data-sicht="${v}">${s.bild(art === "innen" ? `offen-${v}` : v === "vorn" ? "heil" : "heil-hinten", { alt: art === "innen" ? "" : v === "vorn" ? "Schwarzer BMW X5 von vorn links, ohne Schaden" : "Schwarzer BMW X5 von hinten links, ohne Schaden", sizes: "(max-width: 1100px) 1000px, 100vw" })}</div>`).join("");
   return `<section class="schau" id="schaden" aria-labelledby="schau-titel">
   <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2><p class="lead">Schieben Sie den Streifen über das Auto. Rot ist, was man von außen nicht sieht und was trotzdem ins Gutachten gehört.</p></div>
@@ -56,37 +43,8 @@ const schaden = (s) => {
   <div class="schau__sagt" aria-live="polite"><h3>${Z.titel}</h3><p>${Z.text}</p></div>
   ${PFEIL_EBENE}
   <p class="schau__marke">Beispiel: Fotomontage mit vereinfachtem 3D-Modell, kein echter Fall.</p>
-  <script type="application/json" id="zonen">${JSON.stringify(ZONEN.map(({ sicht, x, ziel, titel, text, satz, tab }) => ({ sicht, x, ziel, titel, text, satz, tab })))}</script>
-</section>
-
-<section class="satz" id="nachricht" aria-labelledby="satz-titel">
-  <div class="satz__faelle">
-${ZONEN.map((z, i) => { const a = anlage(z.bild); return `    <figure class="satz__fall${i ? "" : " da"}" data-zeigt="${z.zeigt}" data-bogen="${z.bogen}"${i ? " hidden" : ""}>${s.bild(z.bild, { alt: `${a.wagen}, Aufnahme aus einem Gutachten`, sizes: "(max-width: 1000px) 100vw, 42vw" })}<figcaption class="zettel"><b>So war es bei einem ${a.wagen.replace("E-Klasse", `<span class="fest_">E-Klasse</span>`)}</b><span>${z.fall}</span></figcaption>${PFEIL_EBENE}</figure>`; }).join("\n")}
-  </div>
-  <div class="satz__text">
-    <h2 id="satz-titel">Schaden per WhatsApp melden</h2>
-    <p class="satz__gross">Guten Tag, mein Auto hat einen Schaden <span class="fest_">${wort("stelle", "Wo ist der Schaden?", ZONEN.map((z) => z.satz))}.</span> <span class="fest_">${wort("schuld", "Wer war schuld?", SCHULD.map((x) => x[0]))}.</span> <span class="fest_">${wort("fahrt", "Fährt das Auto noch?", FAHRT)}.</span> Wann können Sie es sich ansehen?</p>
-    <p class="satz__zahlt" aria-live="polite"><strong>Wer zahlt?</strong> <span>${SCHULD[0][1]}</span></p>
-    <div class="satz__knoepfe">
-      ${knopf({ href: wa(nachricht), ico: WHATSAPP, art: "knopf--hell satz__wa", text: "Per WhatsApp senden", attr: `data-nummer="${BETRIEB.whatsapp}"` })}
-      ${knopf({ href: BETRIEB.telefonLink, ico: HOERER, art: "knopf--linie", text: BETRIEB.telefon })}
-    </div>
-    <p class="satz__klein">Die unterstrichenen Wörter können Sie ändern. Fotos hängen Sie in WhatsApp an.</p>
-    <details class="rueckruf"><summary>Kein WhatsApp? Ich rufe Sie zurück.</summary>
-      <form class="st-form" action="${s.u("kontakt.php")}" method="post" novalidate>
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>
-        <input type="hidden" name="betreff" value="Rückruf, Schaden am Auto"><input type="hidden" name="nachricht" value="${esc(nachricht)}">
-        <label class="st-form__check"><input type="checkbox" name="datenschutz" required><span>Ich bin einverstanden, dass meine Angaben und die Nachricht oben zur Bearbeitung der Anfrage verarbeitet werden (<a href="${s.basis}datenschutz/">Datenschutz</a>).</span></label>
-        <p class="honig" aria-hidden="true"><label>Webseite<input name="webseite" tabindex="-1" autocomplete="off"></label></p>
-        <input type="hidden" name="ts" value="0">
-        ${knopf({ text: "Rückruf anfordern", art: "knopf--hell" })}
-        <p class="st-form__status" role="status" hidden></p>
-      </form>
-    </details>
-  </div>
-</section>
-<script type="application/json" id="schuld">${JSON.stringify(SCHULD.map((x) => x[1]))}</script>`;
+  <script type="application/json" id="zonen">${JSON.stringify(ZONEN.map(({ sicht, x, ziel, titel, text, tab }) => ({ sicht, x, ziel, titel, text, tab })))}</script>
+</section>`;
 };
 
 /* ---------- Unfallgutachten: was drinsteht, wer es zahlt ---------- */
@@ -186,10 +144,24 @@ const ablauf = (s) => { const a = anlage("audi-a5-front-massstab"), anzahl = [..
   </div>
 </section>`; };
 
-const kontakt = () => `<section class="melden" id="kontakt" aria-labelledby="melden-titel">
+// Rückruf: einziges Formular der Seite. kontakt.php verlangt eine Nachricht, deshalb das feste Feld
+const rueckruf = (s) => `<details class="rueckruf"><summary>Lieber einen Rückruf?</summary>
+      <form class="st-form" action="${s.u("kontakt.php")}" method="post" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <input type="hidden" name="betreff" value="Bitte um Rückruf"><input type="hidden" name="nachricht" value="Bitte um Rückruf, gesendet über die Startseite.">
+        <label class="st-form__check"><input type="checkbox" name="datenschutz" required><span>Ich bin einverstanden, dass meine Angaben für den Rückruf verarbeitet werden (<a href="${s.basis}datenschutz/">Datenschutz</a>).</span></label>
+        <p class="honig" aria-hidden="true"><label>Webseite<input name="webseite" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="ts" value="0">
+        ${knopf({ text: "Rückruf anfordern", art: "knopf--hell" })}
+        <p class="st-form__status" role="status" hidden></p>
+      </form>
+    </details>`;
+const kontakt = (s) => `<section class="melden" id="kontakt" aria-labelledby="melden-titel">
   <div class="rahmen melden__raster">
     <h2 id="melden-titel">Ihr Kfz-Gutachter in der Bergstraße</h2>
-    <div class="melden__ruf"><a class="melden__tel" href="${BETRIEB.telefonLink}">${TEL}</a><p>${BETRIEB.zeitenLang}. Die Erstanfrage ist kostenlos.</p></div>
+    <div class="melden__ruf"><a class="melden__tel" href="${BETRIEB.telefonLink}">${TEL}</a><p>${BETRIEB.zeitenLang}. Die Erstanfrage ist kostenlos.</p>
+    ${rueckruf(s)}</div>
     <div class="melden__wo"><address>${BETRIEB.name}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</address><p><a class="link" href="${BETRIEB.route}" rel="noopener">Route planen</a><br><a class="link" href="${BETRIEB.whatsapp}">WhatsApp schreiben</a><br><a class="link" href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p></div>
     <p class="melden__orte">Ich bin ${BETRIEB.region} tätig: ${BETRIEB.ort}, ${ORTE.map(([o]) => o).join(", ")}.</p>
   </div>
@@ -201,7 +173,7 @@ export const startseite2 = (s) => ({
   titel: "Kfz-Gutachter Heppenheim: Unfallgutachten vom Ingenieur",
   beschreibung: "Unabhängiger Kfz-Gutachter in Heppenheim: Unfallgutachten, Wertgutachten, Gegengutachten. War der andere schuld, zahlt seine Versicherung. Tel. 0176 37998836",
   skripte: ["auto.js", "achse.js", "tiefe.js", "runde.js", s.heim + "pfade.js", "hero.js"],
-  inhalt: [hero(s), schaden(s), unfall(s), kuerzung(s), weitere(s), person(s), ablauf(s), kontakt()].join("\n\n"),
+  inhalt: [hero(s), schaden(s), unfall(s), kuerzung(s), weitere(s), person(s), ablauf(s), kontakt(s)].join("\n\n"),
 });
 
 /* ---------- Unterseite: alle Fragen offen lesbar, dazu Urteile mit Quelle ---------- */

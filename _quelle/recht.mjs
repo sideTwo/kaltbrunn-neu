@@ -29,14 +29,14 @@ ${s.fassung === 2 ? BILDER2 : BILDER1}
   <h2>Gestaltung und Umsetzung</h2>
   <p><a href="https://sidetwo.de">sideTwo</a></p>`);
 
-const datenschutz = () => blatt("Datenschutzerklärung", "Datenschutz", "Datenschutzerklärung des Ingenieurbüros Kaltbrunn.", `  <h2>1. Verantwortlicher</h2>
+const datenschutz = (s) => blatt("Datenschutzerklärung", "Datenschutz", "Datenschutzerklärung des Ingenieurbüros Kaltbrunn.", `  <h2>1. Verantwortlicher</h2>
   <p>${BETRIEB.name}, ${BETRIEB.inhaber}, ${BETRIEB.strasse}, ${BETRIEB.plz} ${BETRIEB.ort}<br>Telefon: ${BETRIEB.telefonIntl} · E-Mail: <a href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p>
   <h2>2. Das Wichtigste in Kürze</h2>
   <p>Diese Website verwendet kein Tracking, setzt keine Cookies und lädt beim Aufruf nichts von fremden Servern, auch keine Schriften und keine Karten. Deshalb gibt es kein Cookie-Banner.</p>
   <h2>3. Hosting und Server-Logfiles</h2>
   <p>Die Website wird bei der ALL-INKL.COM – Neue Medien Münnich, Inhaber René Münnich, Hauptstraße 68, 02742 Friedersdorf, gehostet. Beim Aufruf verarbeitet der Server technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser), um die Seite auszuliefern und die Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
   <h2>4. Kontaktaufnahme</h2>
-  <p>Wenn Sie das Anfrageformular nutzen, werden Ihre Angaben (Name, Telefon, E-Mail, Fahrzeug, Anliegen, Nachricht) an unseren Server übertragen und von dort per E-Mail an uns geschickt. Wir verwenden sie nur zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Es wird kein externer Dienst eingesetzt.</p>
+  <p>Wenn Sie das ${s.fassung === 2 ? "Rückruf-Formular nutzen, werden Ihr Name und Ihre Telefonnummer" : "Anfrageformular nutzen, werden Ihre Angaben (Name, Telefon, E-Mail, Fahrzeug, Anliegen, Nachricht)"} an unseren Server übertragen und von dort per E-Mail an uns geschickt. Wir verwenden sie nur zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Es wird kein externer Dienst eingesetzt.</p>
   <p>Zum Schutz vor Missbrauch speichern wir kurzzeitig einen nicht umkehrbaren Hashwert Ihrer IP-Adresse, um zu viele Anfragen in kurzer Zeit zu begrenzen. Er wird nach spätestens einer Stunde gelöscht (Art. 6 Abs. 1 lit. f DSGVO).</p>
   <p>Rufen Sie uns an oder schreiben Sie eine E-Mail, verarbeiten wir Ihre Angaben ebenfalls nur zur Bearbeitung Ihres Anliegens. Wir löschen sie, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
   <h2>5. WhatsApp und Links zu Google</h2>

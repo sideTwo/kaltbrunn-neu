@@ -28,7 +28,6 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 /* ---------- Knöpfe: eckig und flach, das Füllen bleibt ---------- */
 .knopf { border-radius: var(--r); box-shadow: none; } .knopf--klein { min-height: 48px; padding: 0 18px; }
 .knopf--hell { --k-grund: #fff; --k-rand: #fff; --k-text: var(--blau-tief); --k-punkt: var(--nacht); --k-neu: #fff; } .knopf--hell .knopf__punkt--ico { --k-punkt: var(--blau); }
-.knopf--linie { --k-grund: transparent; --k-rand: rgba(255, 255, 255, .7); --k-text: #fff; --k-punkt: #fff; --k-neu: var(--blau-tief); } .knopf--linie .knopf__punkt { color: var(--blau); }
 
 /* ---------- Hero: neutrales Licht, Befund als Notiz am Bild ---------- */
 .gh.gh, .gh .nacht { --tinte: #fff; --text-2: #d3d6d9; --linie-stark: rgba(255, 255, 255, .6); } .gh.gh { background: #1b1d1f; } .gh.gh .gh__text h1 em { color: inherit; }
@@ -40,8 +39,6 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .gh .gh__posten, .gh .gh__summe { border-color: rgba(255, 255, 255, .4); }
 
 /* ---------- Gemeinsam ---------- */
-.zettel { display: block; padding: 18px 24px 20px; background: #fff; color: var(--tinte); }
-.zettel > b { display: block; margin: 0 0 3px; font: 700 1.4rem/1.2 var(--titel); } .zettel > span { display: block; font-size: 1.05rem; line-height: 1.42; color: var(--text-2); }
 .zeig { position: absolute; z-index: 5; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .zeig path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1.02; } .zeig .zeig__k { stroke: rgba(var(--schleier), .5); stroke-width: 7; }
 .zeig.neu path { animation: ziehen .5s var(--kurve); } @keyframes ziehen { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
@@ -81,27 +78,12 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .schau__wahl button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255, 255, 255, .28); } .schau__wahl button::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #fbfcfe; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--kurve); }
 .schau__wahl button[aria-pressed="true"] { color: #fff; } .schau__wahl button[aria-pressed="true"]::after { transform: none; }
 @media (hover: hover) { .schau__wahl button:hover { color: #fff; } } .schau__wahl button:active { transform: scale(.98); }
-.schau :focus-visible, .satz :focus-visible, .melden :focus-visible, .fuss :focus-visible { outline-color: var(--hell); }
+.schau :focus-visible, .melden :focus-visible, .fuss :focus-visible { outline-color: var(--hell); }
 
-/* ---------- Die fertige Nachricht, daneben der echte Fall ---------- */
-.satz { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42vw); color: #fff; background: var(--blau); }
-.satz__text { grid-row: 1; padding: clamp(56px, 6.2vw, 96px) clamp(28px, 4.6vw, 84px) clamp(56px, 6vw, 92px) var(--rand); }
-.satz__text h2 { font-size: clamp(1.9rem, 1.3rem + 1.7vw, 2.9rem); }
-.satz__gross { margin: 22px 0 26px; font: 600 clamp(1.5rem, 1.02rem + 1.35vw, 2.35rem)/1.42 var(--titel); letter-spacing: -.012em; }
 .fest_ { white-space: nowrap; }
-.wort { position: relative; display: inline; white-space: normal; border-radius: 6px; }
-.wort > span { padding-bottom: .02em; background: linear-gradient(var(--hell), var(--hell)) 0 100% / 100% 3px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .2s; }
-.wort > span::after { content: ""; display: inline-block; width: .5em; height: .5em; margin: 0 .06em .02em .26em; background: currentColor; clip-path: polygon(0 24%, 14% 10%, 50% 46%, 86% 10%, 100% 24%, 50% 74%); color: var(--hell); }
-.wort select { position: absolute; inset: -4px 0; width: 100%; height: calc(100% + 8px); opacity: 0; cursor: pointer; font: 400 1rem var(--schrift); color: #0f1216; }
-.wort:focus-within { outline: 3px solid var(--hell); outline-offset: 4px; }
-@media (hover: hover) { .wort:hover > span { background-size: 100% 100%; background-image: linear-gradient(rgba(143, 182, 255, .3), rgba(143, 182, 255, .3)); } }
-.satz__zahlt { max-width: 34em; margin: 0 0 30px; font-size: 1.15rem; line-height: 1.5; color: #e4edff; } .satz__zahlt strong { color: #fff; }
-.satz__knoepfe { display: flex; flex-wrap: wrap; gap: 12px; } .satz__knoepfe .knopf { min-height: 62px; font-size: 1.125rem; }
-.satz__klein { margin: 16px 0 0; font-size: 1rem; color: #cfe0ff; }
-.satz__faelle { grid-column: 2; grid-row: 1; position: relative; min-height: 600px; }
-.satz__fall { position: absolute; inset: 0; margin: 0; overflow: hidden; } .satz__fall[hidden] { display: none; } .satz__fall.neu { animation: blende .45s; } @keyframes blende { from { opacity: 0; } }
-.satz__fall > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; } .satz__fall figcaption { position: absolute; z-index: 2; left: 0; bottom: 0; width: min(100%, 470px); }
-.rueckruf { margin-top: 26px; border-top: 1px solid rgba(214, 226, 250, .32); } .rueckruf summary { position: relative; padding: 18px 40px 6px 0; font-weight: 600; font-size: 1.1rem; list-style: none; cursor: pointer; } .rueckruf summary::-webkit-details-marker { display: none; }
+
+/* ---------- Rückruf im Kontakt ---------- */
+.rueckruf { max-width: 640px; margin-top: 22px; border-top: 1px solid rgba(255, 255, 255, .4); } .rueckruf summary { position: relative; padding: 18px 40px 6px 0; font-weight: 600; font-size: 1.1rem; list-style: none; cursor: pointer; } .rueckruf summary::-webkit-details-marker { display: none; }
 .rueckruf summary::after { content: ""; position: absolute; right: 6px; top: 24px; width: 12px; height: 12px; border: solid var(--hell); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .25s var(--kurve); } .rueckruf[open] summary::after { transform: translateY(6px) rotate(225deg); }
 .rueckruf form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; } .rueckruf label { font-weight: 600; } .rueckruf .st-form__check, .rueckruf .st-form__status { grid-column: 1 / -1; } .rueckruf .knopf { justify-self: start; }
 .rueckruf input:not([type="checkbox"]) { display: block; width: 100%; min-height: 56px; margin-top: 6px; padding: 12px 16px; border: 1.5px solid #dbe6fb; border-radius: 4px; background: #fff; color: #0f1216; font-weight: 400; }
@@ -155,7 +137,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 /* ---------- Kontakt und Fuß ---------- */
 .melden { padding: clamp(50px, 5.6vw, 84px) 0; color: #fff; background: var(--blau); }
 .melden__raster { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px clamp(36px, 6vw, 100px); align-items: start; } .melden h2 { grid-column: 1 / -1; max-width: none; font-size: clamp(1.9rem, 1.2rem + 2.1vw, 3.1rem); }
-.melden__tel { display: block; width: fit-content; font: 750 clamp(3rem, 1rem + 7vw, 7.6rem)/.98 var(--titel); letter-spacing: -.03em; white-space: nowrap; text-decoration: none; color: #fff; } .melden__ruf p { margin: 14px 0 0; font-size: 1.2rem; }
+.melden__tel { display: block; width: fit-content; font: 750 clamp(3rem, 1rem + 7vw, 7.6rem)/.98 var(--titel); letter-spacing: -.03em; white-space: nowrap; text-decoration: none; color: #fff; } .melden__ruf > p { margin: 14px 0 0; font-size: 1.2rem; }
 .melden__wo { display: grid; gap: 16px; } .melden address { font-style: normal; } .melden__wo p { margin: 0; line-height: 1.9; } .melden .link { color: #fff; } .melden__orte { grid-column: 1 / -1; max-width: 62em; margin: 10px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .4); }
 .fuss { --tinte: #f6f6f4; --text-2: #c3c7ca; --linie: rgba(255, 255, 255, .24); color: var(--tinte); background: var(--nacht); }
 .fuss--kurz .fuss__innen { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 34px clamp(24px, 3.4vw, 60px); padding-top: clamp(40px, 4.4vw, 64px); } .fuss--kurz .fuss__innen img { width: 180px; } .fuss--kurz address { margin-top: 18px; font-style: normal; line-height: 1.6; color: var(--text-2); }
@@ -215,7 +197,6 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
   .schau__buehne::after { background: linear-gradient(180deg, rgb(var(--schleier)), rgba(var(--schleier), 0) 14%), linear-gradient(0deg, rgba(var(--schleier), .8), rgba(var(--schleier), 0) 12%); } .schau__rand::before { display: none; }
   .schau__sagt { position: relative; order: 3; left: auto; top: auto; width: auto; padding: 48px var(--seite) 30px; min-height: 186px; } .schau__sagt h3 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.3rem); } .schau__sagt p { font-size: 1.1rem; max-width: 34em; }
   .schau__marke { position: static; order: 4; padding: 0 var(--seite) 22px; font-size: .95rem; color: #c3c7ca; }
-  .satz { grid-template-columns: minmax(0, 1fr); } .satz__faelle { grid-column: 1; min-height: 0; aspect-ratio: 4 / 3; max-height: 640px; width: 100%; } .satz__text { grid-row: auto; padding-inline: var(--seite); }
   .weitere, .ablauf { grid-template-columns: minmax(0, 1fr); } .weitere__liste, .ablauf__text { padding-inline: var(--seite); } .weitere__bild figcaption, .ablauf__bild figcaption { padding-inline: var(--seite); } .weitere__bild picture, .ablauf__bild picture { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
   .person__raster { grid-template-columns: 180px minmax(0, 1fr); } .person__bild { width: 180px; } .person__kann { grid-column: 1 / -1; columns: 2; column-gap: 32px; border: 0; } .person__kann li { break-inside: avoid; } .lob { grid-template-columns: 180px minmax(0, 1fr); } .lob blockquote { min-height: 0; }
   .melden__raster { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -225,7 +206,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 /* Handy quer: Auto füllt die niedrige Fläche */
 @media (max-width: 1100px) and (max-height: 480px) { .schau { --h: calc(100svh - 154px); padding-top: calc(var(--kopf) + 8px); } .schau__kopf h2 { font-size: 1.6rem; margin: 0; } .schau__kopf .lead { display: none; } .schau__wahl { padding: 6px var(--seite) 2px; } .schau__wahl button { min-height: 44px; padding: 6px 0 2px; font-size: 1.2rem; } }
 @media (max-width: 860px) {
-  :root { --kopf: 64px; } h2, .zettel, .fuss p { hyphens: manual; -webkit-hyphens: manual; } .kopf__logo img { width: 142px; } .kopf__menue { min-height: 46px; }
+  :root { --kopf: 64px; } h2, .fuss p { hyphens: manual; -webkit-hyphens: manual; } .kopf__logo img { width: 142px; } .kopf__menue { min-height: 46px; }
   .gh .gh__befund { border-radius: 4px; } .gh__note { margin-top: 14px; font-size: 1rem; } .gh__note b { font-size: 1.25rem; } .gh:is(.knapp, .eng, .quer) .gh__note { display: none; }
   .unfall__raster, .kurz_raster { grid-template-columns: minmax(0, 1fr); gap: 28px; } .kurz_text { grid-row: auto; } .kurz_quelle { margin: -10px 0 0; }
   .zahlt__tafel tr { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px 0 20px; } .drei__spalten { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -235,8 +216,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 @media (max-width: 700px) {
   .schau { --h: 272px; padding-top: calc(var(--kopf) + 16px); } .schau__kopf h2 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); margin-bottom: 0; } .schau__kopf .lead, .schau__wahl span { display: none; }
   .schau__wahl { padding: 14px var(--seite) 6px; } .schau__wahl button { min-height: 48px; padding: 10px 0 6px; font-size: 1.25rem; } .schau__sagt { padding-top: 40px; min-height: 168px; padding-bottom: 20px; }
-  .satz__faelle { aspect-ratio: auto; max-height: none; } .satz__fall { position: relative; inset: auto; } .satz__fall > picture { display: block; position: relative; aspect-ratio: 4 / 3; } .satz__fall figcaption { position: relative; width: auto; padding: 15px var(--seite) 18px; }
-  .satz__text { padding-top: 40px; } .satz__knoepfe .knopf { width: 100%; } .rueckruf form { grid-template-columns: minmax(0, 1fr); } .rueckruf .knopf { width: 100%; }
+  .rueckruf form { grid-template-columns: minmax(0, 1fr); } .rueckruf .knopf { width: 100%; }
   .posten tr { display: block; padding: 15px 0 16px; border-bottom: 1px solid var(--linie); } .posten :is(th, td) { display: block; width: auto; padding: 0; border: 0; } .posten th { margin-bottom: 3px; }
   .kurz_tafel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .kurz_tafel tr { display: block; padding: 15px 18px 16px; border-bottom: 1px solid var(--linie); } .kurz_tafel :is(tbody th, td) { display: block; width: auto; padding: 0; border: 0; } .kurz_tafel td { margin-top: 5px; } .kurz_text .knopf { width: 100%; }
   .tafel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tafel tr { display: block; padding: 14px 18px 15px; border-bottom: 1px solid var(--linie); } .tafel :is(tbody th, td) { display: block; width: auto !important; padding: 0; border: 0; } .tafel tbody th { font: 700 1.3rem/1.22 var(--titel); } .tafel td { margin-top: 4px; } .tafel--3 td::before { content: attr(data-l) ": "; font-weight: 600; color: var(--tinte); }
@@ -250,8 +230,8 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
   .gh:not(.knapp, .eng, .quer) .gh__text .knoepfe { display: inline-flex; vertical-align: middle; width: auto; margin: 14px 14px 0 0; } .gh .gh__text .knoepfe .knopf { width: auto; min-height: 50px; padding-inline: 20px; } .gh .gh__text .knoepfe .knopf--rand { display: none; }
   .gh__note { vertical-align: middle; white-space: nowrap; } .gh__note span { display: none; }
 }
-@media (pointer: coarse), (max-width: 860px) { .weiter .link, .weitere__liste h3 a { display: inline-flex !important; align-items: center; min-height: 44px !important; } .pfad a, .skopf__von a, .quellen a, .fuss--kurz address a { display: inline-flex; align-items: center; min-height: 44px; } .pfad { align-items: center; margin-top: -10px; } .pfad span { display: inline-flex; align-items: center; min-height: 44px; } .fuss--kurz nav a { min-height: 44px; } .wort select { inset: -9px 0; height: calc(100% + 18px); } .fragenliste h3 a { display: inline-flex; align-items: center; min-height: 44px; } .link, .fuss__unten a, .gh__note { display: inline-flex; align-items: center; min-height: 44px; } .gh__note { gap: .3em; } .kurz_quelle .link, .recht__text .link { display: inline; } .melden__wo p { line-height: 1.3; } }
-@media (scripting: none) { .schau__sagt, .schau > .zeig { opacity: 1; } .wort > span { display: none; } .wort select { position: static; width: auto; height: auto; opacity: 1; } .schau__schiene i, .lob__wahl { display: none; } .lob blockquote[hidden] { display: block; margin-top: 18px; } }
+@media (pointer: coarse), (max-width: 860px) { .weiter .link, .weitere__liste h3 a { display: inline-flex !important; align-items: center; min-height: 44px !important; } .pfad a, .skopf__von a, .quellen a, .fuss--kurz address a { display: inline-flex; align-items: center; min-height: 44px; } .pfad { align-items: center; margin-top: -10px; } .pfad span { display: inline-flex; align-items: center; min-height: 44px; } .fuss--kurz nav a { min-height: 44px; } .fragenliste h3 a { display: inline-flex; align-items: center; min-height: 44px; } .link, .fuss__unten a, .gh__note { display: inline-flex; align-items: center; min-height: 44px; } .gh__note { gap: .3em; } .kurz_quelle .link, .recht__text .link { display: inline; } .melden__wo p { line-height: 1.3; } }
+@media (scripting: none) { .schau__sagt, .schau > .zeig { opacity: 1; } .schau__schiene i, .lob__wahl { display: none; } .lob blockquote[hidden] { display: block; margin-top: 18px; } }
 @media print { .schau, .gh, .zeig { display: none !important; } }
 @media (max-width: 400px) { .skopf h1 { font-size: 9.7vw; } }
 

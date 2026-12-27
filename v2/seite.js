@@ -1,4 +1,4 @@
-// Zweite Fassung der Startseite: Prüfstreifen, fertige Nachricht, Bewertungen, Formular.
+// Zweite Fassung der Startseite: Prüfstreifen, Bewertungen, Formular.
 // Keine Scroll-Effekte: Bewegung nur als Antwort auf Maus, Tippen und Tastatur und einmal beim ersten Blick auf das Auto. Der Film steht in ../hero.js.
 (() => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -27,11 +27,6 @@
     let ux = zx - qx, uy = zy - qy; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l; k = Math.min(k, L * .4);
     const q = k * .46, h = k * .62, P = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
     return `M${P(ax, ay)}Q${P(qx, qy)} ${P(zx, zy)}M${P(zx - ux * h - uy * q, zy - uy * h + ux * q)}L${P(zx, zy)}L${P(zx - ux * h + uy * q, zy - uy * h - ux * q)}`;
-  }
-  // Punkt im Foto (Prozent) → Punkt auf der Fläche, auch wenn object-fit: cover das Bild beschneidet
-  function imFoto(img, x, y, zu) {
-    const r = img.getBoundingClientRect(), b = +img.getAttribute("width"), h = +img.getAttribute("height"), s = Math.max(r.width / b, r.height / h);
-    return [r.left - zu.left + (r.width - b * s) / 2 + b * s * x / 100, r.top - zu.top + (r.height - h * s) / 2 + h * s * y / 100];
   }
   const setze = (svg, d, neu) => { $$("path", svg).forEach((p) => p.setAttribute("d", d)); if (neu) { svg.classList.remove("neu"); void svg.getBoundingClientRect(); svg.classList.add("neu"); } };
 
@@ -79,12 +74,12 @@
   };
   const ruhe = (neu) => { S.classList.add("ruht"); pfeilSetzen(neu); };
   function zeige(n, ms = 620) {
-    halt(); S.classList.remove("ruht"); const wechsel = n !== zone; zone = n; if (wechsel) { texte(); nachricht(); }
+    halt(); S.classList.remove("ruht"); const wechsel = n !== zone; zone = n; if (wechsel) texte();
     halt = fahre(p, kl(Z[n].x / 100, von, 1 - halb), ms, lege, () => ruhe(true));
   }
   wahl.forEach((b, i) => b.addEventListener("click", () => zeige(i))); regler.addEventListener("input", () => zeige(+regler.value));
   const naechste = () => { let n = zone, d = 9; Z.forEach((z, i) => { const w = Math.abs(z.x / 100 - p); if (z.sicht === Z[zone].sicht && w < d) { d = w; n = i; } }); return n; };
-  const unter = (e) => { const r = S.getBoundingClientRect(); lege(kl((e.clientX - r.left) / V, von, 1 - halb)); const n = naechste(); if (n !== zone) { zone = n; texte(); nachricht(); } S.classList.toggle("ruht", imStreifen()); if (imStreifen()) pfeilSetzen(); };
+  const unter = (e) => { const r = S.getBoundingClientRect(); lege(kl((e.clientX - r.left) / V, von, 1 - halb)); const n = naechste(); if (n !== zone) { zone = n; texte(); } S.classList.toggle("ruht", imStreifen()); if (imStreifen()) pfeilSetzen(); };
   let ab = null;
   for (const el of [buehne, griff]) {
     el.addEventListener("pointerdown", (e) => { if (e.button) return; halt(); zieht = true; ab = [e.clientX, p, el === griff || Math.abs(e.clientX - S.getBoundingClientRect().left - p * V) < halb * W]; el.setPointerCapture(e.pointerId); S.classList.add("zieht", "benutzt"); });
@@ -97,22 +92,6 @@
     el.addEventListener("pointerup", los); el.addEventListener("pointercancel", los);
   }
 
-  /* ---------- Fertige Nachricht: Auswahl im Satz und Stelle am Auto gehören zusammen ---------- */
-  const M = $(".satz"), wo = $('[name="stelle"]', M), schuld = $('[name="schuld"]', M), fahrt = $('[name="fahrt"]', M), wer = daten("#schuld"), senden = $(".satz__wa", M), faelle = $$(".satz__fall", M), form = $(".st-form", M);
-  let fall = 0;
-  const fallPfeil = (neu) => {
-    const f = faelle[fall], zu = f.getBoundingClientRect(), k = $("figcaption", f).getBoundingClientRect(), z = imFoto($("img", f), ...f.dataset.zeigt.split(",").map(Number), zu), mitte = k.left - zu.left + k.width / 2;
-    setze($(".zeig", f), weg([kl(z[0] + (z[0] > mitte ? -90 : 90), k.left - zu.left + 34, k.right - zu.left - 34), k.top - zu.top - 9], [z[0], z[1] + 8], z[0] > mitte ? .22 : -.22, 26), neu);
-  };
-  function nachricht() {
-    if (wo.selectedIndex !== zone) wo.selectedIndex = zone;
-    $$(".wort", M).forEach((w) => { $("span", w).textContent = $("select", w).value; });
-    const text = `Guten Tag, mein Auto hat einen Schaden ${wo.value}. ${schuld.value}. ${fahrt.value}. Wann können Sie es sich ansehen?`;
-    senden.href = `${senden.dataset.nummer}?text=${encodeURIComponent(text)}`; form.elements.nachricht.value = text; $(".satz__zahlt span", M).textContent = wer[schuld.selectedIndex];
-    if (fall !== zone) { fall = zone; faelle.forEach((f, i) => { f.hidden = i !== fall; f.classList.toggle("neu", i === fall); }); fallPfeil(true); }
-  }
-  wo.addEventListener("change", () => zeige(wo.selectedIndex)); for (const s of [schuld, fahrt]) s.addEventListener("change", nachricht);
-
   /* ---------- Bewertungen ---------- */
   const lob = $$(".lob__wahl button"), gleiter = $(".lob__gleiter"); let lobWar = 0;
   const gleite = (sofort) => { const b = lob[lobWar]; gleiter.style.transition = sofort ? "none" : ""; gleiter.style.width = b.offsetWidth + "px"; gleiter.style.height = b.offsetHeight + "px"; gleiter.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`; if (sofort) void gleiter.offsetWidth; };
@@ -120,14 +99,14 @@
   $(".lob__wahl").classList.add("gleitet"); gleite(true); document.fonts?.ready.then(() => gleite(true)); if (window.ResizeObserver) new ResizeObserver(() => gleite(true)).observe($(".lob__wahl"));
 
   /* ---------- Einrichten und bei neuer Größe nachziehen ---------- */
-  const alles = () => { messe(); if (!zieht) lege(kl(p, von, 1 - halb)); if (S.classList.contains("ruht")) pfeilSetzen(); fallPfeil(); };
-  rand.style.left = sagt.style.left = 0; messe(); texte(); nachricht();
+  const alles = () => { messe(); if (!zieht) lege(kl(p, von, 1 - halb)); if (S.classList.contains("ruht")) pfeilSetzen(); };
+  rand.style.left = sagt.style.left = 0; messe(); texte();
   if (ruhig) { lege(kl(p, von, 1 - halb)); ruhe(false); }
   else { lege(1 - halb); const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); if (!S.classList.contains("benutzt") && !S.classList.contains("ruht")) zeige(zone, 1500); }, { threshold: .55 }); o.observe(buehne); }
   alles(); document.fonts?.ready.then(alles); addEventListener("load", alles); if (window.ResizeObserver) { let b = 0; new ResizeObserver(() => { cancelAnimationFrame(b); b = requestAnimationFrame(alles); }).observe($("main")); }
 
   /* ---------- Rückruf (Standard: Brain/04 Standards/Kontaktformular-Standard.md) ---------- */
-  const status = $(".st-form__status", form), melde = (text, ok) => { status.textContent = text; status.hidden = false; status.classList.toggle("st-form__status--fehler", !ok); };
+  const form = $(".st-form"), status = $(".st-form__status", form), melde = (text, ok) => { status.textContent = text; status.hidden = false; status.classList.toggle("st-form__status--fehler", !ok); };
   form.addEventListener("submit", async (e) => {
     e.preventDefault(); if (!form.checkValidity()) { melde("Bitte füllen Sie Name, Telefon und die Einwilligung aus.", false); $(":invalid", form).focus(); return; }
     if (/github\.io$|^localhost$|^127\./.test(location.hostname)) { melde("Das ist die Vorschau der neuen Seite. Das Formular sendet erst, wenn sie live ist. Bitte rufen Sie an.", false); return; }
