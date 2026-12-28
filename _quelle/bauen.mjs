@@ -88,7 +88,8 @@ function kopf(s) {
 }
 
 const unten = (s) => `<div class="rahmen fuss__unten">
-    <span>© <span data-jahr>2026</span> ${BETRIEB.name}</span>
+    ${s.fassung === 2 ? `<span class="fuss__recht">© <span data-jahr>2026</span> <span>Ingenieurbüro </span>Kaltbrunn</span>
+    <a href="${s.basis}ueber-mich/">Über mich</a>` : `<span>© <span data-jahr>2026</span> ${BETRIEB.name}</span>`}
     <a href="${s.basis}impressum/">Impressum</a>
     <a href="${s.basis}datenschutz/">Datenschutz</a>
     <span class="fuss__von">Webseite von <a class="st-vermerk" href="https://sidetwo.de"><img class="st-logo" src="${s.u("bilder/sidetwo-s2.webp")}" alt="" width="72" height="72" loading="lazy"><span class="st-marke">side<b>Two</b></span></a></span>
@@ -102,17 +103,15 @@ const leiste = `<div class="anrufleiste">
 const LACK = `<div class="lack"><div class="lack__feld"><svg viewBox="0 0 1344 336" aria-hidden="true"><defs><pattern id="lack-a" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#484c50" stroke-width="5.5"/></pattern><pattern id="lack-b" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#17191b" stroke-width="5.5"/><path d="M0 8.25h20" stroke="#edeff0" stroke-width="5.5"/></pattern></defs><path fill="url(#lack-a)" d="M-3000 0h7344v336h-7344z"/><text x="0" y="269" textLength="1344" lengthAdjust="spacingAndGlyphs" font-size="292" fill="url(#lack-b)">Kaltbrunn</text></svg><canvas aria-hidden="true"></canvas></div></div>`;
 
 // Fußzeile der Fassung 2: alle Seiten verlinkt, damit Besucher und Suchmaschinen jede in einem Schritt erreichen
-const spalte = (s, titel, ziele) => `<nav aria-label="${titel}"><p class="fuss__titel">${titel}</p><ul>${ziele.map(([z, n]) => `<li><a href="${s.basis}${z}"><span>${n}</span></a></li>`).join("")}</ul></nav>`;
+// Am Handy klappt seite.js die Gruppen zu; ohne Skript und am PC stehen sie offen
+const spalte = (s, titel, ziele) => `<nav aria-label="${titel}"><details class="auf fuss__gruppe" open><summary>${titel}</summary><ul>${ziele.map(([z, n]) => `<li><a href="${s.basis}${z}"><span>${n}</span></a></li>`).join("")}</ul></details></nav>`;
 const fuss2 = (s, x) => `<footer class="fuss fuss--kurz">
   <div class="rahmen fuss__innen">
-    <div><img src="${s.u("bilder/logo-dunkel.svg")}" width="360" height="123" alt="Ingenieurbüro Kaltbrunn" loading="lazy">
-      <address>${BETRIEB.inhaber}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}<br><a href="${BETRIEB.telefonLink}">${BETRIEB.telefon}</a><br>${BETRIEB.zeiten}</address></div>
-    ${spalte(s, "Gutachten", VERZEICHNIS.gutachten)}
+    ${spalte(s, "Gutachten", [...VERZEICHNIS.gutachten, VERZEICHNIS.buero[0]])}
     ${spalte(s, "Nach dem Unfall", VERZEICHNIS.wissen)}
-    ${spalte(s, "Büro", VERZEICHNIS.buero)}
   </div>
   ${LACK}
-  ${s.pfad === s.heim ? `<p class="rahmen fuss__hinweis">Der schwarze BMW X5 ist ein Beispiel, Schäden und Film sind mit KI erstellt. Fotos mit Datum stammen aus echten Gutachten.</p>` : /offen-vorn/.test(x.inhalt) ? `<p class="rahmen fuss__hinweis">Der schwarze BMW X5 ist ein Beispiel, seine Schäden sind mit KI erstellt.</p>` : ""}
+  ${s.pfad === s.heim ? `<p class="rahmen fuss__hinweis">Der BMW X5 ist ein Beispiel, Schäden und Film sind mit KI erstellt.</p>` : /offen-vorn/.test(x.inhalt) ? `<p class="rahmen fuss__hinweis">Der BMW X5 ist ein Beispiel, seine Schäden sind mit KI erstellt.</p>` : ""}
   ${unten(s)}
 </footer>
 ${leiste}`;

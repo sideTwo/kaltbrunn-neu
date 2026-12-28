@@ -75,10 +75,10 @@ const seite = (o) => [o.pfad, (s) => {
 </div>
 <div class="rahmen stoff">
 ${mitte}
-${q.length ? bereich("Urteile und Quellen", `<ul class="quellen">${q.map((x) => `<li><a href="${x.url}" rel="noopener">${x.name}</a><p>${x.was}</p></li>`).join("")}</ul><p class="stoff__klein">${BETRIEB.inhaber}, Stand ${STAND.text}. Allgemeine Hinweise, keine Rechtsberatung.</p>`, "quellen") : ""}
+${q.length ? bereich("Urteile und Quellen", `<details class="auf"><summary><h3>${q.length > 1 ? `Alle ${q.length}` : "Urteil"} ansehen</h3></summary><ul class="quellen">${q.map((x) => `<li><a href="${x.url}" rel="noopener">${x.name}</a><p>${x.was}</p></li>`).join("")}</ul></details><p class="stoff__klein">${BETRIEB.inhaber}, Stand ${STAND.text}. Allgemeine Hinweise, keine Rechtsberatung.</p>`, "quellen") : ""}
 </div>
-<section class="dazu" aria-labelledby="dazu-titel"><div class="rahmen"><h2 id="dazu-titel">Passt dazu</h2><ul>${dazu.map(([p, n, t]) => `<li><a href="${s.basis}${p}"><span>${n}</span>${PFEIL}</a><p>${t}</p></li>`).join("")}</ul></div></section>
-<section class="melden melden--knapp" id="kontakt" aria-labelledby="melden-titel"><div class="rahmen melden__raster"><h2 id="melden-titel">${o.schluss}</h2><div class="melden__ruf"><a class="melden__tel" href="${BETRIEB.telefonLink}">${TEL}</a><p>${BETRIEB.zeitenLang}. Die Erstanfrage ist kostenlos.</p></div><div class="melden__wo"><address>${BETRIEB.name}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</address><p><a class="link" href="${wa(o.wa)}">WhatsApp schreiben</a><br><a class="link" href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p></div></div></section>`.replace(/<div class="rahmen stoff">\s*<\/div>/g, ""),
+<section class="dazu" aria-labelledby="dazu-titel"><div class="rahmen"><h2 id="dazu-titel">Passt dazu</h2><ul>${dazu.map(([p, n]) => `<li><a href="${s.basis}${p}"><span>${n}</span>${PFEIL}</a></li>`).join("")}</ul></div></section>
+<section class="melden melden--knapp" id="kontakt" aria-labelledby="melden-titel"><div class="rahmen melden__raster"><h2 id="melden-titel">${o.schluss}</h2><div class="melden__ruf"><a class="melden__tel" href="${BETRIEB.telefonLink}">${TEL}</a><p>${BETRIEB.zeitenLang}. Die Erstanfrage ist kostenlos.</p></div><div class="melden__wo"><address>${BETRIEB.name}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</address><p><a class="link melden__wa" href="${wa(o.wa)}">WhatsApp schreiben</a><a class="link" href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p></div></div></section>`.replace(/<div class="rahmen stoff">\s*<\/div>/g, ""),
   };
 }];
 
@@ -101,7 +101,7 @@ const unfallgutachten = seite({
       ["Reparaturdauer", "Danach richten sich Mietwagen oder Nutzungsausfall."],
       ["Fotos mit Maßstab", "Der Zustand vor der Reparatur. Im Streitfall belegen sie den Schaden."],
     ], "Inhalt eines Unfallgutachtens")],
-    `<figure class="breit breit--offen">${s.bild("offen-vorn", { alt: "Schwarzer BMW X5 ohne Stoßfänger, Kotflügel und Rad: Querträger, Spurstange und Türaufprallträger sind rot markiert" })}<figcaption><b>Beispiel, KI-Bild.</b> Rot sind Querträger, Spurstange und Türaufprallträger. <a class="link" href="${s.basis || "./"}#schaden">Selbst nachsehen</a></figcaption></figure>`,
+    `<figure class="breit breit--offen">${s.bild("offen-vorn", { alt: "Schwarzer BMW X5 ohne Stoßfänger, Kotflügel und Rad: Querträger, Spurstange und Türaufprallträger sind rot markiert" })}<figcaption class="bildmarke">Beispiel, KI-Bild</figcaption></figure>`,
     ["Welche Schäden übersieht man von außen?", tafel(["Aufprall", "Was dahinter oft beschädigt ist"], [
       ["Front", "Querträger, Kühler, Halter und Sensoren. Der Stoßfänger davor ist aus Kunststoff und federt oft zurück."],
       ["Rad", "Spurstange, Querlenker, Achse. Außen ist oft nur eine Schramme an der Felge."],

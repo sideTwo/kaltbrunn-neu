@@ -34,6 +34,12 @@
   const tel = $(".melden__tel");
   if (tel) { const z = tel.textContent; tel.setAttribute("aria-label", z); tel.innerHTML = [...z].map((c, i) => (/\d/.test(c) ? `<span class="rolle" aria-hidden="true" style="--n:${i}"><b>${c}</b><b>${c}</b></span>` : c)).join(""); }
 
+  /* ---------- Fußzeile: am Handy klappen die Gruppen zu, am PC stehen sie offen ---------- */
+  {
+    const eng = matchMedia("(max-width: 860px)"), gruppen = $$(".fuss__gruppe"), richte = () => gruppen.forEach((d) => { d.open = !eng.matches; $("summary", d).tabIndex = eng.matches ? 0 : -1; });
+    gruppen.forEach((d) => $("summary", d).addEventListener("click", (e) => { if (!eng.matches) e.preventDefault(); })); eng.addEventListener("change", richte); richte();
+  }
+
   if (!$(".schau")) return; // alles Weitere gibt es nur auf der Startseite
 
   /* ---------- Weitere Gutachten: Die Zeile unter der Maus holt ihr Foto. Am Handy steht das Foto über der Liste, dort bleibt es, wie es ist ---------- */
