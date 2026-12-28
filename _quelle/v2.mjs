@@ -16,7 +16,7 @@ const hero = (s) => {
   ${knopf({ href: "#schaden", text: "Schaden zeigen" })}
   ${knopf({ href: BETRIEB.whatsapp, ico: WHATSAPP, art: "knopf--rand", text: "WhatsApp" })}
 </div>
-    <a class="gh__note" href="${BETRIEB.google}" rel="noopener"><b>${BETRIEB.bewertung.schnitt}</b><span> von 5</span> bei Google<span>, ${BETRIEB.bewertung.anzahl} Bewertungen</span></a>` + h.slice(zu);
+    <a class="gh__note" href="#stimmen"><b>${BETRIEB.bewertung.schnitt}</b><span> von 5</span> bei Google</a>` + h.slice(zu);
 };
 
 /* ---------- Prüfstreifen: x = Mitte des Streifens, ziel = rotes Teil, beides in Prozent des Bildes ---------- */
@@ -24,13 +24,13 @@ export const ZONEN = [
   { id: "front", sicht: "vorn", tab: "Front", x: 41, ziel: [43.2, 76.5], titel: "Querträger verbogen", text: "Der Stoßfänger davor ist aus Kunststoff und federt oft zurück. Der Träger dahinter bleibt verformt." },
   { id: "achse", sicht: "vorn", tab: "Rad und Achse", x: 57, ziel: [53.4, 77.6], titel: "Spurstange verbogen", text: "Außen ist oft nur eine Schramme an der Felge. Ob die Spur noch stimmt, zeigt erst die Achsvermessung." },
   { id: "seite", sicht: "vorn", tab: "Tür und Seite", x: 77.5, ziel: [77.2, 72.6], titel: "Türaufprallträger eingedrückt", text: "Außen sind es Kratzer und eine Delle. Dieser Träger schützt Sie beim Seitenaufprall." },
-  { id: "heck", sicht: "hinten", tab: "Heck", x: 82, ziel: [77.6, 72.2], titel: "Querträger am Heck verbogen", text: "Nach einem Auffahrunfall sieht der Stoßfänger oft wieder heil aus. Der Träger dahinter kann trotzdem verbogen sein." },
+  { id: "heck", sicht: "hinten", tab: "Heck", x: 82, ziel: [77.6, 72.2], titel: "Querträger am Heck verbogen", text: "Auch der Kofferraumboden und die Sensoren der Einparkhilfe können betroffen sein." },
 ];
 const schaden = (s) => {
   const Z = ZONEN[0];
   const bilder = (art) => ["vorn", "hinten"].map((v) => `<div class="sicht${v === "vorn" ? " da" : ""}" data-sicht="${v}">${s.bild(art === "innen" ? `offen-${v}` : v === "vorn" ? "heil" : "heil-hinten", { alt: art === "innen" ? "" : v === "vorn" ? "Schwarzer BMW X5 von vorn links, ohne Schaden" : "Schwarzer BMW X5 von hinten links, ohne Schaden", sizes: "(max-width: 1100px) 1000px, 100vw" })}</div>`).join("");
   return `<section class="schau" id="schaden" aria-labelledby="schau-titel">
-  <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2><p class="lead">Rot ist, was man von außen nicht sieht.</p></div>
+  <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2></div>
   <div class="schau__wahl" role="group" aria-label="Stelle am Auto">${ZONEN.map((z, i) => `<button type="button" aria-pressed="${!i}" data-zone="${i}">${z.tab.replace(/^(.+ und )(.+)$/, "<span>$1</span>$2")}</button>`).join("")}</div>
   <div class="schau__buehne">
     <div class="schau__welt">
@@ -53,7 +53,7 @@ const INHALT = [
   ["Wertminderung", "Was Ihr Auto trotz Reparatur <a>weniger wert</a> ist.", "wertminderung/"],
   ["Wiederbeschaffungswert und Restwert", "Beide Werte entscheiden beim <a>Totalschaden</a>.", "totalschaden/"],
   ["Reparaturdauer", "Danach richten sich Mietwagen oder Nutzungsausfall."],
-  ["Fotos mit Maßstab", "Sie belegen den Schaden, bevor repariert wird."],
+  ["Fotos mit Maßstab", "Sie belegen den Schaden, wenn es Streit gibt."],
 ];
 const ZAHLT = [
   ["Der andere war schuld", "Seine Haftpflicht&shy;versicherung", "Sobald der Schaden über einer Bagatelle liegt."],
@@ -77,8 +77,7 @@ const unfall = (s) => `<section class="unfall" id="unfallgutachten" aria-labelle
 const GESTRICHEN = ["Stundensatz der Markenwerkstatt", "Aufschlag auf Ersatzteile", "Transport zum Lackierer", "Mitlackieren angrenzender Teile"];
 const kuerzung = (s) => `<section class="kurz_" id="gekuerzt" aria-labelledby="kurz-titel">
   <div class="rahmen kurz_raster">
-    <div class="kurz_text"><h2 id="kurz-titel">Die Versicherung hat Ihr Gutachten gekürzt?</h2><p class="lead">Nicht jede Kürzung ist berechtigt. Ich prüfe den Bericht der Versicherung und begründe schriftlich, was trotzdem dazugehört.</p>
-    ${knopf({ href: wa("Guten Tag, die Versicherung hat mein Gutachten gekürzt. Können Sie den Prüfbericht ansehen?"), ico: WHATSAPP, text: "Prüfbericht schicken" })}</div>
+    <div class="kurz_text"><h2 id="kurz-titel">Die Versicherung hat Ihr Gutachten gekürzt?</h2><p class="lead">Nicht jede Kürzung ist berechtigt. Ich prüfe den Bericht der Versicherung und begründe schriftlich, was trotzdem dazugehört.</p></div>
     <div class="kurz_liste"><p id="kurz-kopf">Oft gestrichen:</p><ul aria-labelledby="kurz-kopf">${GESTRICHEN.map((x) => `<li><s>${x}</s></li>`).join("")}</ul>
     <p class="weiter"><a class="link" href="${s.basis}gegengutachten/">Wann es trotzdem ersetzt wird</a></p></div>
   </div>
@@ -113,20 +112,20 @@ const person = (s) => `<section class="person" id="ueber-mich" aria-labelledby="
     <ul class="person__kann">${KANN.map((x) => `<li>${x}</li>`).join("")}</ul>
   </div>
   <div class="rahmen lob" id="stimmen">
-    <h3 class="lob__note"><strong>${BETRIEB.bewertung.schnitt}</strong><span>von 5 bei ${BETRIEB.bewertung.anzahl} Google-Bewertungen</span></h3>
+    <h3 class="lob__titel">Was Kunden schreiben</h3>
     <div class="lob__stimmen">
 ${[0, 1, 2, 5].map((n, i) => `      <blockquote id="lob-${i}"${i ? " hidden" : ""}><p>„${STIMMEN[n].text}“</p></blockquote>`).join("\n")}
       <div class="lob__wahl" role="group" aria-label="Bewertung wählen"><i class="lob__gleiter" aria-hidden="true"></i>${[0, 1, 2, 5].map((n, i) => `<button type="button" aria-pressed="${!i}" aria-controls="lob-${i}">${STIMMEN[n].name}</button>`).join("")}</div>
-      <p class="lob__quelle"><a class="link" href="${BETRIEB.google}" rel="noopener">Alle bei Google</a>, Stand ${BETRIEB.bewertung.stand}</p>
+      <p class="lob__quelle"><a class="link" href="${BETRIEB.google}" rel="noopener">Alle ${BETRIEB.bewertung.anzahl} bei Google</a>, Stand ${BETRIEB.bewertung.stand}</p>
     </div>
   </div>
 </section>`;
 
 /* ---------- Ablauf und die drei wichtigsten Fragen ---------- */
 const SCHRITTE = [
-  ["Anfrage", "Anruf oder WhatsApp genügt. Die Erstanfrage ist kostenlos."],
-  ["Besichtigung", "Ich fotografiere den Schaden mit Maßstab, bevor repariert wird. Bringen Sie den Fahrzeugschein mit."],
-  ["Gutachten", "Ich kalkuliere die Reparatur und ermittle Wertminderung, Wiederbeschaffungswert und Reparaturdauer."],
+  ["Anfrage", "Anruf oder WhatsApp genügt. Fotos vom Schaden helfen."],
+  ["Besichtigung", "Ich sehe mir das Auto an und halte jeden Schaden fest. Bringen Sie den Fahrzeugschein mit."],
+  ["Gutachten", "Ich kalkuliere den Schaden und schreibe das Gutachten."],
   ["Regulierung", "Sie reichen das Gutachten bei der Versicherung des Unfallgegners oder über Ihren Anwalt ein."],
 ];
 const DREI = ["Darf ich den Gutachter", "Ab welcher Schadenhöhe", "Darf ich das Auto vor"];
@@ -162,7 +161,7 @@ const kontakt = (s) => `<section class="melden" id="kontakt" aria-labelledby="me
     <div class="melden__ruf"><a class="melden__tel" href="${BETRIEB.telefonLink}">${TEL}</a><p>${BETRIEB.zeitenLang}. Die Erstanfrage ist kostenlos.</p>
     ${rueckruf(s)}
     <details class="auf melden__orte"><summary>Wo ich tätig bin</summary><p>Ich bin ${BETRIEB.region} tätig: ${BETRIEB.ort}, ${ORTE.map(([o]) => o).join(", ")}.</p></details></div>
-    <div class="melden__wo"><address>${BETRIEB.name}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</address><p><a class="link" href="${BETRIEB.route}" rel="noopener">Route planen</a><a class="link melden__wa" href="${BETRIEB.whatsapp}">WhatsApp schreiben</a><a class="link" href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p></div>
+    <div class="melden__wo"><address>${BETRIEB.name}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</address><p><a class="link" href="${BETRIEB.route}" rel="noopener">Route planen</a><a class="link" href="${BETRIEB.whatsapp}">WhatsApp schreiben</a><a class="link" href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p></div>
   </div>
 </section>`;
 
@@ -184,11 +183,11 @@ export const fragenseite2 = (s) => {
     titel: "Fragen zum Kfz-Gutachten: Kosten, Ablauf, Rechte",
     beschreibung: "Wer zahlt das Kfz-Gutachten, ab welcher Schadenhöhe, was tun bei Kürzung? Kfz-Gutachter Nurettin Sogukcesme aus Heppenheim antwortet, mit Urteilen und Quellen.",
     faq: gruppen.flatMap((g) => g.fragen),
-    inhalt: `<div class="fragenkopf"><div class="rahmen"><h1>Fragen zum Kfz-Gutachten</h1><p class="lead">Kosten, Ablauf und Ihre Rechte nach einem Unfall. Beantwortet von ${BETRIEB.inhaber}, Kfz-Gutachter in Heppenheim.</p></div></div>
+    inhalt: `<div class="fragenkopf"><div class="rahmen"><h1>Fragen zum Kfz-Gutachten</h1><p class="lead">Beantwortet von ${BETRIEB.inhaber}, Kfz-Gutachter in Heppenheim.</p></div></div>
 <div class="rahmen fragenliste">
 ${gruppen.map((g) => `<section id="${kennung(g.titel)}" aria-labelledby="t-${kennung(g.titel)}"><h2 id="t-${kennung(g.titel)}">${g.titel}</h2><div>${g.fragen.map((f) => `<details class="auf"><summary><h3>${f.frage}</h3></summary><p>${f.antwort}</p>${f.mehr ? `<p class="fragenliste__mehr"><a class="link" href="${s.basis}${f.mehr[0]}">${f.mehr[1]}</a></p>` : ""}</details>`).join("")}</div></section>`).join("\n")}
 <section id="urteile" aria-labelledby="t-urteile"><h2 id="t-urteile">Urteile und Quellen</h2><div><details class="auf"><summary><h3>Alle ${URTEILE.length} ansehen</h3></summary><ul class="quellen">${URTEILE.map((q) => `<li><a href="${q.url}" rel="noopener">${q.name}</a><p>${q.was}</p></li>`).join("")}</ul></details><p class="fragenliste__stand">Stand ${STAND.text}. Allgemeine Hinweise, keine Rechtsberatung.</p></div></section>
 </div>
-<section class="melden melden--knapp" id="kontakt" aria-labelledby="melden-titel"><div class="rahmen melden__raster"><h2 id="melden-titel">Ihre Frage ist nicht dabei?</h2><div class="melden__ruf"><a class="melden__tel" href="${BETRIEB.telefonLink}">${TEL}</a><p>${BETRIEB.zeitenLang}. Die Erstanfrage ist kostenlos.</p></div><div class="melden__wo"><address>${BETRIEB.name}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</address><p><a class="link melden__wa" href="${BETRIEB.whatsapp}">WhatsApp schreiben</a><a class="link" href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p></div></div></section>`,
+<section class="melden melden--knapp" id="kontakt" aria-labelledby="melden-titel"><div class="rahmen melden__raster"><h2 id="melden-titel">Ihre Frage ist nicht dabei?</h2><div class="melden__ruf"><a class="melden__tel" href="${BETRIEB.telefonLink}">${TEL}</a><p>${BETRIEB.zeitenLang}. Die Erstanfrage ist kostenlos.</p></div><div class="melden__wo"><address>${BETRIEB.name}<br>${BETRIEB.strasse}<br>${BETRIEB.plz} ${BETRIEB.ort}</address><p><a class="link" href="${BETRIEB.whatsapp}">WhatsApp schreiben</a><a class="link" href="mailto:${BETRIEB.mail}">${BETRIEB.mail}</a></p></div></div></section>`,
   };
 };

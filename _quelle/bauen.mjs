@@ -94,9 +94,9 @@ const unten = (s) => `<div class="rahmen fuss__unten">
     <a href="${s.basis}datenschutz/">Datenschutz</a>
     <span class="fuss__von">Webseite von <a class="st-vermerk" href="https://sidetwo.de"><img class="st-logo" src="${s.u("bilder/sidetwo-s2.webp")}" alt="" width="72" height="72" loading="lazy"><span class="st-marke">side<b>Two</b></span></a></span>
   </div>`;
-const leiste = `<div class="anrufleiste">
+const leiste = (ziel = BETRIEB.whatsapp) => `<div class="anrufleiste">
   <a href="${BETRIEB.telefonLink}">${HOERER}<span>Anrufen</span></a>
-  <a href="${BETRIEB.whatsapp}">${WHATSAPP}<span>WhatsApp</span></a>
+  <a href="${ziel}">${WHATSAPP}<span>WhatsApp</span></a>
 </div>`;
 
 // Schluss der Fußzeile: der Name im Streifenmuster eines Dellenspiegels. Das SVG steht, bis lack.js übernimmt
@@ -114,7 +114,7 @@ const fuss2 = (s, x) => `<footer class="fuss fuss--kurz">
   ${s.pfad === s.heim ? `<p class="rahmen fuss__hinweis">Der BMW X5 ist ein Beispiel, Schäden und Film sind mit KI erstellt.</p>` : /offen-vorn/.test(x.inhalt) ? `<p class="rahmen fuss__hinweis">Der BMW X5 ist ein Beispiel, seine Schäden sind mit KI erstellt.</p>` : ""}
   ${unten(s)}
 </footer>
-${leiste}`;
+${leiste(x.wa)}`;
 
 function fuss(s, x) {
   if (s.fassung === 2) return fuss2(s, x);
@@ -140,7 +140,7 @@ function fuss(s, x) {
   </div>
   ${unten(s)}
 </footer>
-${leiste}`;
+${leiste()}`;
 }
 
 const schema = () => ({

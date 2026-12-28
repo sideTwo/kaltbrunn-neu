@@ -34,6 +34,10 @@
   const tel = $(".melden__tel");
   if (tel) { const z = tel.textContent; tel.setAttribute("aria-label", z); tel.innerHTML = [...z].map((c, i) => (/\d/.test(c) ? `<span class="rolle" aria-hidden="true" style="--n:${i}"><b>${c}</b><b>${c}</b></span>` : c)).join(""); }
 
+  /* ---------- Leiste am Handy: weg, sobald der Kontakt dieselben Wege zeigt. Der große Rand oben zählt alles darunter mit, auch beim Sprung zurück ---------- */
+  const leiste = $(".anrufleiste");
+  if (leiste && tel) new IntersectionObserver(([e]) => leiste.classList.toggle("weg", e.isIntersecting), { rootMargin: "99999px 0px -70px" }).observe(tel);
+
   /* ---------- Fußzeile: am Handy klappen die Gruppen zu, am PC stehen sie offen ---------- */
   {
     const eng = matchMedia("(max-width: 860px)"), gruppen = $$(".fuss__gruppe"), richte = () => gruppen.forEach((d) => { d.open = !eng.matches; $("summary", d).tabIndex = eng.matches ? 0 : -1; });
