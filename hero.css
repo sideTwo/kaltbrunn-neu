@@ -12,9 +12,9 @@
 .gh__text h1 { font-size: clamp(2.9rem, 5.3vw, 5rem); line-height: 1.02; margin: 0 0 20px; color: var(--tinte); }
 .gh__text .lead { margin: 0 0 30px; max-width: 25em; font-size: clamp(1.13rem, 1.35vw, 1.3rem); font-weight: 500; color: #dbe4f5; }
 
-/* Pfeil von der Karte zum Schaden */
+/* Pfeil: Spitze der Karte, zeigt auf den Schaden */
 .gh__pfeil { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .25s; }
-.gh__pfeil.da { opacity: 1; } .gh__pfeil path { fill: none; stroke: #fbfcfe; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .gh__pfeil .k { stroke: rgba(var(--sch, 6, 18, 48), .42); stroke-width: 7; }
+.gh__pfeil.da { opacity: 1; } .gh__pfeil path { fill: var(--papier); } .gh__pfeil .k { fill: none; stroke: rgba(var(--sch, 6, 18, 48), .34); stroke-width: 5; stroke-linejoin: round; }
 
 /* Befund am Schaden: Bauteil, Befund, Betrag zählt hoch */
 .gh__befund { position: absolute; z-index: 3; left: 0; top: 0; width: 344px; padding: 18px 22px 17px; border-radius: 18px; background: var(--papier); box-shadow: var(--hebung-hoch); opacity: 0; visibility: hidden; transition: opacity .25s, transform .5s var(--aus), visibility 0s .3s; transform: translateY(18px); }
@@ -56,7 +56,7 @@
   .gh__befund p, .gh.eng .gh__befund { display: none; }
   .gh.quer::after { background: linear-gradient(90deg, rgba(var(--sch, 6, 18, 48), .93), rgba(var(--sch, 6, 18, 48), .86) 44%, rgba(var(--sch, 6, 18, 48), .4) 62%, rgba(var(--sch, 6, 18, 48), 0) 78%), linear-gradient(0deg, rgba(var(--sch, 6, 18, 48), .95), rgba(var(--sch, 6, 18, 48), .86) calc(var(--bo, 150px) - 12px), rgba(var(--sch, 6, 18, 48), 0) calc(var(--bo, 150px) + 50px)); }
   .gh__posten b { white-space: nowrap; }
-  .gh__zahl { font-size: 1.75rem; margin: 0; }
+  .gh__zahl { font-size: 1.75rem; margin: 0; text-align: right; }
   .gh__akte { left: var(--seite); right: var(--seite); grid-template-columns: 1fr; border-top: 0; }
   .gh__posten { grid-row: 2; border-top: 1px solid rgba(214, 226, 250, .34); }
   .gh__posten button { min-height: 56px; padding: 8px 2px 10px 0; }

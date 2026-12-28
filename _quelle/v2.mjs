@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { BETRIEB, STAND, STIMMEN, ORTE, GRUPPEN, GRUPPEN_MEHR, URTEILE, frage, knopf, esc, WHATSAPP, PFEIL } from "./daten.mjs";
 
-const PFEIL_EBENE = `<svg class="zeig" aria-hidden="true"><path class="zeig__k" pathLength="1"/><path pathLength="1"/></svg>`;
+const PFEIL_EBENE = `<svg class="zeig" aria-hidden="true"><path class="zeig__k"/><path/></svg>`;
 const wa = (text) => `${BETRIEB.whatsapp}?text=${encodeURIComponent(text)}`;
 const TEL = BETRIEB.telefon.replace(" ", "&nbsp;");
 

@@ -21,13 +21,7 @@
   document.addEventListener("click", (e) => { if (!menue.hidden && !e.target.closest(".kopf")) menueZu(); });
   $$("[data-jahr]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Pfeil: feine Kurve mit offener Spitze, dieselbe Form wie im Film ---------- */
-  function weg([ax, ay], [zx, zy], bogen, k = 26) {
-    const dx = zx - ax, dy = zy - ay, L = Math.hypot(dx, dy) || 1, qx = (ax + zx) / 2 - dy * bogen, qy = (ay + zy) / 2 + dx * bogen;
-    let ux = zx - qx, uy = zy - qy; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l; k = Math.min(k, L * .4);
-    const q = k * .46, h = k * .62, P = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-    return `M${P(ax, ay)}Q${P(qx, qy)} ${P(zx, zy)}M${P(zx - ux * h - uy * q, zy - uy * h + ux * q)}L${P(zx, zy)}L${P(zx - ux * h + uy * q, zy - uy * h - ux * q)}`;
-  }
+  /* ---------- Pfeil: schlanke Spitze, dieselbe Form wie an der Karte im Film ---------- */
   const setze = (svg, d, neu) => { $$("path", svg).forEach((p) => p.setAttribute("d", d)); if (neu) { svg.classList.remove("neu"); void svg.getBoundingClientRect(); svg.classList.add("neu"); } };
 
   /* ---------- Große Nummer: jede Ziffer doppelt, unter der Maus rollen sie einmal durch ---------- */
@@ -68,14 +62,18 @@
   let zone = 0, p = Z[0].x / 100, V = 1, W = 1, H = 1, halb = .13, von = .4, halt = () => {}, zieht = false;
   const messe = () => { V = buehne.clientWidth; W = welt.offsetWidth; H = welt.offsetHeight; halb = schmal.matches ? kl(118 / W, .13, .2) : .13; von = schmal.matches ? halb : .4; }; // links davon steht der Titel
   const pfeilSetzen = (neu) => {
-    const [zx, zy] = Z[zone].ziel, zu = S.getBoundingClientRect(), b = buehne.getBoundingClientRect(), t = sagt.getBoundingClientRect(), z = [zx / 100 * W - (W - V) * p, b.bottom - zu.top - H * (1 - zy / 100)];
-    if (schmal.matches) { const seite = z[0] < V / 2 ? 1 : -1, x = kl(p * V + seite * 78, 34, V - 34); z[1] += 9; setze(pfeil, weg([x, t.top - zu.top + 36], z, seite * .2, 22), neu); }
-    else { const a = [t.left - zu.left + t.width * (z[0] < t.left - zu.left + t.width / 2 ? .72 : .3), $("p", sagt).getBoundingClientRect().bottom - zu.top + 14]; setze(pfeil, weg(a, [z[0], z[1] - 12], a[0] > z[0] ? -.2 : .2, 28), neu); }
+    const [zx, zy] = Z[zone].ziel, zu = S.getBoundingClientRect(), b = buehne.getBoundingClientRect(), z = [zx / 100 * W - (W - V) * p, b.bottom - zu.top - H * (1 - zy / 100)];
+    // Weiße Karte über dem roten Teil, unten läuft sie spitz dorthin aus. Am Handy trägt sie nur den Namen, der Text steht unter dem Bild
+    const m = schmal.matches, h = $("h3", sagt), w = m ? 11 : 13, y = z[1] - (m ? 5 : 8); h.style.left = h.style.top = sagt.style.top = "";
+    if (m) { h.style.left = kl(z[0] - h.offsetWidth / 2, 16, V - 16 - h.offsetWidth) + "px"; h.style.top = z[1] - kl(H * .3, 40, Math.max(40, z[1] - b.top + zu.top - h.offsetHeight - 8)) - h.offsetHeight + "px"; }
+    else sagt.style.top = Math.max(26, z[1] - H * .29 - sagt.offsetHeight) + "px";
+    const k = (m ? h : sagt).getBoundingClientRect(), x = kl(z[0], k.left - zu.left + 24, k.right - zu.left - 24), oben = k.bottom - zu.top - 6;
+    setze(pfeil, `M${(x - w).toFixed(1)} ${oben.toFixed(1)}L${z[0].toFixed(1)} ${y.toFixed(1)}L${(x + w).toFixed(1)} ${oben.toFixed(1)}Z`, neu);
   };
   const lege = (neu) => {
     p = neu; const c = p * W, li = kl(c - halb * W, 0, W), re = kl(c + halb * W, 0, W), px = p * V;
     welt.style.transform = `translate3d(${-(W - V) * p}px, 0, 0)`; innen.style.clipPath = `inset(0 ${W - re}px 0 ${li}px)`; rand.style.transform = `translate3d(${li}px, 0, 0)`; rand.style.width = `${re - li}px`; griff.style.transform = `translate3d(${px}px, 0, 0)`;
-    sagt.style.transform = schmal.matches ? "" : `translate3d(${li}px, 0, 0)`; sagt.style.width = schmal.matches ? "" : `${re - li}px`;
+    sagt.style.transform = schmal.matches ? "" : `translate3d(${li + 12}px, 0, 0)`; sagt.style.width = schmal.matches ? "" : `${re - li - 24}px`;
   };
   const imStreifen = () => Math.abs(Z[zone].ziel[0] / 100 - p) < halb - .025;
   const texte = () => {
@@ -110,7 +108,7 @@
 
   /* ---------- Einrichten und bei neuer Größe nachziehen ---------- */
   const alles = () => { messe(); if (!zieht) lege(kl(p, von, 1 - halb)); if (S.classList.contains("ruht")) pfeilSetzen(); };
-  rand.style.left = sagt.style.left = 0; messe(); texte();
+  S.classList.add("js"); rand.style.left = sagt.style.left = 0; messe(); texte();
   if (ruhig) { lege(kl(p, von, 1 - halb)); ruhe(false); }
   else { lege(1 - halb); const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); if (!S.classList.contains("benutzt") && !S.classList.contains("ruht")) zeige(zone, 1500); }, { threshold: .55 }); o.observe(buehne); }
   alles(); document.fonts?.ready.then(alles); addEventListener("load", alles); if (window.ResizeObserver) { let b = 0; new ResizeObserver(() => { cancelAnimationFrame(b); b = requestAnimationFrame(alles); }).observe($("main")); }

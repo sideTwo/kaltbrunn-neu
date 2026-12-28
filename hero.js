@@ -31,7 +31,7 @@
 
   /* ---------- Fahrplan ---------- */
   const RG = A.stellen.findIndex((e) => e.innen); // Stelle mit Röntgenblick
-  let schwenk = [], textEnde = 0, quer = false, kasten = { b: 0 }, D0 = 0, D = [], plan = [], ENDE = 1, an = [], ab = [];
+  let schwenk = [], textEnde = 0, quer = false, kasten = { b: 0 }, ortX = [], D0 = 0, D = [], plan = [], ENDE = 1, an = [], ab = [];
   function achseBei(d) { const n = schwenk.findIndex((p) => d < p[0]), i = n < 0 ? schwenk.length - 1 : Math.max(1, n), [a, x] = schwenk[i - 1], [b, y] = schwenk[i], r = Math.min(.12, (b - a) / 3), q = kl((d - a - r) / (b - a - 2 * r)); return mix(x, y, q * q * q * (q * (q * 6 - 15) + 10)); }
   let yh0 = 0, hub = 0, hubAn = [0, 1, 2, 3]; // Für die Achse senkt sich die Kamera ein Stück, damit Rad und Lenker über der Leiste stehen
   const hoeheBei = (d) => { const [a, b, x, y] = hubAn, w = (v) => { v = kl(v); return v * v * v * (v * (v * 6 - 15) + 10); }; return yh0 - hub * Math.min(w((d - a) / (b - a)), w((y - d) / (y - x))); };
@@ -47,14 +47,15 @@
     const nah = m ? A.nahHandy : A.nah; S = nah * (m ? kl((boden - tu + 20) / 690, quer || vh < 600 ? .4 : .5, .8) : Math.max((boden - 30) / A.hoch, vw / 1900));
     textEnde = m && !quer ? tu : 0; gh.style.setProperty("--tu", textEnde + "px"); gh.style.setProperty("--bo", vh - boden + "px"); // bis hier bleibt der Schleier dicht
     if (!befund.querySelector("h2").textContent) { befund.querySelector("h2").textContent = A.stellen[0].name; befund.querySelector("p").textContent = A.stellen[0].befund; }
-    if (schmal()) { befund.style.left = ""; befund.style.top = text.offsetTop + text.offsetHeight + 12 + "px"; } else { const b = befund.offsetWidth; const bx = Math.round(Math.min(akte.offsetLeft + akte.offsetWidth - b, vw * .63 + Math.max(150, vw * .12))), by = Math.round(text.offsetTop + 26); befund.style.left = bx + "px"; befund.style.top = by + "px"; } kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight };
+    if (schmal()) { befund.style.left = ""; befund.style.top = text.offsetTop + text.offsetHeight + 12 + "px"; } else { befund.style.top = Math.round(text.offsetTop + 26) + "px"; } kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight };
     yh = boden - (m ? 4 : 6) - (m ? A.unterHandy : A.unter) * S;
     // Blickachse: An der Front steht die Kamera fast wie im Foto, sonst verzieht sich die abgewandte Seite. Nach hinten schwenkt sie leicht mit.
     const ziel = quer ? Math.max(vw * .78, vw - 130) : vw * (m ? .5 : .6), achse = A.stellen.map((e) => ziel + e.achse * 442 * S);
     D = A.stellen.map((e, i) => fahrtBis(e, ziel, achse[i]));
     D0 = Math.min(D[0] - .3, fahrtBis(A.nase, m && !quer ? vw * mix(.32, .13, kl((S - .42) / .15)) : Math.max(tr + 30, vw * .5), achse[0])); // Start immer vor dem ersten Schaden
-    // Platz für den Pfeil: Liegt ein Schaden zu dicht an der Karte (am Handy am Text), rückt das Auto tiefer
-    { const orte = A.stellen.map((e, i) => (mx = achse[i], punkt(e, D[i]))), unten = quer ? 62 : kasten.b ? kasten.y + kasten.h : tu; const fehlt = Math.max(0, ...orte.map((o) => (m || kasten.x - o.x < 95 ? unten + 62 - o.y : 0))); yh += Math.min(fehlt, Math.max(0, boden - 16 - Math.max(...orte.map((o) => o.y)))); }
+    // Platz für den Pfeil: Am PC steht die Karte über allen Stellen, das Auto rückt so tief, dass die Spitze senkrecht hinunterreicht
+    { const orte = A.stellen.map((e, i) => (mx = achse[i], punkt(e, D[i]))), xe = ortX = orte.map((o) => o.x); if (!m) { const z = document.createRange(); z.selectNodeContents($("h1", text)); const frei = Math.max(tr, z.getBoundingClientRect().right - gh.getBoundingClientRect().left) + 24; kasten.x = Math.round(kl((Math.min(...xe) + Math.max(...xe) - kasten.b) / 2, Math.min(frei, vw - kasten.b - 24), vw - kasten.b - 24)); befund.style.left = kasten.x + "px"; }
+      const unten = quer ? 62 : kasten.b ? kasten.y + kasten.h : tu; const fehlt = Math.max(0, ...orte.map((o, i) => unten + (m && kasten.b && A.stellen[i].innen ? 86 : 62) - o.y)); yh += Math.min(fehlt, Math.max(0, boden - 16 - Math.max(...orte.map((o) => o.y)))); }
     yh0 = yh; schwenk = [[D0, achse[0]], ...D.map((d, i) => [d, achse[i]])]; const raus_ = fahrtBis(A.heck, -50, achse.at(-1)); // Ende: Das Heck ist links aus dem Bild
     schwenk.push([raus_ + 1, achse.at(-1)]);
     const s = TEMPO.schleich, halb = s * ZEIT.stelle / 2; plan = []; an = []; ab = []; let ort = D0, t = 0;
@@ -201,30 +202,35 @@
     zeiger(L_);
   }
 
-  /* ---------- Pfeil: schwingt aus der Karte, die Spitze liegt am Schaden und bleibt beim Fahren dort ---------- */
+  /* ---------- Pfeil: Die Karte selbst läuft spitz zum Schaden aus, die Spitze bleibt beim Fahren dort. Ohne Karte steht eine kurze Spitze darüber ---------- */
   befund.insertAdjacentHTML("beforebegin", '<svg class="gh__pfeil" aria-hidden="true"><path class="k"/><path/></svg>');
-  const pfeil = $(".gh__pfeil"), striche = pfeil.querySelectorAll("path"); let pfeilAlt = "";
+  const pfeil = $(".gh__pfeil"), flaechen = pfeil.querySelectorAll("path"); let pfeilAlt = "";
   function zeiger(L_) {
     const da = L_.i >= 0 && L_.z[L_.i] > 0; pfeil.classList.toggle("da", da); if (zeigtI < 0) return;
-    const e = A.stellen[zeigtI], o = punkt(e, L_.d), k = kasten, m = schmal(), kopf = m ? 22 : 28, seit = m ? 46 : 62;
-    let x, y, cx, cy; // Anfang und Schwung: unten aus der Karte, wenn der Schaden tiefer liegt, sonst aus der linken Seite
-    if (!k.b) { x = o.x + (quer ? -78 : 58); y = quer ? o.y - 46 : textEnde + 10; cx = mix(x, o.x, quer ? .75 : .85); cy = mix(y, o.y, quer ? .02 : .1); }
-    else if (m || o.y > k.y + k.h + 45) { const r = o.x + seit < k.x + k.b - 18 ? 1 : -1; x = kl(o.x + seit * r, k.x + 22, k.x + k.b - 18); y = k.y + k.h - 2; cx = mix(x, o.x, .06); cy = mix(y, o.y, .62); }
-    else { x = k.x + 2; y = kl(o.y - 70, k.y + 30, k.y + k.h - 34); cx = mix(x, o.x, .86); cy = mix(y, o.y, .04); }
-    const lx = o.x - cx, ly = o.y - cy, ll = Math.hypot(lx, ly) || 1, zx = o.x - lx / ll * 7, zy = o.y - ly / ll * 7; // Spitze knapp vor dem Schaden
-    const p = da ? raus(Math.min(1, L_.z[L_.i] * 3.2)) : 1, q1x = mix(x, cx, p), q1y = mix(y, cy, p), sx = mix(q1x, mix(cx, zx, p), p), sy = mix(q1y, mix(cy, zy, p), p); // Kurve bis zum Anteil p
-    const n = Math.hypot(sx - q1x, sy - q1y) || 1, ux = (sx - q1x) / n, uy = (sy - q1y) / n, f = (v) => v.toFixed(1), P = (a, b) => f(a) + " " + f(b);
-    const q = kopf * .46, h = kopf * .62, weg = `M${P(x, y)}Q${P(q1x, q1y)} ${P(sx, sy)}M${P(sx - ux * h - uy * q, sy - uy * h + ux * q)}L${P(sx, sy)}L${P(sx - ux * h + uy * q, sy - uy * h - ux * q)}`; // feine Linie, offene Spitze
-    if (weg !== pfeilAlt) { pfeilAlt = weg; striche.forEach((s) => s.setAttribute("d", weg)); }
+    const o = punkt(A.stellen[zeigtI], L_.d), k = kasten, rechts = k.x + k.b, tief = k.y + k.h, w = schmal() ? 11 : 13, P = (x, y) => x.toFixed(1) + " " + y.toFixed(1);
+    let a, b; // Fuß der Spitze, liegt verdeckt unter der Karte
+    if (!k.b) { a = [o.x - 8, o.y - 58]; b = [o.x + 8, o.y - 58]; }
+    else if (o.y < tief) { const y = kl(o.y, k.y + 30, tief - 30); a = [k.x + 8, y - w]; b = [k.x + 8, y + w]; } // Schaden neben der Karte
+    else if (o.x < k.x + w) { a = [k.x + 1, tief - 2 * w]; b = [k.x + 2 * w, tief - 1]; } // links darunter: aus der Ecke
+    else { const x = kl(o.x, k.x + 26, rechts - 26); a = [x - w, tief - 8]; b = [x + w, tief - 8]; } // darunter: senkrecht aus der Kante
+    const mx_ = (a[0] + b[0]) / 2, my_ = (a[1] + b[1]) / 2, l = Math.hypot(o.x - mx_, o.y - my_) || 1, p = (da ? raus(Math.min(1, L_.z[L_.i] * 3.2)) : 1) * (l - 5) / l;
+    const d = `M${P(...a)}L${P(mix(mx_, o.x, p), mix(my_, o.y, p))}L${P(...b)}Z`;
+    if (d !== pfeilAlt) { pfeilAlt = d; flaechen.forEach((f) => f.setAttribute("d", d)); }
   }
 
   /* ---------- Oberfläche ---------- */
   let zeigtI = -1, drin = "";
   const setz = (el, txt) => { if (el.zuletzt !== txt) el.textContent = el.zuletzt = txt; }; // unveränderten Text nicht neu setzen, das spart auf dem Handy Rechenzeit
   let stellen = 0;
+  // Je Stelle einmal: Platz für den vollen Betrag, damit die Karte beim Zählen ruhig bleibt. Am Handy rückt sie so weit, dass die Spitze senkrecht steht
+  function karteLegen(i) {
+    stellen = 1; zahl.style.minWidth = ""; setz(zahl, euro(A.stellen[i].betrag)); zahl.style.minWidth = Math.ceil(zahl.getBoundingClientRect().width) + "px";
+    if (schmal() && befund.offsetWidth) { const b = befund.offsetWidth, rand = text.offsetLeft; befund.style.left = Math.round(kl(ortX[i] - b + 58, rand, Math.max(rand, vw - rand - b))) + "px"; }
+    kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight };
+  }
   function oberflaeche(L_) {
     if (L_.i >= 0 && L_.i !== zeigtI) { const e = A.stellen[L_.i]; befund.querySelector("h2").textContent = e.name; befund.querySelector("p").textContent = e.befund; zeigtI = L_.i; befund.classList.toggle("innen", !!e.innen); stellen = 0; }
-    befund.classList.toggle("da", L_.i >= 0); if (zeigtI >= 0) { const w = euro(A.stellen[zeigtI].betrag * L_.z[zeigtI]); setz(zahl, w); if (w.length !== stellen) { stellen = w.length; kasten = { x: befund.offsetLeft, y: befund.offsetTop, b: befund.offsetWidth, h: befund.offsetHeight }; } } // Karte wächst mit der Zahl
+    befund.classList.toggle("da", L_.i >= 0); if (zeigtI >= 0) { const w = euro(A.stellen[zeigtI].betrag * L_.z[zeigtI]); if (!stellen) karteLegen(zeigtI); setz(zahl, w); }
     setz(summe, euro(L_.summe));
     posten.forEach((li, i) => { const z = L_.frei ? 1 : L_.z[i], fertig = z >= 1 && i !== L_.i; li.classList.toggle("fertig", fertig || z > .999); li.classList.toggle("an", i === L_.i); const v = L_.voll[i].toFixed(3); if (li.voll !== v) li.firstElementChild.style.setProperty("--voll", li.voll = v); setz(li.b ||= li.querySelector("b"), euro(A.stellen[i].betrag * z)); });
     const zustand = frei && frei.i >= 0 ? "ganz" : laeuft ? "halt" : t >= ENDE ? "neu" : "weiter";
@@ -241,7 +247,7 @@
   const weiter = () => { const i = frei.i; t = an[i] + ZEIT.stelle / 2; frei = null; laeuft = true; los(); }; // ab der angeklickten Stelle vorwärts
   const los = () => { if (!raf) raf = requestAnimationFrame((j) => { if (j - letzte > 200) letzte = j - 100; takt(j); }); };
   function groesse() {
-    fahrplan(); alt.ab = 0; if (frei) { frei.nach = frei.von = frei.i < 0 ? D0 : D[frei.i]; frei.seit -= 9e3; }
+    fahrplan(); alt.ab = stellen = 0; if (frei) { frei.nach = frei.von = frei.i < 0 ? D0 : D[frei.i]; frei.seit -= 9e3; }
     dpr = Math.min(2, devicePixelRatio || 1); for (const k of [cg, cv]) { k.width = Math.round(vw * dpr); k.height = Math.round(vh * dpr); }
     los();
   }
