@@ -123,9 +123,9 @@
   /* ---------- Schaden wegwischen: Jede Stelle, die der Griff passiert, zieht ihren Betrag ab ---------- */
   const W = $(".wisch"); if (W) {
     const buehne = $(".wisch__buehne", W), regler = $(".wisch__regler", W), zahl = $(".wisch__summe strong", W), gross = $("img", buehne);
-    const STELLEN = [[41, 5870], [50, 11240], [60, 6420], [79, 5460], [90, 3480]]; // Lage im großen Bild in %, Beträge wie auto.js
+    const STELLEN = [[41, 5870], [50, 11240], [60, 6420], [79, 5460]]; // Lage im großen Bild in %, Beträge wie auto.js
     const handy = () => /handy/.test(gross.currentSrc); const imBild = (x) => (handy() ? (x - 25) / .75 : x);
-    let w = handy() ? 13 : 22, summe = 32470, soll = 32470, raf = 0, zieht = false;
+    let w = handy() ? 13 : 22, summe = 28990, soll = 28990, raf = 0, zieht = false;
     let zuletzt = 0; const zaehle = (t) => { summe = naeher(summe, soll, Math.min(120, zuletzt ? t - zuletzt : 16), 110, 12); zahl.textContent = `${de(summe)} €`; zuletzt = summe === soll ? 0 : t; raf = zuletzt ? requestAnimationFrame(zaehle) : 0; };
     const stelle = (x) => {
       w = kl(x, 0, 100); W.style.setProperty("--w", `${w}%`); regler.value = w; const r = buehne.getBoundingClientRect();

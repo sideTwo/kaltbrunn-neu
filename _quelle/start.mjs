@@ -195,7 +195,7 @@ const kontakt = (s) => `<section class="kontaktteil" id="kontakt">
 
 /* ---------- Schluss: Schaden wegwischen. Stellen = Lage im Bild in %, Beträge wie im Hero (auto.js) ---------- */
 const wischen = (s) => `<section class="wisch" aria-labelledby="wisch-titel">
-  <div class="wisch__text rahmen"><h2 id="wisch-titel">Damit Ihr Auto wieder so dasteht wie vorher.</h2><p class="wisch__summe"><span>Schadenhöhe</span><strong>32.470 €</strong><small>Beispiel, KI-Bild</small></p></div>
+  <div class="wisch__text rahmen"><h2 id="wisch-titel">Damit Ihr Auto wieder so dasteht wie vorher.</h2><p class="wisch__summe"><span>Schadenhöhe</span><strong>28.990 €</strong><small>Beispiel, KI-Bild</small></p></div>
   <div class="wisch__buehne">
     ${s.bild("kaputt", { alt: "Schwarzer BMW X5 mit Unfallschäden an Front und Türen. Beispiel, KI-Bild", handy: "kaputt-handy" })}
     <div class="wisch__heil">${s.bild("heil", { alt: "Derselbe BMW X5 ohne Schaden", handy: "heil-handy" })}</div>

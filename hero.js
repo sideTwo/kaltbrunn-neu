@@ -157,7 +157,7 @@
   }
 
   /* ---------- Runde ums Auto: Reset am Ende (runde.js, bilder/runde.mp4) ----------
-     Die Kamera fährt im gleichen Abstand am Heck vorbei, das Bild blendet kurz ins Dunkelblau der Seite, das Video fährt ums Heck.
+     Nach dem letzten Schaden zieht die Kamera ohne Halt nach hinten, das Bild blendet kurz ins Dunkel der Seite, das Video fährt ums Heck.
      Nach einer zweiten Abblende kommt die Kamera vorn im Film an. Kein Zoom, keine Überblendung zweier Autos. */
   const U = window.RUNDE, video = U && !ruhig && !(navigator.connection || {}).saveData ? document.createElement("video") : null; let runde = null, medien = -1, kaputt = false;
   const reihe = (p, x) => { x = kl(x, 0, p.length - 1); const i = Math.min(p.length - 2, x | 0); return p[i].map((v, k) => mix(v, p[i + 1][k], x - i)); };
@@ -169,7 +169,7 @@
   function lageRunde() { // Filmlage während der Runde
     const t = runde.t, z = t - runde.T, y = z - U.schluss, zu = 1 - weich((y - .2) / 1.2), a = Math.min(1, t / U.anlauf);
     const d = y < 0 ? runde.d + U.tempo * (U.anlauf * Sm(a) + Math.max(0, t - U.anlauf)) + TEMPO.schleich * (a - Sm(a)) * U.anlauf : D0 - U.ankunft * (1 - sanft(kl(.5 + y / U.zurueck / 2)) ) * 2;
-    const dunkel = Math.max(weich(1 + z / U.ab) * (z < 0), weich(1 - z / U.auf) * (z >= 0 && y < -U.ab), weich(1 + y / U.ab) * (y < 0), weich(1 - y / U.auf) * (y >= 0));
+    const dunkel = Math.max(weich(1 + z / U.rein[0]) * (z < 0), weich(1 - z / U.rein[1]) * (z >= 0 && y < -U.ab), weich(1 + y / U.ab) * (y < 0), weich(1 - y / U.auf) * (y >= 0));
     return { d, z: A.stellen.map(() => zu), i: -1, summe: GESAMT * zu, voll: A.stellen.map(() => zu), dunkel, film: z >= 0 && y < 0 && tex.film ? { w: 1, lage: ausschnitt(z), farbe: U.farbe } : null };
   }
   const weich = (x) => (x = kl(x), x * x * (3 - 2 * x)), sanft = (x) => (x = kl(x), x * x * x * (x * (x * 6 - 15) + 10));
@@ -193,10 +193,10 @@
   /* ---------- Zeichnen ---------- */
   const bilder = {};
   const lade = (src) => new Promise((ok, nein) => { const i = new Image(); i.decoding = "async"; i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(bilder[src] = i)); i.onerror = nein; i.src = src; });
-  let cvVoll = true;
+  let cvVoll = true; const NACHT = getComputedStyle(gh).getPropertyValue("--sch").trim() || "6, 18, 48"; // dieselbe Farbe wie der Schleier
   function male(L_) {
     const d = L_.d; mx = achseBei(d); yh = hoeheBei(d); if (cvVoll) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); } cvVoll = L_.dunkel > 0 || alt.ab;
-    if (L_.dunkel > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(6, 18, 48, ${L_.dunkel})`; c.fillRect(0, 0, cv.width, cv.height); } // Abblende in der Runde
+    if (L_.dunkel > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(${NACHT}, ${L_.dunkel})`; c.fillRect(0, 0, cv.width, cv.height); } // Abblende in der Runde
     male3d(L_);
     if (alt.ab) { const q = (performance.now() - alt.ab) / BLENDE; if (q >= 1) alt.ab = 0; else { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - q * q * (3 - 2 * q); c.drawImage(alt.bild, 0, 0); c.globalAlpha = 1; } }
     zeiger(L_);
