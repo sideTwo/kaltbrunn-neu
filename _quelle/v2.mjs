@@ -30,7 +30,7 @@ const schaden = (s) => {
   const Z = ZONEN[0];
   const bilder = (art) => ["vorn", "hinten"].map((v) => `<div class="sicht${v === "vorn" ? " da" : ""}" data-sicht="${v}">${s.bild(art === "innen" ? `offen-${v}` : v === "vorn" ? "heil" : "heil-hinten", { alt: art === "innen" ? "" : v === "vorn" ? "Schwarzer BMW X5 von vorn links, ohne Schaden" : "Schwarzer BMW X5 von hinten links, ohne Schaden", sizes: "(max-width: 1100px) 1000px, 100vw" })}</div>`).join("");
   return `<section class="schau" id="schaden" aria-labelledby="schau-titel">
-  <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2><p class="lead">Schieben Sie den Streifen über das Auto. Rot ist, was man von außen nicht sieht.</p></div>
+  <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2><p class="lead">Rot ist, was man von außen nicht sieht.</p></div>
   <div class="schau__wahl" role="group" aria-label="Stelle am Auto">${ZONEN.map((z, i) => `<button type="button" aria-pressed="${!i}" data-zone="${i}">${z.tab.replace(/^(.+ und )(.+)$/, "<span>$1</span>$2")}</button>`).join("")}</div>
   <div class="schau__buehne">
     <div class="schau__welt">

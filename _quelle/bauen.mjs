@@ -99,8 +99,7 @@ const leiste = `<div class="anrufleiste">
 </div>`;
 
 // Schluss der Fußzeile: der Name im Streifenmuster eines Dellenspiegels. Das SVG steht, bis lack.js übernimmt
-const LACK = `<div class="lack"><div class="lack__feld"><svg viewBox="0 0 1344 336" aria-hidden="true"><defs><pattern id="lack-a" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#484c50" stroke-width="5.5"/></pattern><pattern id="lack-b" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#17191b" stroke-width="5.5"/><path d="M0 8.25h20" stroke="#edeff0" stroke-width="5.5"/></pattern></defs><path fill="url(#lack-a)" d="M-3000 0h7344v336h-7344z"/><text x="0" y="269" textLength="1344" lengthAdjust="spacingAndGlyphs" font-size="292" fill="url(#lack-b)">Kaltbrunn</text></svg><canvas aria-hidden="true"></canvas></div>
-  <p class="rahmen"><span>Drücken Sie eine Delle hinein.</span></p></div>`;
+const LACK = `<div class="lack"><div class="lack__feld"><svg viewBox="0 0 1344 336" aria-hidden="true"><defs><pattern id="lack-a" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#484c50" stroke-width="5.5"/></pattern><pattern id="lack-b" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M0 2.75h20" stroke="#17191b" stroke-width="5.5"/><path d="M0 8.25h20" stroke="#edeff0" stroke-width="5.5"/></pattern></defs><path fill="url(#lack-a)" d="M-3000 0h7344v336h-7344z"/><text x="0" y="269" textLength="1344" lengthAdjust="spacingAndGlyphs" font-size="292" fill="url(#lack-b)">Kaltbrunn</text></svg><canvas aria-hidden="true"></canvas></div></div>`;
 
 // Fußzeile der Fassung 2: alle Seiten verlinkt, damit Besucher und Suchmaschinen jede in einem Schritt erreichen
 const spalte = (s, titel, ziele) => `<nav aria-label="${titel}"><p class="fuss__titel">${titel}</p><ul>${ziele.map(([z, n]) => `<li><a href="${s.basis}${z}"><span>${n}</span></a></li>`).join("")}</ul></nav>`;

@@ -44,7 +44,7 @@ void main() {
       const nb = c.clientWidth, nh = c.clientHeight, nd = Math.min(2, devicePixelRatio || 1); if (!nb || !nh || (nb === b && nh === h && nd === dichte)) return;
       b = nb; h = nh; dichte = nd; c.width = Math.round(b * dichte); c.height = Math.round(h * dichte); gl.viewport(0, 0, c.width, c.height);
       // Der Name füllt genau die Breite des Inhalts darunter. Weiche Kanten über den Schatten, das kann jeder Browser
-      const t = document.createElement("canvas"), x = t.getContext("2d"), zeile = lack.querySelector("p"), rand = zeile.getBoundingClientRect().left + parseFloat(getComputedStyle(zeile).paddingLeft), wort = "Kaltbrunn", art = (g) => `750 ${g}px "Sofia Sans Semi Condensed", sans-serif`;
+      const t = document.createElement("canvas"), x = t.getContext("2d"), zeile = document.querySelector(".fuss__innen"), rand = zeile.getBoundingClientRect().left + parseFloat(getComputedStyle(zeile).paddingLeft), wort = "Kaltbrunn", art = (g) => `750 ${g}px "Sofia Sans Semi Condensed", sans-serif`;
       t.width = b; t.height = h; x.fillStyle = "#000"; x.fillRect(0, 0, b, h); x.font = art(200);
       const g = 200 * (b - 2 * rand) / x.measureText(wort).width; x.font = art(g); const m = x.measureText(wort);
       x.shadowColor = "#fff"; x.shadowBlur = Math.max(1.5, g / 90); x.shadowOffsetX = 5000; x.fillStyle = "#fff"; x.fillText(wort, rand - 5000, (h + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
