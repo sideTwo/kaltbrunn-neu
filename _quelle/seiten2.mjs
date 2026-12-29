@@ -54,7 +54,7 @@ export const VERZEICHNIS = {
     ["fragen/", "Fragen und Antworten"],
   ],
   buero: [
-    ["faelle/", "Schäden aus echten Gutachten"],
+    ["faelle/", "Aufnahmen aus meinen Gutachten"],
   ],
 };
 
@@ -87,8 +87,8 @@ const unfallgutachten = seite({
   titel: "Unfallgutachten Heppenheim: Ablauf, Inhalt, wer zahlt",
   beschreibung: "Unfallgutachten vom Ingenieur in Heppenheim. War der andere schuld, wählen Sie den Gutachter selbst und seine Versicherung zahlt. Inhalt, Ablauf, Fristen.",
   h1: "Unfallgutachten in Heppenheim",
-  lead: "War der andere schuld, suchen Sie den Gutachter selbst aus, und seine Haftpflichtversicherung zahlt das Unfallgutachten.",
-  wa: "Guten Tag, ich hatte einen Unfall und brauche ein Gutachten. Wann können Sie es sich ansehen?", knopf: "Unfall melden",
+  lead: "Ich halte den Schaden vollständig und neutral fest, damit Sie bekommen, was Ihnen zusteht. War der Unfall unverschuldet, zahlt das Gutachten in aller Regel die gegnerische Versicherung, für Sie bleibt es kostenlos.",
+  wa: "Guten Tag, ich hatte einen Unfall und brauche ein Gutachten. Wann können Sie es sich ansehen?", knopf: "Gutachten anfragen",
   bild: (s) => foto(s, "toyota-corolla-heck-links"),
   teile: (s) => [
     ["Wann brauche ich ein Unfallgutachten?", `<p>Wenn ein anderer den Schaden verursacht hat und er über einer Bagatelle liegt. Die Gerichte ziehen diese Grenze meist zwischen 750 und 1.000 Euro. Darunter reicht oft ein <a class="link" href="${s.basis}kosten/">Kostenvoranschlag</a> der Werkstatt.</p><p>Schicken Sie mir Fotos, dann sage ich Ihnen, ob sich ein Gutachten lohnt.</p>`],
@@ -107,7 +107,7 @@ const unfallgutachten = seite({
       ["Seite", "Türaufprallträger, Schweller, Scharniere."],
       ["Heck", "Querträger hinter dem Stoßfänger, Kofferraumboden, Sensoren der Einparkhilfe."],
     ], "Verdeckte Schäden nach Stelle des Aufpralls")],
-    ["Warum nicht der Gutachter der Versicherung?", `<p>Die Versicherung des Unfallgegners bietet oft an, jemanden zu schicken. Dieser Gutachter arbeitet in ihrem Auftrag, und sie muss am Ende zahlen. Das dürfen Sie ablehnen.</p><p>Ich arbeite für Fahrzeughalter, Anwälte und Gerichte.</p>`],
+    ["Warum nicht der Gutachter der Versicherung?", `<p>Die Versicherung des Unfallgegners bietet oft an, jemanden zu schicken. Dieser Gutachter arbeitet in ihrem Auftrag, und sie muss am Ende zahlen. Bei einem unverschuldeten Unfall haben Sie das Recht, Ihren Gutachter selbst zu wählen.</p><p>Ein Unfall bringt ohnehin schon genug Ärger mit sich. Umso wichtiger ist ein Partner, dem Sie vertrauen können. Ich arbeite vollkommen weisungsfrei und unabhängig von Versicherungsgesellschaften.</p>`],
     ["Wie lange habe ich Zeit?", `<p>Am besten lassen Sie das Gutachten machen, bevor etwas repariert oder zerlegt wird. Danach lässt sich der Schaden oft nicht mehr belegen. Ihr Anspruch auf Schadenersatz verjährt in der Regel nach drei Jahren, gerechnet ab dem Ende des Jahres, in dem der Unfall war.</p><p>Was gleich nach dem Unfall zu tun ist, steht in <a class="link" href="${s.basis}nach-dem-unfall/">zehn Schritten</a>.</p>`],
     ["Muss ich reparieren lassen?", `<p>Nein. Sie können den Schaden nach Gutachten abrechnen und sich die Reparaturkosten auszahlen lassen. Die Mehrwertsteuer gibt es nur, wenn sie wirklich anfällt (§ 249 BGB).</p><p>Liegen die Reparaturkosten über dem Wiederbeschaffungswert abzüglich Restwert, gilt eine Bedingung: Sie müssen das Auto in der Regel mindestens sechs Monate weiter nutzen. Liegen sie sogar über dem Wiederbeschaffungswert, ist es ein Totalschaden.</p><p>Hat die Versicherung gekürzt, lesen Sie <a class="link" href="${s.basis}gegengutachten/">Was tun bei einer Kürzung</a>.</p>`],
   ],
@@ -119,7 +119,7 @@ const gegengutachten = seite({
   titel: "Versicherung kürzt das Gutachten? Prüfung in Heppenheim",
   beschreibung: "Die Versicherung hat Ihr Kfz-Gutachten gekürzt? Ich prüfe den Prüfbericht Punkt für Punkt, als Stellungnahme oder Gegengutachten. Mit BGH-Urteilen je Posten.",
   h1: "Versicherung kürzt das Gutachten: Was tun?",
-  lead: "Nehmen Sie die Kürzung nicht gleich hin. Ich prüfe den Bericht der Versicherung und begründe, was zur Reparatur gehört, als Stellungnahme oder als eigenes Gegengutachten.",
+  lead: "Versicherungen versuchen oft, den Schaden herunterzurechnen. Liegt ein Bericht oder ein Gutachten vor, das Ihnen nicht schlüssig erscheint, prüfe ich es und halte dagegen, wo es nötig ist: als Stellungnahme oder als eigenes Gegengutachten.",
   wa: "Guten Tag, die Versicherung hat mein Gutachten gekürzt. Können Sie den Prüfbericht ansehen?", knopf: "Prüfbericht schicken",
   bild: (s) => foto(s, "toyota-corolla-stossfaenger"),
   teile: (s) => [
@@ -143,7 +143,7 @@ const gegengutachten = seite({
       ["Jeden Posten begründen", "Technisch und nachvollziehbar, auch wenn die Versicherung an einer Stelle recht hat."],
       ["Schriftlich festhalten", "Für Sie, Ihren Anwalt oder das Gericht."],
     ])],
-    ["Was kostet die Prüfung?", `<p>Fragen Sie vorher nach dem Preis. Nach einem unverschuldeten Unfall können die Kosten zum Schaden gehören. Ob das in Ihrem Fall so ist, klärt Ihr Anwalt. Dessen Kosten gehören dann in der Regel ebenfalls zum Schaden.</p>`],
+    ["Was kostet die Prüfung?", `<p>Den Preis nenne ich Ihnen vorher. Nach einem unverschuldeten Unfall können die Kosten zum Schaden gehören. Ob das in Ihrem Fall so ist, klärt Ihr Anwalt. Dessen Kosten gehören dann in der Regel ebenfalls zum Schaden.</p>`],
     ["Warum ich?", `<p>Als Prozessauditor prüfe ich Punkt für Punkt gegen eine feste Vorgabe. Genauso lese ich den Prüfbericht einer Versicherung. Und aus der Werkstatt weiß ich, welche Arbeitsschritte eine Reparatur wirklich braucht. <a class="link" href="${s.basis}ueber-mich/">Mein Werdegang</a></p>`],
   ],
   quellen: ["VI ZR 53/09", "VI ZR 182/16", "VI ZR 405/24", "VI ZR 65/18", "VI ZR 396/18", "VI ZR 280/22", "VI ZR 357/03"], quellenImText: true, schluss: "Fragen zur Kürzung? Rufen Sie an.",
@@ -154,7 +154,7 @@ const wertgutachten = seite({
   titel: "Wertgutachten fürs Auto in Heppenheim: Wert belegen",
   beschreibung: "Was ist Ihr Auto wert? Wertgutachten vom Ingenieur in Heppenheim für Kauf, Verkauf oder Versicherung. Was geprüft wird, wie lange es gilt, wer zahlt.",
   h1: "Wertgutachten für Ihr Auto",
-  lead: "Ein Wertgutachten hält Zustand und Wert Ihres Fahrzeugs fest. Bezahlen müssen Sie es selbst.",
+  lead: "Für Kauf, Verkauf oder Versicherung: ein belastbarer Wert, den Sie einem Käufer, einem Verkäufer oder Ihrer Versicherung vorlegen können.",
   wa: "Guten Tag, ich brauche ein Wertgutachten. Es geht um dieses Fahrzeug (Marke, Modell, Baujahr, Kilometer): ", knopf: "Wertgutachten anfragen",
   bild: (s) => foto(s, "audi-a5-front-massstab"),
   teile: (s) => [
@@ -171,7 +171,7 @@ const wertgutachten = seite({
       "<strong>Unterlagen:</strong> Fahrzeugschein, Serviceheft und Rechnungen früherer Reparaturen.",
     ]) + `<p>Gibt es Hinweise auf einen schweren Vorschaden, hilft eine <a class="link" href="${s.basis}karosserievermessung/">Karosserievermessung</a>. Beim <a class="link" href="${s.basis}wohnmobil-wohnwagen/">Wohnmobil</a> kommt der Aufbau dazu.</p>`],
     ["Reicht nicht eine Online-Bewertung?", `<p>Für einen ersten Eindruck schon. Online-Rechner kennen Modell, Baujahr, Kilometer und Ausstattung. Sie sehen aber nicht, ob das Auto nachlackiert ist, wie es gepflegt wurde und was demnächst fällig wird.</p>`],
-    ["Was kostet ein Wertgutachten?", `<p>Das hängt vom Fahrzeug, vom Zweck und vom Umfang ab. Schreiben Sie mir Marke, Modell, Baujahr und Kilometerstand und fragen Sie nach dem Preis, bevor Sie einen Termin ausmachen.</p>`],
+    ["Was kostet ein Wertgutachten?", `<p>Das hängt vom Fahrzeug, vom Zweck und vom Umfang ab. Schreiben Sie mir Marke, Modell, Baujahr und Kilometerstand. Den Preis nenne ich Ihnen vorher. Ein Wertgutachten zahlen Sie selbst, weil es keinen Unfallgegner gibt.</p>`],
     ["Wie lange gilt es?", `<p>Es gilt für den Tag der Besichtigung. Preise ändern sich, und jeder Kilometer zählt mit. Liegt das Gutachten länger zurück, lohnt sich vor einem Verkauf eine neue Bewertung.</p>`],
   ],
   schluss: "Wert belegen lassen? Rufen Sie an.",
@@ -182,7 +182,7 @@ const vermessung = seite({
   titel: "Karosserievermessung Heppenheim: Vorschäden erkennen",
   beschreibung: "Ist die Karosserie verzogen, gab es einen Vorschaden, stimmt die Reparatur? Karosserievermessung und technische Analyse vom Ingenieur in Heppenheim.",
   h1: "Karosserie&shy;vermessung und technische Analyse",
-  lead: "Eine Karosserievermessung zeigt, ob die Maße der Karosserie stimmen, nach einem Unfall genauso wie vor dem Kauf.",
+  lead: "Millimetergenaue Vermessung der Karosserie: Unfallschäden nachweisen, verdeckte Vorschäden finden, Reparaturen kontrollieren.",
   wa: "Guten Tag, ich möchte ein Auto vermessen lassen. Es geht um: ", knopf: "Vermessung anfragen",
   bild: (s) => foto(s, "bmw-dellensegel-lack", "Flache Delle, sichtbar im Streifenmuster"),
   teile: (s) => [
@@ -198,8 +198,8 @@ const vermessung = seite({
       "Schrauben an Haube, Kotflügeln oder Türen haben Werkzeugspuren.",
       "Reifen sind einseitig abgefahren.",
     ]) + `<p>Ein Hinweis allein ist noch kein Beweis. Die Messung hilft zu klären, ob mehr dahintersteckt als eine nachlackierte Tür.</p>`],
-    ["Technische Analyse: Passt der Schaden zum Unfall?", `<p>Manchmal ist strittig, wie ein Schaden entstanden ist. Dann zählt, was sich messen lässt. Bei einem <a class="link" href="${s.basis}faelle/#bmw-x1-streifschaden">BMW X1</a> hat der Maßstab im Foto die Höhe des Streifschadens über der Fahrbahn festgehalten. Daran lässt sich prüfen, welche Fahrzeughöhe zum Schadenbild passt und welche nicht.</p><p>Ich sammle die Befunde, vergleiche sie und schreibe die Herleitung so auf, dass auch ein Gericht sie nachvollziehen kann.</p>`],
-    ["Wer zahlt die Vermessung?", `<p>Ist sie nach einem unverschuldeten Unfall nötig, um den Schaden festzustellen, gehört sie zum <a class="link" href="${s.basis}unfallgutachten/">Unfallgutachten</a>. Vor einem Kauf oder zur Kontrolle einer Reparatur zahlen Sie in der Regel selbst. Fragen Sie vorher nach dem Preis.</p>`],
+    ["Technische Analyse: Passt der Schaden zum Unfall?", `<p>Wenn nicht klar ist, was die Ursache war, gehe ich der Sache technisch auf den Grund und leite die Bewertung nachvollziehbar her, so dass auch ein Gericht ihr folgen kann.</p><p>Bei einem <a class="link" href="${s.basis}faelle/#bmw-x1-streifschaden">BMW X1</a> hat der Maßstab im Foto die Höhe des Streifschadens über der Fahrbahn festgehalten. Daran lässt sich prüfen, welche Fahrzeughöhe zum Schadenbild passt und welche nicht.</p>`],
+    ["Wer zahlt die Vermessung?", `<p>Ist sie nach einem unverschuldeten Unfall nötig, um den Schaden festzustellen, gehört sie zum <a class="link" href="${s.basis}unfallgutachten/">Unfallgutachten</a>. Vor einem Kauf oder zur Kontrolle einer Reparatur zahlen Sie in der Regel selbst. Den Preis nenne ich Ihnen vorher.</p>`],
   ],
   schluss: "Zweifel an einem Auto? Rufen Sie an.",
 });
@@ -210,7 +210,7 @@ const elektro = seite({
   beschreibung: "Unfall mit Elektroauto oder Hybrid? Gutachten von einer Elektrofachkraft für Hochvolt-Komponenten in Heppenheim. Was bei Batterie und Leitungen wichtig ist.",
   h1: "Gutachten für Elektroauto und Hybrid",
   lead: "Nach einem Unfall mit einem Elektroauto oder Hybrid muss geklärt sein, ob Batterie oder Hochvoltleitungen betroffen sind. Ich bin Kfz-Gutachter und Elektrofachkraft für Hochvolt-Komponenten.",
-  wa: "Guten Tag, ich hatte einen Unfall mit einem Elektro- oder Hybridauto und brauche ein Gutachten.", knopf: "Unfall melden",
+  wa: "Guten Tag, ich hatte einen Unfall mit einem Elektro- oder Hybridauto und brauche ein Gutachten.", knopf: "Gutachten anfragen",
   bild: (s) => foto(s, "toyota-corolla-stossfaenger"),
   teile: (s) => [
     ["Was ist anders als beim Verbrenner?", tafel(["Bauteil", "Warum es wichtig ist"], [
@@ -235,13 +235,13 @@ const nutzfahrzeuge = seite({
   titel: "Lkw-Gutachter Bergstraße: Transporter, Bus, Fuhrpark",
   beschreibung: "Gutachter für Lkw, Transporter, Bus und Anhänger in Heppenheim. Gelernter Nutzfahrzeug-Mechatroniker und Ingenieur. Unfallschaden, Wert, Fuhrpark.",
   h1: "Gutachter für Lkw, Transporter und Fuhrpark",
-  lead: "Ich begutachte Schäden an Lkw, Sattelzugmaschinen, Transportern, Bussen und Anhängern und ermittle ihren Wert. Gelernt habe ich als Nutzfahrzeug-Mechatroniker, danach habe ich Maschinenbau studiert.",
+  lead: "Ich begutachte Lkw, Transporter, Busse und Anhänger, nach einem Schaden und wenn es um den Wert geht. Angefangen habe ich als Nutzfahrzeug-Mechatroniker, hier bin ich zu Hause.",
   wa: "Guten Tag, wir haben einen Schaden an einem Nutzfahrzeug. Es geht um (Fahrzeug, Aufbau, Schaden): ", knopf: "Schaden melden",
   bild: (s) => foto(s, "lkw", "Symbolfoto", "Transporter mit Kofferaufbau und Lkw auf einem Parkplatz bei Sonnenaufgang"),
   teile: (s) => [
     ["Was ist bei Nutzfahrzeugen anders?", `<p>Viele bestehen aus zwei Teilen: dem Fahrgestell und dem Aufbau, also Koffer, Plane, Ladebordwand oder Kühlung. Ein Kühlaufbau kann mehr wert sein als ein älteres Fahrgestell darunter. Deshalb betrachte ich beides getrennt, beim Schaden wie beim <a class="link" href="${s.basis}wertgutachten/">Wertgutachten</a>.</p>`],
     ["Wer ersetzt den Ausfall?", `<p>Bei rein gewerblich genutzten Fahrzeugen gibt es in der Regel keine pauschale Entschädigung für den Nutzungsausfall (BGH ${az(urteil("VII ZR 285/17"))}). Ersetzt werden stattdessen die Kosten für ein Mietfahrzeug, die Vorhaltekosten für ein eigenes Reservefahrzeug oder der entgangene Gewinn. Dafür brauchen Sie die Reparaturdauer aus dem <a class="link" href="${s.basis}unfallgutachten/">Unfallgutachten</a> und eigene Belege.</p>${HINWEIS}`],
-    ["Fuhrpark betreuen lassen", `<p>Haben Sie mehrere Fahrzeuge, betreue ich die ganze Flotte technisch, planbar und mit einem Auge auf die Kosten. Wie das bei Ihnen aussehen kann, besprechen wir am besten persönlich.</p>`],
+    ["Fuhrpark betreuen lassen", `<p>Dazu übernehme ich die technische Betreuung ganzer Flotten, planbar und mit einem Auge auf die Kosten. Wie das bei Ihnen aussehen kann, besprechen wir am besten persönlich.</p>`],
   ],
   quellen: ["VII ZR 285/17"], quellenImText: true, schluss: "Schaden am Nutzfahrzeug? Rufen Sie an.",
 });
@@ -251,7 +251,7 @@ const wohnmobil = seite({
   titel: "Wohnmobil-Gutachter Bergstraße: Schaden und Wert",
   beschreibung: "Gutachten für Wohnmobil und Wohnwagen vom Ingenieur in Heppenheim: nach Unfall, Hagel oder Sturm und beim Kauf oder Verkauf. Fahrgestell und Aufbau.",
   h1: "Gutachter für Wohnmobil und Wohnwagen",
-  lead: "Ich begutachte Wohnmobile und Wohnwagen nach Unfall, Hagel oder Sturm und ermittle ihren Wert. Geprüft wird beides: das Fahrgestell und der Aufbau.",
+  lead: "Wohnmobile und Wohnwagen sind ein eigenes Kapitel. Ich bewerte den Schaden, ermittle den Wert und beurteile die Technik, beim Fahrgestell genauso wie beim Aufbau.",
   wa: "Guten Tag, ich brauche ein Gutachten für ein Wohnmobil oder einen Wohnwagen. Es geht um: ", knopf: "Gutachten anfragen",
   bild: (s) => foto(s, "wohnmobil", "Symbolfoto", "Älteres Wohnmobil vor Bergen"),
   teile: (s) => [
@@ -272,9 +272,9 @@ const wohnmobil = seite({
 const kosten = seite({
   pfad: "kosten/", name: "Kosten",
   titel: "Was kostet ein Kfz-Gutachten und wer zahlt es?",
-  beschreibung: "Nach einem unverschuldeten Unfall kostet Sie das Kfz-Gutachten nichts, die gegnerische Versicherung zahlt. Übersicht für Teilschuld, Kasko und Wertgutachten.",
+  beschreibung: "Nach einem unverschuldeten Unfall zahlt das Kfz-Gutachten in aller Regel die gegnerische Versicherung. Übersicht für Teilschuld, Kasko und Wertgutachten.",
   h1: "Was kostet ein Kfz-Gutachten?",
-  lead: "Nach einem unverschuldeten Unfall kostet Sie das Gutachten in der Regel nichts. Die Haftpflichtversicherung des Unfallgegners zahlt es, sobald der Schaden über einer Bagatelle liegt, meist ab 750 bis 1.000 Euro.",
+  lead: "War der Unfall unverschuldet, zahlt das Gutachten in aller Regel die gegnerische Versicherung, für Sie bleibt es kostenlos. Das gilt, sobald der Schaden über einer Bagatelle liegt, meist ab 750 bis 1.000 Euro.",
   wa: "Guten Tag, ich möchte wissen, was ein Gutachten in meinem Fall kostet. Es geht um: ", knopf: "Kosten anfragen",
   bild: (s) => foto(s, "audi-a6-heck-rechts"),
   teile: (s) => [
@@ -286,7 +286,7 @@ const kosten = seite({
       [`<a class="link" href="${s.basis}wertgutachten/">Wertgutachten</a>`, "Sie selbst", "Es gibt keinen Unfallgegner, der es ersetzt."],
       ["Gegengutachten", "Je nach Fall", "Nach einem unverschuldeten Unfall können die Kosten zum Schaden gehören."],
     ], "Wer das Kfz-Gutachten zahlt")],
-    ["Wonach richtet sich der Preis?", `<p>Bei einem Unfallgutachten richtet sich das Honorar üblicherweise nach der Schadenhöhe. Dazu kommen Nebenkosten, zum Beispiel für Fotos, Schreibarbeit und Fahrt.</p><p>Bei Wertgutachten, Prüfungen und Vermessungen zählt der Aufwand: Fahrzeugart, Umfang und Zweck. Fragen Sie nach dem Preis, bevor Sie etwas beauftragen.</p>`],
+    ["Wonach richtet sich der Preis?", `<p>Bei einem Unfallgutachten richtet sich das Honorar üblicherweise nach der Schadenhöhe. Dazu kommen Nebenkosten, zum Beispiel für Fotos, Schreibarbeit und Fahrt.</p><p>Bei Wertgutachten, Prüfungen und Vermessungen zählt der Aufwand: Fahrzeugart, Umfang und Zweck. Den Preis nenne ich Ihnen vorher.</p>`],
     ["Was, wenn die Versicherung die Rechnung des Gutachters kürzt?", `<p>In der Regel müssen Sie die Differenz nicht selbst tragen, solange Sie nicht erkennen konnten, dass die Rechnung zu hoch war. So hat der Bundesgerichtshof 2024 entschieden. Welche Posten sonst noch gestrichen werden, steht unter <a class="link" href="${s.basis}gegengutachten/">Gegengutachten</a>.</p>`],
     ["Gutachten oder Kosten&shy;voranschlag?", tafel(["Was drinsteht", "Gutachten", "Kostenvoranschlag"], [
       ["Reparaturkosten", "Ja", "Ja"],
@@ -303,7 +303,7 @@ const nachUnfall = seite({
   beschreibung: "Unfall gehabt? Zehn Schritte von der Unfallstelle bis zur Zahlung der Versicherung: absichern, Fotos, Daten, Zentralruf, Gutachter, Werkstatt, Anwalt.",
   h1: "Autounfall: <span>Was jetzt zu tun ist</span>",
   lead: "An der Unfallstelle zählen Sicherheit, Fotos und Daten. Danach geht es darum, dass der Schaden festgehalten und bezahlt wird.",
-  wa: "Guten Tag, ich hatte gerade einen Unfall. Was muss ich jetzt tun?", knopf: "Unfall melden",
+  wa: "Guten Tag, ich hatte gerade einen Unfall. Was muss ich jetzt tun?", knopf: "Gutachten anfragen",
   bild: (s) => foto(s, "mercedes-e-klasse-front-massstab"),
   teile: (s) => [
     ["An der Unfallstelle", schritte([
@@ -394,16 +394,16 @@ const totalschaden = seite({
 
 /* =========================== Büro =========================== */
 const faelle = seite({
-  pfad: "faelle/", name: "Schäden aus echten Gutachten",
+  pfad: "faelle/", name: "Aufnahmen aus meinen Gutachten",
   titel: "Kfz-Gutachten Beispiele: sieben Schäden mit Fotos",
   beschreibung: "Sieben echte Fälle aus Kfz-Gutachten: Streifschaden, gebrochene Achse, Delle im Dellensegel. Was man außen sieht und was erst die Prüfung zeigt.",
-  h1: "Schäden aus echten Gutachten",
-  lead: "Sieben Fälle aus meinen Gutachten. Kennzeichen sind unkenntlich gemacht.",
+  h1: "Aufnahmen aus meinen Gutachten",
+  lead: "Alle Bilder stammen aus abgeschlossenen Aufträgen. Kennzeichen sind unkenntlich gemacht, Namen und Anschriften der Auftraggeber nenne ich nicht.",
   wa: "Guten Tag, ich habe einen ähnlichen Schaden wie auf Ihrer Seite. Können Sie sich das ansehen?", knopf: "Eigenen Schaden zeigen",
   teile: (s) => [
     `<div class="rahmen faelle">${ANLAGEN.map((a) => `<figure id="${a.bild}">${s.bild(a.bild, { alt: `${a.wagen}: ${a.titel}, Aufnahme aus einem Gutachten`, sizes: "(max-width: 860px) 100vw, 640px" })}<figcaption><h2>${a.wagen}: ${a.titel}</h2><p>${a.text}</p></figcaption></figure>`).join("\n")}</div>`,
-    ["Warum steht ein Maßstab daneben?", `<p>Mit der gemessenen Höhe lässt sich später prüfen, <a class="link" href="${s.basis}karosserievermessung/">welches Fahrzeug zum Schaden passt</a>. Behauptet die Gegenseite, der Schaden sei älter oder stamme von etwas anderem, kann das ein wichtiger Beleg sein.</p>`],
-    ["Warum so viele Fotos?", `<p>Ich nehme jeden Schaden aus mehreren Richtungen auf, erst das ganze Auto, dann die Stelle, dann das Detail.</p>`],
+    ["Wozu der Maßstab?", `<p>Der Maßstab im Bild ist kein Schmuck. Mit der gemessenen Höhe lässt sich später prüfen, <a class="link" href="${s.basis}karosserievermessung/">welches Fahrzeug zum Schaden passt</a>. Behauptet die Gegenseite, der Schaden sei älter oder stamme von etwas anderem, kann das ein wichtiger Beleg sein.</p>`],
+    ["Warum so viele Bilder?", `<p>Eine Versicherung, die kürzen will, sucht die Lücke in der Dokumentation. Was nicht fotografiert ist, hat es im Streitfall nicht gegeben. Deshalb lieber dreißig Aufnahmen zu viel als eine zu wenig.</p>`],
   ],
   schluss: "Ähnlicher Schaden? Zeigen Sie ihn mir.", art: "Faelle",
 });
@@ -413,11 +413,11 @@ const ueberMich = seite({
   titel: "Nurettin Sogukcesme, Kfz-Sachverständiger Heppenheim",
   beschreibung: "Nurettin Sogukcesme ist Kfz-Sachverständiger in Heppenheim: gelernter Nutzfahrzeug-Mechatroniker, Ingenieur für Maschinenbau, Prozessauditor nach VDA 6.3.",
   h1: "Nurettin Sogukcesme, Kfz-Sachverständiger in Heppenheim",
-  lead: "Ich bin seit mehr als 15 Jahren in der Fahrzeugbranche. In Heppenheim schreibe ich Gutachten für Fahrzeughalter, Anwälte und Gerichte, nie im Auftrag einer Versicherung. Wer mich kennt, sagt Nuri.",
+  lead: "Ich bin freier Kfz-Sachverständiger mit mehr als 15 Jahren Branchenerfahrung. Ich arbeite ausschließlich für Sie als Fahrzeughalter, für Anwälte oder Gerichte, niemals im Auftrag von Versicherungen. Wer mich kennt, sagt Nuri.",
   wa: "Guten Tag, ich habe eine Frage zu einem Gutachten: ", knopf: "WhatsApp schreiben",
   bild: (s) => `<figure class="skopf__bild skopf__bild--person"><img src="${s.u("bilder/nurettin-sogukcesme-256.webp")}" width="256" height="256" alt="${BETRIEB.inhaber}, Kfz-Sachverständiger in Heppenheim"></figure>`,
   teile: (s) => [
-    ["Mein Weg", schritte([
+    ["Vom Blaumann zum Gutachter", "<p>Mein Weg zeichnet sich durch pure Begeisterung für Fahrzeugtechnik aus.</p>" + schritte([
       ["Werkstatt", "Ausbildung zum Nutzfahrzeug-Mechatroniker. Dort habe ich Fahrzeuge selbst repariert. Deshalb weiß ich, welche Arbeitsschritte eine Reparatur braucht."],
       ["Studium", "Bachelor of Engineering in Maschinenbau. Damit kann ich technisch herleiten, was bei einem Aufprall passiert ist."],
       ["Industrie", "Qualitätsingenieur bei einem Premium-Automobilhersteller. Meine Aufgabe war zu prüfen, ob so gebaut wurde, wie es sein sollte."],
@@ -430,7 +430,7 @@ const ueberMich = seite({
     ], "Qualifikationen von Nurettin Sogukcesme")],
     ["Was Kunden schreiben", STIMMEN.slice(3, 5).map((x) => `<blockquote class="stimme"><p>„${x.text}“</p><cite>${x.name}</cite></blockquote>`).join("") + `<p><a class="link" href="${BETRIEB.google}" rel="noopener">Alle bei Google lesen</a></p>`],
   ],
-  schluss: "Sprechen Sie direkt mit mir.", art: "Person",
+  schluss: "Bei mir gibt es kein Callcenter.", art: "Person",
 });
 
 export const UNTERSEITEN = [unfallgutachten, gegengutachten, wertgutachten, vermessung, elektro, nutzfahrzeuge, wohnmobil, kosten, nachUnfall, wertminderung, totalschaden, faelle, ueberMich];

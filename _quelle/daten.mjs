@@ -26,7 +26,7 @@ export const BETRIEB = {
 };
 
 // Stand der Texte: steht sichtbar auf jeder Inhaltsseite und im JSON-LD (dateModified)
-export const STAND = { text: "Dezember 2026", iso: "2026-12-27" };
+export const STAND = { text: "Dezember 2026", iso: "2026-12-29" };
 
 export const esc = (t = "") =>
   String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -75,19 +75,19 @@ export const STIMMEN = [
 /* ---------- Anlagen: echte Aufnahmen aus abgeschlossenen Gutachten (Texte von der alten Seite, vom Kunden freigegeben) ---------- */
 export const ANLAGEN = [
   { bild: "mercedes-e-klasse-front-massstab", wagen: "Mercedes-Benz E-Klasse", titel: "Front rechts, mit Maßstab", monat: "Juli 2025",
-    text: "Der Maßstab hält fest, wie hoch der Schaden über der Fahrbahn sitzt. Nach der Reparatur lässt sich das nicht mehr messen." },
-  { bild: "bmw-x1-streifschaden", wagen: "BMW X1", titel: "Langgezogener Streifschaden", monat: "Februar 2026",
-    text: "Betroffen sind hintere Tür, Schweller und Seitenwand." },
+    text: "Der Maßstab hält die Höhe über der Fahrbahn fest, bevor repariert wird. Danach lässt sie sich nicht mehr ermitteln." },
+  { bild: "bmw-x1-streifschaden", wagen: "BMW X1", titel: "Streifschaden an der Seite", monat: "Februar 2026",
+    text: "Langgezogener Streifschaden über hintere Tür, Schweller und Seitenwand. Der Maßstab im Bild hält die Höhe über der Fahrbahn fest. Daraus lässt sich ableiten, welche Fahrzeughöhe zum Schadenbild passt." },
   { bild: "toyota-corolla-heck-links", wagen: "Toyota Corolla Hybrid", titel: "Lenkachse gebrochen", monat: "Januar 2025",
-    text: "Von außen sieht man Stoßfänger und Radlauf. Dass die Achse gebrochen ist, zeigt sich erst darunter. Solche verdeckten Schäden entscheiden über die Reparaturkosten." },
+    text: "Beim Aufprall ist die Lenkachse gebrochen. Von außen sieht man Stoßfänger und Radlauf. Dass die Achse hin ist, zeigt sich erst darunter. Genau solche verdeckten Schäden entscheiden über die Reparaturkosten." },
   { bild: "bmw-dellensegel-lack", wagen: "BMW", titel: "Delle im Dellensegel", monat: "Mai 2025",
-    text: "Eine flache Delle sieht man auf dunklem Lack kaum. Im gespiegelten Streifenmuster verzieht sie sich zum Wirbel und ist damit belegt. Mit derselben Technik prüft man in der Fertigung Oberflächen." },
+    text: "Eine flache Delle sieht man auf dunklem Lack mit bloßem Auge kaum. Im Dellensegel, dem gespiegelten Streifenmuster, verzieht sie sich zum Wirbel und ist damit belegt. Mit derselben Technik prüft man in der Fertigung Oberflächen." },
   { bild: "toyota-corolla-stossfaenger", wagen: "Toyota Corolla Hybrid", titel: "Heckstoßfänger im Detail", monat: "August 2024",
-    text: "Stoßfänger großflächig eingedrückt und aufgerissen. Kunststoff kann zurückfedern. Dann lässt sich die Tiefe ohne ein Foto vom verformten Zustand kaum noch belegen." },
+    text: "Stoßfänger großflächig eingedrückt und aufgerissen. Kunststoff federt oft zurück. Ohne Aufnahme im verformten Zustand lässt sich die Tiefe später kaum noch belegen." },
   { bild: "audi-a5-front-massstab", wagen: "Audi A5", titel: "Front, Aufnahme mit Maßstab", monat: "Juli 2024",
-    text: "Auch ohne sichtbare Verformung gehört die Aufnahme dazu. Sie belegt den Zustand zum Zeitpunkt der Besichtigung." },
+    text: "Dokumentation der Fahrzeugfront mit Maßstab. Auch ohne sichtbare Verformung gehört die Aufnahme dazu: Sie belegt den Zustand zum Zeitpunkt der Besichtigung." },
   { bild: "audi-a6-heck-rechts", wagen: "Audi A6", titel: "Heckschaden mit starker Verformung", monat: "Juni 2024",
-    text: "Streifspuren und Dellen im Heck sind nur das, was von außen zu sehen ist. Erst am zerlegten Fahrzeug zeigt sich der ganze Schaden." },
+    text: "Die Streifspuren und Dellen im Heckbereich sind nur das, was von außen zu sehen ist. Ich sehe mir das Auto auch im zerlegten Zustand an. Erst dort zeigt sich der ganze Schaden." },
 ];
 export const anlage = (bild) => {
   const i = ANLAGEN.findIndex((a) => a.bild === bild);
@@ -114,8 +114,8 @@ export const GRUPPEN = [
       { frage: "Wer zahlt das Gutachten nach einem Unfall?", mehr: ["kosten/", "Alle Fälle in der Übersicht"],
         antwort: "War der Unfall nicht Ihre Schuld, zahlt die Haftpflichtversicherung des Unfallverursachers das Gutachten, sobald der Schaden über einer Bagatelle liegt. Die Kosten gehören zum Schaden, der Ihnen ersetzt wird. Ist die Schuld geteilt, zahlt die Gegenseite nur ihren Anteil (Haftungsquote, BGH VI ZR 133/11)." },
       { frage: "Darf ich den Gutachter selbst aussuchen?",
-        antwort: "Ja. Nach einem unverschuldeten Unfall wählen Sie den Gutachter selbst. Sie müssen sich nicht auf einen Gutachter einlassen, den die Versicherung des Unfallgegners vorschlägt oder schickt. Verlangt sie später eine eigene Besichtigung, sprechen Sie vorher mit Ihrem Anwalt.",
-        kurz: "Ja. Nach einem unverschuldeten Unfall wählen Sie den Gutachter selbst. Sie müssen sich nicht auf einen Gutachter einlassen, den die Versicherung des Unfallgegners vorschlägt oder schickt." },
+        antwort: "Ja. Bei einem unverschuldeten Unfall haben Sie das Recht, Ihren Gutachter selbst zu wählen. Sie müssen sich nicht auf einen Gutachter einlassen, den die Versicherung des Unfallgegners vorschlägt oder schickt. Verlangt sie später eine eigene Besichtigung, sprechen Sie vorher mit Ihrem Anwalt.",
+        kurz: "Ja. Bei einem unverschuldeten Unfall haben Sie das Recht, Ihren Gutachter selbst zu wählen. Sie müssen sich nicht auf einen Gutachter einlassen, den die Versicherung des Unfallgegners vorschlägt oder schickt." },
       { frage: "Ab welcher Schadenhöhe lohnt sich ein Gutachten?",
         antwort: "Bei sehr kleinen Schäden reicht oft ein Kostenvoranschlag. Die Gerichte ziehen diese Bagatellgrenze meist irgendwo zwischen 750 und 1.000 Euro. Der Bundesgerichtshof hat 2004 nicht beanstandet, dass schon bei rund 716 Euro kein Bagatellschaden mehr vorlag (VI ZR 365/03). Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer, denn hinter Stoßfängern sitzen Träger, Halter und Sensoren.",
         kurz: "Meist ab 750 bis 1.000 Euro Schaden. Darunter reicht oft ein Kostenvoranschlag. Ob Ihr Schaden darüber liegt, sieht man von außen nicht immer. Schicken Sie mir im Zweifel Fotos." },
@@ -126,7 +126,7 @@ export const GRUPPEN = [
       { frage: "Brauche ich bei einem Kaskoschaden einen eigenen Gutachter?",
         antwort: "Meist nicht. Bei Kaskoschäden beauftragt in der Regel Ihre eigene Versicherung den Gutachter. Einen eigenen bezahlt sie nach den üblichen Bedingungen nur, wenn sie vorher zugestimmt hat. Eine zweite, unabhängige Einschätzung ist möglich, die Kosten tragen Sie dann selbst." },
       { frage: "Was kostet ein Wertgutachten?", mehr: ["wertgutachten/", "Mehr zum Wertgutachten"],
-        antwort: "Das hängt vom Fahrzeug und vom Zweck ab. Ein Wertgutachten zahlen Sie selbst, weil es keinen Unfallgegner gibt. Fragen Sie nach dem Preis, bevor Sie einen Termin ausmachen." },
+        antwort: "Das hängt vom Fahrzeug und vom Zweck ab. Ein Wertgutachten zahlen Sie selbst, weil es keinen Unfallgegner gibt. Den Preis nenne ich Ihnen vorher." },
     ],
   },
   {
@@ -137,7 +137,7 @@ export const GRUPPEN = [
       { frage: "Wie läuft eine Besichtigung ab?",
         antwort: "Ich sehe mir das Fahrzeug an und fotografiere den Schaden aus allen nötigen Blickwinkeln, mit Maßstab für die Höhe über der Fahrbahn. Danach kalkuliere ich die Reparatur und ermittle die Werte. Halten Sie den Fahrzeugschein und die Daten des Unfallgegners bereit." },
       { frage: "Wie erreiche ich Sie am schnellsten?",
-        antwort: "Per Telefon oder WhatsApp. Sie sprechen direkt mit mir, es gibt kein Callcenter." },
+        antwort: "Per Telefon oder WhatsApp. Bei mir gibt es kein Callcenter. Wenn Sie anrufen, sprechen Sie direkt mit mir." },
       { frage: "In welchem Gebiet sind Sie tätig?",
         antwort: `Mein Büro ist in ${BETRIEB.ort}. Ich bin ${BETRIEB.region} tätig.` },
     ],
@@ -146,7 +146,7 @@ export const GRUPPEN = [
     titel: "Zur Person",
     fragen: [
       { frage: "Arbeiten Sie auch für Versicherungen?",
-        antwort: "Nein. Ich arbeite für Fahrzeughalter, Anwälte und Gerichte, niemals im Auftrag einer Versicherung. Deshalb steht in meinem Gutachten, was der Schaden ist, nicht was eine Versicherung zahlen möchte." },
+        antwort: "Nein. Ich arbeite ausschließlich für Sie als Fahrzeughalter, für Anwälte oder Gerichte, niemals im Auftrag von Versicherungen. Deshalb steht in meinem Gutachten, was der Schaden ist, nicht was eine Versicherung zahlen möchte." },
       { frage: "Welche Qualifikation haben Sie?", mehr: ["ueber-mich/", "Mein Werdegang"],
         antwort: "Ich bin gelernter Nutzfahrzeug-Mechatroniker und Ingenieur für Maschinenbau (B. Eng.). Danach war ich Qualitätsingenieur bei einem Premium-Automobilhersteller. Ich bin Prozessauditor nach VDA 6.3, DGQ-Qualitätsmanager und Elektrofachkraft für Hochvolt-Komponenten." },
     ],
@@ -170,7 +170,7 @@ export const GRUPPEN_MEHR = [
       { frage: "Was tun, wenn die Versicherung das Gutachten kürzt?", mehr: ["gegengutachten/", "Kürzungen Posten für Posten"],
         antwort: "Lassen Sie den Prüfbericht der Versicherung prüfen, bevor Sie zustimmen. Oft gestrichen werden Stundensätze der Markenwerkstatt, Aufschläge auf Ersatzteile, der Transport zum Lackierer und das Mitlackieren angrenzender Teile. Der Bundesgerichtshof hat mehrere dieser Posten unter bestimmten Bedingungen anerkannt, die Urteile stehen weiter unten. Ich begründe technisch, was zur Reparatur gehört. Rechtliche Fragen klärt Ihr Anwalt." },
       { frage: "Was ist ein Gegengutachten?",
-        antwort: "Ein Gegengutachten prüft ein vorhandenes Gutachten oder den Prüfbericht einer Versicherung. Wo etwas fehlt oder falsch angesetzt ist, begründe ich das schriftlich, als Stellungnahme oder als eigenes Gutachten." },
+        antwort: "Eine zweite Einschätzung bei strittigen Fällen. Liegt bereits ein Gutachten oder ein Bericht der Versicherung vor und erscheint Ihnen das nicht schlüssig, prüfe ich es und halte dagegen, wo es nötig ist, als Stellungnahme oder als eigenes Gutachten." },
     ],
   },
   {

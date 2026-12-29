@@ -41,7 +41,7 @@
   function fahrplan() {
     const m = schmal(); vw = gh.clientWidth; vh = gh.clientHeight; 
     quer = m && vw > vh * 1.25; // Handy quer: Text links, Auto rechts wie am PC
-    for (const [k, an_] of [["quer", quer], ["knapp", m && !quer && vh < 730], ["eng", m && !quer && vh < 600]]) gh.classList.toggle(k, an_); // wenig Höhe: Leiste unten schmaler, zuletzt ohne Karte
+    for (const [k, an_] of [["quer", quer], ["knapp", m && !quer && vh < (innerWidth < 380 ? 840 : 770)], ["eng", m && !quer && vh < 600]]) gh.classList.toggle(k, an_); // wenig Höhe: Leiste unten schmaler, zuletzt ohne Karte
     const boden = akte.offsetTop, tr = text.offsetLeft + $(".knoepfe").lastElementChild.offsetLeft + $(".knoepfe").lastElementChild.offsetWidth, tu = text.offsetTop + text.offsetHeight;
     // Größe: 1 = ganzes Auto in der Höhe (am Handy Haube unter dem Text), A.nah holt die Kamera näher heran
     const nah = m ? A.nahHandy : A.nah; S = nah * (m ? kl((boden - tu + 20) / 690, quer || vh < 600 ? .4 : .5, .8) : Math.max((boden - 30) / A.hoch, vw / 1900));
