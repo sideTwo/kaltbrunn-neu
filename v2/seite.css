@@ -9,7 +9,7 @@ body { background: var(--grund); }
 h1, h2 { letter-spacing: -.012em; }
 :where(main section:not(.gh)) h2 { max-width: 18em; margin: 0; font-size: clamp(2rem, 1.3rem + 2.3vw, 3.3rem); line-height: 1.08; }
 :where(main section:not(.gh)) :where(.lead) { margin: 0; }
-section[id] { scroll-margin-top: -12px; } .schau[id] { scroll-margin-top: calc(-12px - var(--kopf)); }
+section[id] { scroll-margin-top: -12px; }
 table { width: 100%; border-collapse: collapse; } th { text-align: left; font-weight: 600; } th, td { vertical-align: top; }
 figure { margin: 0; } figcaption b { font-weight: 600; }
 
@@ -44,7 +44,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .zeig.neu path { animation: ziehen .4s var(--kurve); } @keyframes ziehen { from { transform: scaleY(0); } }
 
 /* ---------- Zeigen Sie Ihren Schaden ---------- */
-.schau { --h: clamp(560px, min(53.125vw, 100svh - 112px), 1080px); --rinne: min(var(--rand), 8vw); position: relative; overflow: hidden; color: #f6f6f4; background: var(--nacht); }
+.schau { --h: clamp(470px, min(53.125vw, 100svh - var(--kopf) - 128px), 1080px); --rinne: min(var(--rand), 8vw); position: relative; overflow: hidden; color: #f6f6f4; background: var(--nacht); }
 .schau__buehne { position: relative; height: var(--h); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .schau__welt { position: absolute; left: 0; bottom: 0; width: max(100%, calc(var(--h) * 1.88236)); aspect-ratio: 2560 / 1360; }
 .schau__welt img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
@@ -55,14 +55,15 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .schau__innen, .schau__rand { z-index: 2; }
 .schau__rand::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--schleier), .66), rgba(var(--schleier), .54) 32%, rgba(var(--schleier), 0) 58%); }
 .schau__buehne::after { z-index: 0; } .schau__welt { z-index: auto; } .schau__welt > .sicht { z-index: -1; } .schau__buehne { isolation: isolate; }
-.schau__kopf { position: absolute; z-index: 4; left: var(--rinne); top: calc(74px + 3.4vw); width: calc(27vw - var(--rinne) - 18px); pointer-events: none; }
-.schau__kopf h2 { font-size: clamp(1.9rem, calc((27vw - var(--rinne) - 22px) / 6.7), 3.8rem); margin-bottom: 18px; }
+.schau__kopf { position: absolute; z-index: 4; left: var(--rinne); top: clamp(30px, 3.4vw, 64px); width: calc(27vw - var(--rinne) - 18px); pointer-events: none; }
+.schau__kopf h1 { font-size: clamp(1.9rem, calc((27vw - var(--rinne) - 22px) / 6.7), 3.8rem); margin: 0; line-height: 1.06; hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
 /* Was der Streifen zeigt, steht auf der Karte darin */
 .schau__sagt { position: absolute; z-index: 5; left: var(--sx, 28%); top: 78px; width: var(--sb, 26%); padding: 16px 20px 18px; border-radius: 4px; background: #fff; color: #15181b; pointer-events: none; opacity: 0; transition: opacity .12s; }
-.schau__sagt h3 { margin: 0 0 4px; font-size: clamp(1.35rem, 1.72vw, 2rem); line-height: 1.1; } .schau__sagt p { margin: 0; font-size: clamp(1rem, 1.12vw, 1.2rem); line-height: 1.38; color: #4c5258; }
+.schau__sagt h2 { margin: 0 0 4px; font-size: clamp(1.35rem, 1.72vw, 2rem); line-height: 1.1; } .schau__sagt p { margin: 0; font-size: clamp(1rem, 1.12vw, 1.2rem); line-height: 1.38; color: #4c5258; }
 .schau > .zeig { opacity: 0; transition: opacity .12s; }
 .schau.ruht .schau__sagt, .schau.ruht > .zeig { opacity: 1; transition: opacity .3s; }
-.schau__marke > span { display: none; }
+/* Bis das Skript den Streifen an seinen Platz setzt, bleibt er weg: Er steht oben auf der Seite und würde sonst kurz springen */
+@media (scripting: enabled) { .schau:not(.js) :is(.schau__innen, .schau__innen *, .schau__rand, .schau__schiene i) { visibility: hidden; } }
 .schau__marke { position: absolute; z-index: 4; left: var(--rinne); top: calc(var(--h) - 40px); margin: 0; font-size: .92rem; color: #dfe1e3; pointer-events: none; }
 /* Schiene mit Reiter, darunter die Stellen */
 .schau__schiene { position: relative; z-index: 6; height: 0; }
@@ -182,7 +183,6 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 .punkte { margin: 0; padding: 0; list-style: none; max-width: 44em; } .punkte li { position: relative; padding: 0 0 12px 26px; line-height: 1.5; color: #2b3136; } .punkte li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--tinte); }
 .schritte { margin: 0; padding: 0; list-style: none; counter-reset: nr var(--ab-nr, 0); max-width: 46em; } .schritte li { position: relative; padding: 0 0 20px 58px; counter-increment: nr; } .schritte li::before { content: counter(nr); position: absolute; left: 0; top: -.06em; font: 750 1.9rem/1.1 var(--titel); color: var(--blau); } .schritte h3 { margin: 0 0 3px; font-size: 1.42rem; line-height: 1.2; } .schritte p { margin: 0; }
 .quellen { margin: 0; padding: 0; list-style: none; } .quellen li { padding: 0 0 16px; } .quellen a { font-weight: 600; color: var(--blau); text-underline-offset: 4px; } .quellen p { margin: 2px 0 0; font-size: 1.05rem; }
-.breit--offen { margin: 0; } .breit--offen .bildmarke { padding-left: var(--rand); } .breit--offen img { height: clamp(300px, 44vw, 680px); object-position: 50% 78%; }
 .faelle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(24px, 3vw, 48px); padding: clamp(36px, 4.4vw, 68px) 0; } .faelle figure { scroll-margin-top: calc(var(--kopf) + 14px); } .faelle img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; } .faelle h2 { margin: 14px 0 6px; font-size: 1.6rem; line-height: 1.18; } .faelle p { margin: 0; max-width: 36em; color: #2b3136; }
 @media (min-width: 861px) { .faelle figure:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: end; } .faelle figure:first-child h2 { font-size: clamp(1.75rem, 1.25rem + 1.3vw, 2.4rem); } }
 .stimme { margin: 0 0 24px; padding: 0; } .stimme p { font-size: 1.15rem; } .stimme cite { font-style: normal; font-weight: 600; }
@@ -191,12 +191,12 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
 /* ---------- Breiten ---------- */
 @media (max-width: 1240px) { .nav { display: none; } .kopf__menue { display: inline-flex; } }
 @media (max-width: 1100px) {
-  .schau { --h: clamp(330px, min(58vw, 100svh - 366px), 600px); padding-top: calc(var(--kopf) + 22px); }
-  .schau__kopf { position: static; width: auto; padding: 0 var(--seite); pointer-events: auto; } .schau__kopf h2 { max-width: none; font-size: clamp(2rem, 1.25rem + 2.9vw, 3.2rem); margin-bottom: 8px; }
+  .schau { --h: clamp(330px, min(58vw, 100svh - 366px), 600px); padding-top: 22px; }
+  .schau__kopf { position: static; width: auto; padding: 0 var(--seite); pointer-events: auto; } .schau__kopf h1 { max-width: none; font-size: clamp(2rem, 1.25rem + 2.9vw, 3.2rem); margin-bottom: 8px; }
   .schau__wahl { order: 0; gap: 0 16px; padding: 20px var(--seite) 16px; } .schau__wahl button { min-height: 52px; font-size: clamp(1.12rem, 4.3vw, 1.6rem); }
   .schau__buehne::after { background: linear-gradient(180deg, rgb(var(--schleier)), rgba(var(--schleier), 0) 14%), linear-gradient(0deg, rgba(var(--schleier), .8), rgba(var(--schleier), 0) 12%); } .schau__rand::before { display: none; }
-  .schau__sagt { position: static; order: 3; width: auto; padding: 46px var(--seite) 24px; background: none; color: inherit; } .schau__sagt h3 { font-size: clamp(1.2rem, 1.05rem + .8vw, 1.6rem); } .schau__sagt p { font-size: 1.1rem; max-width: 34em; color: #dfe1e3; }
-  .schau.js .schau__sagt h3 { position: absolute; z-index: 5; margin: 0; padding: 11px 16px 12px; border-radius: 4px; background: #fff; color: #15181b; white-space: nowrap; }
+  .schau__sagt { position: static; order: 3; width: auto; padding: 46px var(--seite) 24px; background: none; color: inherit; } .schau__sagt h2 { font-size: clamp(1.2rem, 1.05rem + .8vw, 1.6rem); } .schau__sagt p { font-size: 1.1rem; max-width: 34em; color: #dfe1e3; }
+  @media (scripting: enabled) { .schau__sagt h2 { position: absolute; z-index: 5; margin: 0; padding: 11px 16px 12px; border-radius: 4px; background: #fff; color: #15181b; white-space: nowrap; } } /* nicht erst mit dem Skript, sonst rutscht der Text darunter */
   .schau__marke { position: static; order: 4; padding: 0 var(--seite) 22px; font-size: .95rem; color: #c3c7ca; }
   .weitere { grid-template-columns: minmax(0, 1fr); } .ablauf ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .weitere__liste { padding-inline: var(--seite); } .bildmarke { padding-inline: var(--seite) 16px; } .weitere__bild picture { flex: none; min-height: 0; aspect-ratio: 2; }
   .person__raster { grid-template-columns: 180px minmax(0, 1fr); } .person__bild { width: 180px; } .person__kann { grid-column: 1 / -1; columns: 2; column-gap: 32px; border: 0; } .person__kann li { break-inside: avoid; } .lob { grid-template-columns: 180px minmax(0, 1fr); } .lob blockquote { min-height: 0; }
@@ -204,7 +204,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
   .skopf { grid-template-columns: minmax(0, 1fr); } .skopf__text { padding-inline: var(--seite); } .skopf__bild { min-height: 0; } .skopf__bild picture { flex: none; aspect-ratio: 16 / 10; } .skopf__bild--person { padding: 28px var(--seite); align-items: flex-start; } .skopf__bild--person img { width: 180px; height: 180px; }
 }
 /* Handy quer: Auto füllt die niedrige Fläche */
-@media (max-width: 1100px) and (max-height: 480px) { .schau { --h: calc(100svh - 154px); padding-top: calc(var(--kopf) + 8px); } .schau__kopf h2 { font-size: 1.6rem; margin: 0; } .schau__wahl { padding: 6px var(--seite) 2px; } .schau__wahl button { min-height: 44px; padding: 6px 0 2px; font-size: 1.2rem; } }
+@media (max-width: 1100px) and (max-height: 480px) { .schau { --h: calc(100svh - 154px); padding-top: 8px; } .schau__kopf h1 { font-size: 1.6rem; margin: 0; } .schau__wahl { padding: 6px var(--seite) 2px; } .schau__wahl button { min-height: 44px; padding: 6px 0 2px; font-size: 1.2rem; } }
 @media (max-width: 860px) {
   :root { --kopf: 64px; } h2, .fuss p { hyphens: manual; -webkit-hyphens: manual; } .kopf__logo img { width: 142px; } .kopf__menue { min-height: 46px; }
   .gh .gh__befund { border-radius: 4px; } .gh__note { margin-top: 14px; font-size: 1rem; } .gh__note b { font-size: 1.25rem; } .gh:is(.knapp, .eng, .quer) .gh__note { display: none; }
@@ -215,7 +215,7 @@ figure { margin: 0; } figcaption b { font-weight: 600; }
   .fuss--kurz .fuss__innen { grid-template-columns: minmax(0, 1fr); padding-top: 10px; } .fuss--kurz nav { border-bottom: 1px solid var(--linie); } .fuss__gruppe summary { min-height: 60px; } .fuss__gruppe ul { padding-bottom: 14px !important; } .fuss--kurz .fuss__unten { gap: 0 24px; }
 }
 @media (max-width: 700px) {
-  .schau { --h: 272px; padding-top: calc(var(--kopf) + 16px); } .schau__kopf h2 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); margin-bottom: 0; } .schau__wahl span { display: none; }
+  .schau { --h: 272px; padding-top: 16px; } .schau__kopf h1 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); margin-bottom: 0; } .schau__wahl span { display: none; }
   .schau__wahl { padding: 14px var(--seite) 6px; } .schau__wahl button { min-height: 48px; padding: 10px 0 6px; font-size: 1.25rem; } .schau__sagt { padding-top: 42px; min-height: 146px; padding-bottom: 16px; }
   .rueckruf form { grid-template-columns: minmax(0, 1fr); } .rueckruf .knopf { width: 100%; }
   .posten tr { display: block; padding: 15px 0 16px; border-bottom: 1px solid var(--linie); } .posten :is(th, td) { display: block; width: auto; padding: 0; border: 0; } .posten th { margin-bottom: 3px; }

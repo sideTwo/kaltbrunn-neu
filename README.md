@@ -18,11 +18,12 @@ Startseite, Impressum und Datenschutz im Stil des neuen Heros. Die weiteren Unte
 
 ## Fassung 2 unter `/v2/` (vom Kunden gewählt, 27.12.2026)
 
-Startseite, 13 Leistungs- und Ratgeberseiten, Fragenseite, Impressum und Datenschutz. Die erste Fassung bleibt im Hauptordner.
+Startseite, 14 Leistungs- und Ratgeberseiten, Fragenseite, Impressum und Datenschutz. Die erste Fassung bleibt im Hauptordner.
 
-- `_quelle/v2.mjs`: Texte, Stellen am Auto (`ZONEN`, Lage in % des Bildes), Startseite und Unterseite `v2/fragen/`
+- `_quelle/v2.mjs`: Startseite und Unterseite `v2/fragen/`
+- `_quelle/pruefstreifen.mjs`: Prüfstreifen, der Anfang der Seite `v2/versteckte-schaeden/`. Stellen am Auto in `ZONEN`, Lage in % des Bildes
 - `_quelle/daten.mjs`: `GRUPPEN` und `GRUPPEN_MEHR` sind die Fragen, `URTEILE` die Quellen. Die drei Fragen der Startseite stehen in `v2.mjs` unter `DREI`
-- `_quelle/seiten2.mjs`: die 13 Unterseiten, `WEITERE_QUELLEN` (Urteile), `VERZEICHNIS` (Fußzeile, Leistungen im JSON-LD). Eine Seite je Suche, der erste Satz ist die Antwort. Jede Aussage und jeder Link steht je Seite nur einmal
+- `_quelle/seiten2.mjs`: die 14 Unterseiten, `WEITERE_QUELLEN` (Urteile), `VERZEICHNIS` (Fußzeile, Leistungen im JSON-LD). Eine Seite je Suche, der erste Satz ist die Antwort. Jede Aussage und jeder Link steht je Seite nur einmal
 - `v2/seite.css`, `v2/seite.js`: Gestaltung, Prüfstreifen, Rückruf, Bewertungen. `v2/lack.js`: Name im Streifenmuster im Fuß, Dellen mit Maus und Finger. `v2/pfade.js` biegt die Bildpfade des Films um und schaltet `AUTO.offen` ein
 - Am Ende von `v2/seite.css`: kleine Antworten auf Maus, Tippen und Tastatur (Knöpfe, Links, Rückruf, Weitere Gutachten, Bewertungen, Nummer), Skript dazu in `v2/seite.js`
 - `bilder/offen-vorn-*`, `offen-hinten-*`: Originalfoto, in dem Verkleidung und Rad durch gerenderte Teile ersetzt sind, passgenau zu `heil-*` und `heil-hinten-*`

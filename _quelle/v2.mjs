@@ -1,50 +1,21 @@
-// Zweite Fassung der Startseite (Ordner v2/), vom Kunden gewählt: Der Prüfstreifen zeigt, was unter der Verkleidung kaputt ist.
+// Zweite Fassung der Startseite (Ordner v2/), vom Kunden gewählt.
 // Texte für Suche und KI-Antworten: Leistung und Ort in den Überschriften, die Antwort im ersten Satz.
 import fs from "node:fs";
 import { BETRIEB, STAND, STIMMEN, ORTE, GRUPPEN, GRUPPEN_MEHR, URTEILE, frage, knopf, esc, WHATSAPP, PFEIL } from "./daten.mjs";
 
-const PFEIL_EBENE = `<svg class="zeig" aria-hidden="true"><path class="zeig__k"/><path/></svg>`;
 const wa = (text) => `${BETRIEB.whatsapp}?text=${encodeURIComponent(text)}`;
 const TEL = BETRIEB.telefon.replace(" ", "&nbsp;");
 
-/* ---------- Hero: derselbe Film, Titel einfarbig, erster Knopf führt zum Auto ---------- */
+/* ---------- Hero: derselbe Film, Titel einfarbig, erster Knopf führt zur Seite mit dem Prüfstreifen ---------- */
 const hero = (s) => {
   const h = fs.readFileSync(new URL("./hero.html", import.meta.url), "utf8").trim().replaceAll("bilder/", s.u("bilder/"));
   const auf = h.indexOf('<div class="knoepfe">'), zu = h.indexOf("</div>", auf) + 6;
   if (auf < 0) throw new Error("Knöpfe im Hero nicht gefunden");
   return h.slice(0, auf).replace(/<p class="lead">.*?<\/p>/s, `<p class="lead">Ihr freier Kfz-Sachverständiger<span class="gh__mehr"> in der Bergstraße, absolut weisungsfrei</span>. War der Unfall unverschuldet, zahlt<span class="gh__mehr"> das Gutachten</span> in aller Regel die gegnerische Versicherung.</p>`) + `<div class="knoepfe">
-  ${knopf({ href: "#schaden", text: "Schaden zeigen" })}
+  ${knopf({ href: s.basis + "versteckte-schaeden/", text: "Versteckte Schäden" })}
   ${knopf({ href: BETRIEB.whatsapp, ico: WHATSAPP, art: "knopf--rand", text: "WhatsApp" })}
 </div>
     <a class="gh__note" href="#stimmen"><b>${BETRIEB.bewertung.schnitt}</b><span> von 5</span> bei Google</a>` + h.slice(zu);
-};
-
-/* ---------- Prüfstreifen: x = Mitte des Streifens, ziel = rotes Teil, beides in Prozent des Bildes ---------- */
-export const ZONEN = [
-  { id: "front", sicht: "vorn", tab: "Front", x: 41, ziel: [43.2, 76.5], titel: "Querträger verbogen", text: "Der Stoßfänger davor ist aus Kunststoff und federt oft zurück. Der Träger dahinter bleibt verformt." },
-  { id: "achse", sicht: "vorn", tab: "Rad und Achse", x: 57, ziel: [53.4, 77.6], titel: "Spurstange verbogen", text: "Außen ist oft nur eine Schramme an der Felge. Ob die Spur noch stimmt, zeigt erst die Achsvermessung." },
-  { id: "seite", sicht: "vorn", tab: "Tür und Seite", x: 77.5, ziel: [77.2, 72.6], titel: "Türaufprallträger eingedrückt", text: "Außen sind es Kratzer und eine Delle. Dieser Träger schützt Sie beim Seitenaufprall." },
-  { id: "heck", sicht: "hinten", tab: "Heck", x: 82, ziel: [77.6, 72.2], titel: "Querträger am Heck verbogen", text: "Auch der Kofferraumboden und die Sensoren der Einparkhilfe können betroffen sein." },
-];
-const schaden = (s) => {
-  const Z = ZONEN[0];
-  const bilder = (art) => ["vorn", "hinten"].map((v) => `<div class="sicht${v === "vorn" ? " da" : ""}" data-sicht="${v}">${s.bild(art === "innen" ? `offen-${v}` : v === "vorn" ? "heil" : "heil-hinten", { alt: art === "innen" ? "" : v === "vorn" ? "Schwarzer BMW X5 von vorn links, ohne Schaden" : "Schwarzer BMW X5 von hinten links, ohne Schaden", sizes: "(max-width: 1100px) 1000px, 100vw" })}</div>`).join("");
-  return `<section class="schau" id="schaden" aria-labelledby="schau-titel">
-  <div class="schau__kopf"><h2 id="schau-titel">Versteckte Unfallschäden unter der Verkleidung</h2></div>
-  <div class="schau__wahl" role="group" aria-label="Stelle am Auto">${ZONEN.map((z, i) => `<button type="button" aria-pressed="${!i}" data-zone="${i}">${z.tab.replace(/^(.+ und )(.+)$/, "<span>$1</span>$2")}</button>`).join("")}</div>
-  <div class="schau__buehne">
-    <div class="schau__welt">
-      ${bilder("aussen")}
-      <div class="schau__innen" aria-hidden="true">${bilder("innen")}</div>
-      <div class="schau__rand" aria-hidden="true"></div>
-    </div>
-  </div>
-  <div class="schau__schiene"><i aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M11 5 4 12l7 7M29 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></i><input type="range" min="0" max="${ZONEN.length - 1}" step="1" value="0" aria-label="Prüfstreifen verschieben" aria-valuetext="${Z.tab}"></div>
-  <div class="schau__sagt" aria-live="polite"><h3>${Z.titel}</h3><p>${Z.text}</p></div>
-  ${PFEIL_EBENE}
-  <p class="schau__marke">Beispiel, KI-Bild</p>
-  <script type="application/json" id="zonen">${JSON.stringify(ZONEN.map(({ sicht, x, ziel, titel, text, tab }) => ({ sicht, x, ziel, titel, text, tab })))}</script>
-</section>`;
 };
 
 /* ---------- Unfallgutachten: was drinsteht, wer es zahlt ---------- */
@@ -171,7 +142,7 @@ export const startseite2 = (s) => ({
   titel: "Kfz-Gutachter Heppenheim: Unfallgutachten vom Ingenieur",
   beschreibung: "Unabhängiger Kfz-Gutachter in Heppenheim: Unfallgutachten, Wertgutachten, Gegengutachten. War der andere schuld, zahlt seine Versicherung. Tel. 0176 37998836",
   skripte: ["auto.js", "achse.js", "tiefe.js", "runde.js", s.heim + "pfade.js", "hero.js"],
-  inhalt: [hero(s), schaden(s), unfall(s), kuerzung(s), weitere(s), person(s), ablauf(s), kontakt(s)].join("\n\n"),
+  inhalt: [hero(s), unfall(s), kuerzung(s), weitere(s), person(s), ablauf(s), kontakt(s)].join("\n\n"),
 });
 
 /* ---------- Unterseite: alle Fragen zum Aufklappen, dazu Urteile mit Quelle. Die Antworten stehen im HTML ---------- */

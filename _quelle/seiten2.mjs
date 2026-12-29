@@ -1,5 +1,6 @@
 // Unterseiten der Fassung 2. Jede Seite beantwortet EINE Suche: h1 = was gesucht wird, der erste Satz ist die Antwort,
 // danach Tabelle, Einzelheiten, Quellen. Jede Aussage und jeder Link steht je Seite nur einmal. Lässt sich nur ein Wort tauschen und die Seite liest sich gleich, darf es sie nicht geben.
+import { pruefstreifen } from "./pruefstreifen.mjs";
 import { BETRIEB, STAND, STIMMEN, ANLAGEN, URTEILE, anlage, knopf, esc, WHATSAPP } from "./daten.mjs";
 
 const TEL = BETRIEB.telefon.replace(" ", "&nbsp;");
@@ -49,6 +50,7 @@ export const VERZEICHNIS = {
   wissen: [
     ["kosten/", "Kosten und wer zahlt"],
     ["nach-dem-unfall/", "Nach dem Unfall"],
+    ["versteckte-schaeden/", "Versteckte Schäden"],
     ["wertminderung/", "Wertminderung"],
     ["totalschaden/", "Totalschaden"],
     ["fragen/", "Fragen und Antworten"],
@@ -58,21 +60,22 @@ export const VERZEICHNIS = {
   ],
 };
 
+// o.kopf: eigener Anfang statt Titel mit Foto (trägt dann selbst die h1)
 // o: pfad, titel, beschreibung, h1, lead, wa (Text der WhatsApp-Nachricht), knopf, bild, teile [[h2, html]], breit, quellen [Aktenzeichen], dazu [Pfade], quellenImText, schluss, art
 const seite = (o) => [o.pfad, (s) => {
   const teile = o.teile(s), q = (o.quellen || []).map(quelle);
   const bereich = (h2, html, id = kennung(h2)) => `<section id="${id}" aria-labelledby="t-${id}"><h2 id="t-${id}">${h2}</h2><div>${html}</div></section>`;
   const mitte = teile.map((t) => (typeof t === "string" ? `</div>\n${t}\n<div class="rahmen stoff">` : bereich(...t))).join("\n");
   return {
-    ohneFilm: true, pfad: o.pfad, titel: o.titel, beschreibung: o.beschreibung, name: o.name || o.h1, h1: o.h1, wa: wa(o.wa), art: o.art || "Ratgeber", leistung: o.leistung, zitate: q, text: o.lead,
-    inhalt: `<div class="skopf${o.bild ? "" : " skopf--ohne"}">
+    ohneFilm: true, pfad: o.pfad, titel: o.titel, beschreibung: o.beschreibung, name: o.name || o.h1, h1: o.h1, wa: wa(o.wa), art: o.art || "Ratgeber", leistung: o.leistung, zitate: q, text: o.lead || o.beschreibung,
+    inhalt: `${o.kopf ? o.kopf(s) : `<div class="skopf${o.bild ? "" : " skopf--ohne"}">
   <div class="skopf__text">
     <h1>${o.h1}</h1>
     <p class="lead">${o.lead}</p>
     <div class="skopf__knoepfe">${knopf({ href: wa(o.wa), ico: WHATSAPP, text: o.knopf || "Per WhatsApp anfragen" })}</div>
   </div>
   ${o.bild ? o.bild(s) : ""}
-</div>
+</div>`}
 <div class="rahmen stoff">
 ${mitte}
 ${q.length && !o.quellenImText ? bereich("Urteile und Quellen", `<details class="auf"><summary><h3>${q.length > 1 ? `Alle ${q.length}` : "Urteil"} ansehen</h3></summary><ul class="quellen">${q.map((x) => `<li><a href="${x.url}" rel="noopener">${x.name}</a><p>${x.was}</p></li>`).join("")}</ul></details>${HINWEIS}`, "quellen") : ""}
@@ -100,13 +103,7 @@ const unfallgutachten = seite({
       ["Reparaturdauer", "Danach richten sich Mietwagen oder Nutzungsausfall."],
       ["Fotos mit Maßstab", "Im Streitfall belegen sie den Schaden."],
     ], "Inhalt eines Unfallgutachtens")],
-    `<figure class="breit breit--offen">${s.bild("offen-vorn", { alt: "Schwarzer BMW X5 ohne Stoßfänger, Kotflügel und Rad: Querträger, Spurstange und Türaufprallträger sind rot markiert" })}<figcaption class="bildmarke">Beispiel, KI-Bild</figcaption></figure>`,
-    ["Welche Schäden übersieht man von außen?", tafel(["Aufprall", "Was dahinter oft beschädigt ist"], [
-      ["Front", "Querträger, Kühler, Halter und Sensoren. Der Stoßfänger davor ist aus Kunststoff und federt oft zurück."],
-      ["Rad", "Spurstange, Querlenker, Achse. Außen ist oft nur eine Schramme an der Felge."],
-      ["Seite", "Türaufprallträger, Schweller, Scharniere."],
-      ["Heck", "Querträger hinter dem Stoßfänger, Kofferraumboden, Sensoren der Einparkhilfe."],
-    ], "Verdeckte Schäden nach Stelle des Aufpralls")],
+    ["Welche Schäden übersieht man von außen?", `<p>Vor allem die hinter Stoßfänger, Rad und Tür. Der Stoßfänger ist aus Kunststoff und federt oft zurück, der Träger dahinter bleibt verformt. <a class="link" href="${s.basis}versteckte-schaeden/">Versteckte Schäden, Stelle für Stelle</a></p>`],
     ["Warum nicht der Gutachter der Versicherung?", `<p>Die Versicherung des Unfallgegners bietet oft an, jemanden zu schicken. Dieser Gutachter arbeitet in ihrem Auftrag, und sie muss am Ende zahlen. Bei einem unverschuldeten Unfall haben Sie das Recht, Ihren Gutachter selbst zu wählen.</p><p>Ein Unfall bringt ohnehin schon genug Ärger mit sich. Umso wichtiger ist ein Partner, dem Sie vertrauen können. Ich arbeite vollkommen weisungsfrei und unabhängig von Versicherungsgesellschaften.</p>`],
     ["Wie lange habe ich Zeit?", `<p>Am besten lassen Sie das Gutachten machen, bevor etwas repariert oder zerlegt wird. Danach lässt sich der Schaden oft nicht mehr belegen. Ihr Anspruch auf Schadenersatz verjährt in der Regel nach drei Jahren, gerechnet ab dem Ende des Jahres, in dem der Unfall war.</p><p>Was gleich nach dem Unfall zu tun ist, steht in <a class="link" href="${s.basis}nach-dem-unfall/">zehn Schritten</a>.</p>`],
     ["Muss ich reparieren lassen?", `<p>Nein. Sie können den Schaden nach Gutachten abrechnen und sich die Reparaturkosten auszahlen lassen. Die Mehrwertsteuer gibt es nur, wenn sie wirklich anfällt (§ 249 BGB).</p><p>Liegen die Reparaturkosten über dem Wiederbeschaffungswert abzüglich Restwert, gilt eine Bedingung: Sie müssen das Auto in der Regel mindestens sechs Monate weiter nutzen. Liegen sie sogar über dem Wiederbeschaffungswert, ist es ein Totalschaden.</p><p>Hat die Versicherung gekürzt, lesen Sie <a class="link" href="${s.basis}gegengutachten/">Was tun bei einer Kürzung</a>.</p>`],
@@ -332,6 +329,26 @@ const nachUnfall = seite({
   quellen: ["§ 34 StVO", "§ 249 BGB", "(AKB)"], schluss: "Gerade einen Unfall gehabt? Rufen Sie an.",
 });
 
+const versteckt = seite({
+  pfad: "versteckte-schaeden/", name: "Versteckte Schäden",
+  titel: "Versteckte Unfallschäden am Auto: Was man nicht sieht",
+  beschreibung: "Querträger, Spurstange, Türaufprallträger: Welche Schäden nach einem Unfall hinter Stoßfänger, Rad und Tür sitzen und wie ein Kfz-Gutachter sie findet.",
+  h1: "Versteckte Unfallschäden unter der Verkleidung",
+  wa: "Guten Tag, an meinem Auto könnte nach einem Unfall unter der Verkleidung mehr kaputt sein. Können Sie sich das ansehen?",
+  kopf: pruefstreifen,
+  teile: (s) => [
+    ["Was ist hinter der Verkleidung oft beschädigt?", tafel(["Aufprall", "Was dahinter oft beschädigt ist"], [
+      ["Front", "Querträger, Kühler, Halter und Sensoren"],
+      ["Rad", "Spurstange, Querlenker und Achse"],
+      ["Seite", "Türaufprallträger, Schweller und Scharniere"],
+      ["Heck", "Querträger, Kofferraumboden und Sensoren der Einparkhilfe"],
+    ], "Verdeckte Schäden nach Stelle des Aufpralls")],
+    ["Wie findet man solche Schäden?", `<p>Ich sehe mir das Auto auch im zerlegten Zustand an. Erst dort zeigt sich der ganze Schaden. Ob sich etwas verzogen hat, klärt eine <a class="link" href="${s.basis}karosserievermessung/">Karosserievermessung</a>.</p><p>Ein Beispiel aus meinen Gutachten: Bei einem <a class="link" href="${s.basis}faelle/#toyota-corolla-heck-links">Toyota Corolla</a> sieht man von außen Stoßfänger und Radlauf. Dass die Lenkachse gebrochen ist, zeigt sich erst darunter. Genau solche verdeckten Schäden entscheiden über die Reparaturkosten.</p>`],
+    ["Und wenn außen nur eine Schramme ist?", `<p>Dann kann trotzdem mehr kaputt sein. Schicken Sie mir Fotos, dann sage ich Ihnen, ob sich ein <a class="link" href="${s.basis}unfallgutachten/">Unfallgutachten</a> lohnt.</p>`],
+  ],
+  schluss: "Steckt mehr dahinter? Rufen Sie an.",
+});
+
 const wertminderung = seite({
   pfad: "wertminderung/", name: "Wertminderung",
   titel: "Wertminderung nach Unfall: Wer bekommt sie, wie viel?",
@@ -433,4 +450,4 @@ const ueberMich = seite({
   schluss: "Bei mir gibt es kein Callcenter.", art: "Person",
 });
 
-export const UNTERSEITEN = [unfallgutachten, gegengutachten, wertgutachten, vermessung, elektro, nutzfahrzeuge, wohnmobil, kosten, nachUnfall, wertminderung, totalschaden, faelle, ueberMich];
+export const UNTERSEITEN = [unfallgutachten, gegengutachten, wertgutachten, vermessung, elektro, nutzfahrzeuge, wohnmobil, kosten, nachUnfall, versteckt, wertminderung, totalschaden, faelle, ueberMich];
